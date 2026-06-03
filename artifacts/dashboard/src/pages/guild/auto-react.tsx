@@ -43,7 +43,7 @@ function EmojiPicker({
         className="h-10 px-3 rounded-xl border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.07] text-white/70 gap-1.5 text-xs whitespace-nowrap"
       >
         <SmilePlus className="w-4 h-4 text-violet-400 flex-shrink-0" />
-        إيموجيات السيرفر
+        Server Emojis
         <ChevronDown className={`w-3 h-3 transition-transform ${open ? "rotate-180" : ""}`} />
       </Button>
 
@@ -57,7 +57,7 @@ function EmojiPicker({
                 autoFocus
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                placeholder="ابحث عن إيموجي..."
+                placeholder="Search emoji..."
                 className="w-full bg-white/[0.04] border border-white/[0.07] rounded-xl text-xs text-white/80 placeholder:text-white/25 py-2 pr-8 pl-3 focus:outline-none focus:border-violet-500/40"
                 dir="rtl"
               />
@@ -68,7 +68,7 @@ function EmojiPicker({
           <div className="p-2 max-h-56 overflow-y-auto custom-scrollbar">
             {filtered.length === 0 ? (
               <div className="py-6 text-center text-xs text-white/30">
-                {guildEmojis.length === 0 ? "لا توجد إيموجيات في السيرفر" : "لا توجد نتائج"}
+                {guildEmojis.length === 0 ? "No server emojis" : "No results"}
               </div>
             ) : (
               <div className="grid grid-cols-7 gap-1">
@@ -133,7 +133,7 @@ export default function AutoReactPage({ guildId }: { guildId: string }) {
   const save = () => mutate.mutate({ autoReactChannels: channels, autoReactEmojis: emojis });
 
   if (isLoading) return (
-    <div className="p-6 space-y-6 page-enter" dir="rtl">
+    <div className="p-6 space-y-6 page-enter">
       <div className="flex items-center gap-3 animate-fade-in-up">
         <Skeleton className="w-10 h-10 rounded-xl shimmer" />
         <div className="space-y-2">
@@ -149,7 +149,7 @@ export default function AutoReactPage({ guildId }: { guildId: string }) {
   );
 
   return (
-    <div className="p-6 space-y-6 page-enter max-w-5xl" dir="rtl">
+    <div className="p-6 space-y-6 page-enter max-w-5xl">
       {/* Header */}
       <div className="flex items-center justify-between animate-fade-in-up">
         <div className="flex items-center gap-4">
@@ -157,7 +157,7 @@ export default function AutoReactPage({ guildId }: { guildId: string }) {
             <SmilePlus className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">التفاعلات التلقائية</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-white">Auto-Reactions</h1>
             <p className="text-white/60">يتفاعل البوت تلقائياً على رسائل القنوات المختارة</p>
           </div>
         </div>
@@ -167,7 +167,7 @@ export default function AutoReactPage({ guildId }: { guildId: string }) {
           className="bg-gradient-to-r from-violet-600 to-indigo-600 text-white rounded-xl shadow-[0_4px_15px_rgba(139,92,246,0.35)] hover:from-violet-500 hover:to-indigo-500 active:scale-95 transition-all gap-2"
         >
           {mutate.isPending ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Save className="w-4 h-4" />}
-          {mutate.isPending ? "جاري الحفظ..." : "حفظ التغييرات"}
+          {mutate.isPending ? "Saving..." : "Save Changes"}
         </Button>
       </div>
 
@@ -177,7 +177,7 @@ export default function AutoReactPage({ guildId }: { guildId: string }) {
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg text-white">
               <Hash className="w-5 h-5 text-cyan-400" />
-              قنوات التفاعلات التلقائية
+              قنوات Auto-Reactions
             </CardTitle>
             <CardDescription className="text-white/40">القنوات التي يتفاعل فيها البوت تلقائياً على كل رسالة</CardDescription>
           </CardHeader>
@@ -186,7 +186,7 @@ export default function AutoReactPage({ guildId }: { guildId: string }) {
               value=""
               onChange={v => { if (v && !channels.includes(v)) setChannels(c => [...c, v]); }}
               channels={guildChannels}
-              placeholder="أضف قناة..."
+              placeholder="Add channel..."
               allowNone={false}
             />
             <div className="flex flex-wrap gap-2 pt-2">
@@ -204,7 +204,7 @@ export default function AutoReactPage({ guildId }: { guildId: string }) {
               {!channels.length && (
                 <div className="w-full py-8 flex flex-col items-center justify-center text-center space-y-2">
                   <Hash className="w-8 h-8 text-white/10" />
-                  <p className="text-sm text-white/30 font-medium">لا توجد قنوات مضافة</p>
+                  <p className="text-sm text-white/30 font-medium">No channels added</p>
                 </div>
               )}
             </div>
@@ -216,7 +216,7 @@ export default function AutoReactPage({ guildId }: { guildId: string }) {
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg text-white">
               <SmilePlus className="w-5 h-5 text-violet-400" />
-              إيموجيات التفاعل
+              Reaction Emojis
             </CardTitle>
             <CardDescription className="text-white/40">الإيموجيات التي يستخدمها البوت للتفاعل — سيرفر أو عامة</CardDescription>
           </CardHeader>
@@ -224,7 +224,7 @@ export default function AutoReactPage({ guildId }: { guildId: string }) {
             {/* Input row */}
             <div className="flex gap-2">
               <Input
-                placeholder="😂 أو إيموجي عام..."
+                placeholder="😂 or a global emoji..."
                 value={newEmoji}
                 onChange={e => setNewEmoji(e.target.value)}
                 className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 placeholder:text-white/25 focus:border-violet-500/50 transition-all h-10"
@@ -274,7 +274,7 @@ export default function AutoReactPage({ guildId }: { guildId: string }) {
               {!emojis.length && (
                 <div className="w-full py-8 flex flex-col items-center justify-center text-center space-y-2">
                   <SmilePlus className="w-8 h-8 text-white/10" />
-                  <p className="text-sm text-white/30 font-medium">لا توجد إيموجيات مضافة</p>
+                  <p className="text-sm text-white/30 font-medium">No emojis added</p>
                 </div>
               )}
             </div>
@@ -288,8 +288,8 @@ export default function AutoReactPage({ guildId }: { guildId: string }) {
             <Plus className="w-3 h-3 text-violet-400" />
           </div>
           <div>
-            <p className="font-semibold text-white mb-1">ملاحظة:</p>
-            <p>البوت يتفاعل بجميع الإيموجيات المضافة على كل رسالة في القنوات المختارة. إيموجيات السيرفر المتحركة (GIF) مدعومة.</p>
+            <p className="font-semibold text-white mb-1">Note:</p>
+            <p>البوت يتفاعل بجميع الإيموجيات المضافة على كل رسالة في القنوات المختارة. Server Emojis المتحركة (GIF) مدعومة.</p>
           </div>
         </div>
       </div>

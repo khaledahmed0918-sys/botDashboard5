@@ -177,10 +177,10 @@ export function useGuildMutate(guildId: string, endpoint: string) {
       apiFetch(`/api/guilds/${guildId}/${endpoint}`, { method: "PUT", body: JSON.stringify(data) }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["guild-full", guildId] });
-      toast({ title: "✅ تم الحفظ", description: "تم تحديث الإعدادات بنجاح." });
+      toast({ title: "✅ Saved", description: "تم تحديث الإعدادات بنجاح." });
     },
     onError: (e: Error) => {
-      toast({ title: "❌ خطأ", description: e.message, variant: "destructive" });
+      toast({ title: "❌ Error", description: e.message, variant: "destructive" });
     },
   });
 }

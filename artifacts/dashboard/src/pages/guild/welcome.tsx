@@ -725,7 +725,7 @@ export default function WelcomePage({ guildId }: { guildId: string }) {
   ];
 
   return (
-    <div className="p-6 space-y-6 page-enter max-w-5xl mx-auto" dir="rtl">
+    <div className="p-6 space-y-6 page-enter max-w-5xl mx-auto">
 
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-in-up">
@@ -734,7 +734,7 @@ export default function WelcomePage({ guildId }: { guildId: string }) {
             <PartyPopper className="w-7 h-7 text-white" />
           </div>
           <div>
-            <h1 className="text-3xl font-extrabold text-white tracking-tight">نظام الترحيب</h1>
+            <h1 className="text-3xl font-extrabold text-white tracking-tight">Welcome System</h1>
             <p className="text-white/50 text-sm mt-1">رحّب بأعضائك الجدد بلمسة احترافية ومميزة</p>
           </div>
         </div>
@@ -787,7 +787,7 @@ export default function WelcomePage({ guildId }: { guildId: string }) {
                     <Sparkles className={cn("w-5 h-5", form.welcomeEnabled && "animate-pulse")} />
                   </div>
                   <div>
-                    <CardTitle className="text-base font-bold text-white">تفعيل الترحيب</CardTitle>
+                    <CardTitle className="text-base font-bold text-white">Enable Welcome</CardTitle>
                     <CardDescription className="text-white/40 text-[11px]">ترحيب تلقائي للأعضاء الجدد</CardDescription>
                   </div>
                 </div>
@@ -798,7 +798,7 @@ export default function WelcomePage({ guildId }: { guildId: string }) {
             <div className={cn("px-6 pb-6 space-y-4 transition-all duration-500", !form.welcomeEnabled && "opacity-40 grayscale pointer-events-none")}>
               <Separator className="bg-white/5" />
               <div className="space-y-2">
-                <Label className="text-[10px] font-bold text-white/40 uppercase tracking-widest">قناة الترحيب *</Label>
+                <Label className="text-[10px] font-bold text-white/40 uppercase tracking-widest">Welcome Channel *</Label>
                 <ChannelSelect
                   value={form.welcomeChannelId}
                   onChange={v => patch({ welcomeChannelId: v })}
@@ -820,7 +820,7 @@ export default function WelcomePage({ guildId }: { guildId: string }) {
             <CardContent className="px-6 pb-6 space-y-4">
               <div className="relative">
                 <Textarea
-                  placeholder="أهلاً {user} في سيرفرنا! 🎉"
+                  placeholder="Hello {user}, welcome to our server! 🎉"
                   value={form.welcomeMessage}
                   onChange={e => patch({ welcomeMessage: e.target.value })}
                   rows={4}
@@ -847,7 +847,7 @@ export default function WelcomePage({ guildId }: { guildId: string }) {
 
               <div className="flex items-center justify-between p-3.5 bg-white/[0.03] border border-white/[0.06] rounded-xl hover:bg-white/[0.05] transition-all">
                 <div>
-                  <p className="text-sm font-semibold text-white">دمج الصورة والنص</p>
+                  <p className="text-sm font-semibold text-white">Card + Text Blend</p>
                   <p className="text-[11px] text-white/40">إرسالهما معاً في رسالة واحدة</p>
                 </div>
                 <Switch checked={form.mergeImageWithMessage} onCheckedChange={v => patch({ mergeImageWithMessage: v })} className="data-[state=checked]:bg-violet-500" />
@@ -866,7 +866,7 @@ export default function WelcomePage({ guildId }: { guildId: string }) {
                     <Layout className="w-5 h-5 text-violet-400" />
                   </div>
                   <div>
-                    <CardTitle className="text-base font-bold text-white">مصمم البطاقة</CardTitle>
+                    <CardTitle className="text-base font-bold text-white">Card Designer</CardTitle>
                     <CardDescription className="text-white/40 text-[11px]">صمم بطاقة الترحيب المرئية</CardDescription>
                   </div>
                 </div>
@@ -886,7 +886,7 @@ export default function WelcomePage({ guildId }: { guildId: string }) {
                   <div className="p-3 rounded-full bg-white/[0.05] mb-2 group-hover:scale-110 transition-transform">
                     <Sparkles className="w-6 h-6 text-white/20 group-hover:text-violet-400" />
                   </div>
-                  <span className="text-sm font-medium text-white/40 group-hover:text-white/60">اضغط لتفعيل بطاقة الترحيب</span>
+                  <span className="text-sm font-medium text-white/40 group-hover:text-white/60">Click to enable the welcome card</span>
                 </div>
               ) : (
                 <div className="space-y-6 animate-fade-in">

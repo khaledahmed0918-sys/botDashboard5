@@ -31,13 +31,13 @@ export default function ChannelsConfigPage({ guildId }: { guildId: string }) {
   const allChannels = data?._guild?.channels ?? [];
 
   const CHANNEL_FIELDS = [
-    { key: "logChannelId", label: "قناة السجل العام", desc: "سجل الإجراءات العامة والرسائل", icon: <Hash className="w-4 h-4 text-indigo-400" />, color: "indigo" },
-    { key: "muteLogChannelId", label: "قناة سجل الميوت", desc: "سجل إجراءات الكتم والفك", icon: <Eye className="w-4 h-4 text-rose-400" />, color: "rose" },
-    { key: "prisonLogChannelId", label: "قناة سجل السجن", desc: "سجل إجراءات السجن والإفراج", icon: <Shield className="w-4 h-4 text-amber-400" />, color: "amber" },
-    { key: "protectionLogChannelId", label: "قناة سجل الحماية", desc: "سجل تنبيهات أنظمة الحماية", icon: <Shield className="w-4 h-4 text-emerald-400" />, color: "emerald" },
-    { key: "commandChannelId", label: "قناة الأوامر", desc: "القناة المخصصة لأوامر البوت", icon: <Terminal className="w-4 h-4 text-violet-400" />, color: "violet" },
-    { key: "colorChannelId", label: "قناة الألوان", desc: "قناة عرض وطلب رتب الألوان", icon: <Palette className="w-4 h-4 text-pink-400" />, color: "pink" },
-    { key: "welcomeChannelId", label: "قناة الترحيب", desc: "قناة رسائل وبطاقات الترحيب", icon: <PartyPopper className="w-4 h-4 text-cyan-400" />, color: "cyan" },
+    { key: "logChannelId", label: "General Log Channel", desc: "سجل الإجراءات العامة والرسائل", icon: <Hash className="w-4 h-4 text-indigo-400" />, color: "indigo" },
+    { key: "muteLogChannelId", label: "Mute Log Channel", desc: "سجل إجراءات الكتم والفك", icon: <Eye className="w-4 h-4 text-rose-400" />, color: "rose" },
+    { key: "prisonLogChannelId", label: "Prison Log Channel", desc: "سجل إجراءات السجن والإفراج", icon: <Shield className="w-4 h-4 text-amber-400" />, color: "amber" },
+    { key: "protectionLogChannelId", label: "Protection Log Channel", desc: "سجل تنبيهات أنظمة الحماية", icon: <Shield className="w-4 h-4 text-emerald-400" />, color: "emerald" },
+    { key: "commandChannelId", label: "Commands Channel", desc: "القناة المخصصة لأوامر البوت", icon: <Terminal className="w-4 h-4 text-violet-400" />, color: "violet" },
+    { key: "colorChannelId", label: "Colors Channel", desc: "قناة عرض وطلب رتب الألوان", icon: <Palette className="w-4 h-4 text-pink-400" />, color: "pink" },
+    { key: "welcomeChannelId", label: "Welcome Channel", desc: "قناة رسائل وبطاقات الترحيب", icon: <PartyPopper className="w-4 h-4 text-cyan-400" />, color: "cyan" },
   ];
 
   const save = () => {
@@ -49,7 +49,7 @@ export default function ChannelsConfigPage({ guildId }: { guildId: string }) {
   const linkedCount = CHANNEL_FIELDS.filter(f => !!(form as any)[f.key]).length;
 
   if (isLoading) return (
-    <div className="p-6 space-y-6 page-enter" dir="rtl">
+    <div className="p-6 space-y-6 page-enter">
       <div className="flex items-center gap-4 mb-2">
         <Skeleton className="w-12 h-12 rounded-2xl" />
         <div className="space-y-2">
@@ -66,7 +66,7 @@ export default function ChannelsConfigPage({ guildId }: { guildId: string }) {
   );
 
   return (
-    <div className="p-6 space-y-8 page-enter max-w-5xl mx-auto" dir="rtl">
+    <div className="p-6 space-y-8 page-enter max-w-5xl mx-auto">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 animate-fade-in-up">
         <div className="flex items-center gap-4">
@@ -74,20 +74,20 @@ export default function ChannelsConfigPage({ guildId }: { guildId: string }) {
             <Hash className="w-6 h-6 text-indigo-400" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-white tracking-tight">إعدادات القنوات</h1>
+            <h1 className="text-2xl font-bold text-white tracking-tight">Channel Settings</h1>
             <p className="text-sm text-white/50">ربط قنوات السيرفر بأنظمة البوت المختلفة</p>
           </div>
         </div>
         <div className="flex items-center gap-3">
           <div className="px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/[0.05] text-xs text-white/40">
-            <span className="text-white/80 font-bold">{linkedCount}</span>/{CHANNEL_FIELDS.length} مرتبطة
+            <span className="text-white/80 font-bold">{linkedCount}</span>/{CHANNEL_FIELDS.length} linked
           </div>
           <Button
             onClick={save}
             disabled={mutate.isPending}
             className="bg-gradient-to-r from-indigo-600 to-cyan-600 text-white rounded-xl shadow-[0_4px_15px_rgba(6,182,212,0.3)] hover:from-indigo-500 hover:to-cyan-500 active:scale-95 transition-all h-10 px-8 gap-2"
           >
-            {mutate.isPending ? "جاري الحفظ..." : <><Save className="w-4 h-4" /> حفظ الإعدادات</>}
+            {mutate.isPending ? "Saving..." : <><Save className="w-4 h-4" /> Save Settings</>}
           </Button>
         </div>
       </div>
@@ -118,7 +118,7 @@ export default function ChannelsConfigPage({ guildId }: { guildId: string }) {
                 value={(form as any)[field.key]}
                 onChange={v => setForm(f => ({ ...f, [field.key]: v }))}
                 channels={allChannels}
-                noneLabel="بدون قناة (إلغاء الربط)"
+                noneLabel="No Channel (Unlink)"
               />
             </CardContent>
           </Card>
@@ -130,7 +130,7 @@ export default function ChannelsConfigPage({ guildId }: { guildId: string }) {
           <Eye className="w-5 h-5" />
         </div>
         <div className="space-y-1">
-          <p className="text-sm font-bold text-white/80 tracking-wide">نصيحة الإعداد</p>
+          <p className="text-sm font-bold text-white/80 tracking-wide">Setup Tip</p>
           <p className="text-xs text-white/40 leading-relaxed">تأكد من إعطاء البوت صلاحية "عرض القناة" و"إرسال الرسائل" في القنوات المختارة لضمان عمل السجلات والترحيب بشكل صحيح.</p>
         </div>
       </div>

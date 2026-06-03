@@ -37,16 +37,16 @@ export default function RolesConfigPage({ guildId }: { guildId: string }) {
   const getRoleColor = (id: string) => { const r = roles.find(x => x.id === id); return r?.color ? `#${r.color.toString(16).padStart(6, "0")}` : "#94a3b8"; };
 
   const ROLE_FIELDS = [
-    { key: "muteRoleId", label: "رتبة الميوت", desc: "تُعطى عند كتم العضو", icon: <X className="w-4 h-4 text-rose-400" /> },
-    { key: "prisonRoleId", label: "رتبة السجن", desc: "تُعطى عند سجن العضو", icon: <Shield className="w-4 h-4 text-amber-400" /> },
-    { key: "staffRoleId", label: "رتبة الستاف", desc: "رتبة فريق الإشراف", icon: <ShieldCheck className="w-4 h-4 text-emerald-400" /> },
-    { key: "hereRoleId", label: "رتبة Here", desc: "رتبة نداء @here", icon: <Users className="w-4 h-4 text-cyan-400" /> },
-    { key: "imageRoleId", label: "رتبة الصور", desc: "رتبة إرسال الصور", icon: <Sparkles className="w-4 h-4 text-pink-400" /> },
-    { key: "screenRoleId", label: "رتبة الشاشة", desc: "رتبة مشاركة الشاشة", icon: <Users className="w-4 h-4 text-violet-400" /> },
+    { key: "muteRoleId", label: "Mute Role", desc: "تُعطى عند كتم العضو", icon: <X className="w-4 h-4 text-rose-400" /> },
+    { key: "prisonRoleId", label: "Prison Role", desc: "تُعطى عند سجن العضو", icon: <Shield className="w-4 h-4 text-amber-400" /> },
+    { key: "staffRoleId", label: "Staff Role", desc: "رتبة فريق الإشراف", icon: <ShieldCheck className="w-4 h-4 text-emerald-400" /> },
+    { key: "hereRoleId", label: "Here Role", desc: "رتبة نداء @here", icon: <Users className="w-4 h-4 text-cyan-400" /> },
+    { key: "imageRoleId", label: "Image Role", desc: "رتبة إرسال الصور", icon: <Sparkles className="w-4 h-4 text-pink-400" /> },
+    { key: "screenRoleId", label: "Screen Role", desc: "رتبة مشاركة الشاشة", icon: <Users className="w-4 h-4 text-violet-400" /> },
   ];
 
   if (isLoading) return (
-    <div className="p-6 space-y-6 page-enter" dir="rtl">
+    <div className="p-6 space-y-6 page-enter">
       <div className="flex items-center gap-4 mb-2">
         <Skeleton className="w-12 h-12 rounded-2xl" />
         <div className="space-y-2">
@@ -69,7 +69,7 @@ export default function RolesConfigPage({ guildId }: { guildId: string }) {
   };
 
   return (
-    <div className="p-6 space-y-8 page-enter" dir="rtl">
+    <div className="p-6 space-y-8 page-enter">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 animate-fade-in-up">
         <div className="flex items-center gap-4">
@@ -77,7 +77,7 @@ export default function RolesConfigPage({ guildId }: { guildId: string }) {
             <ShieldCheck className="w-6 h-6 text-indigo-400" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-white">إعدادات الرتب</h1>
+            <h1 className="text-2xl font-bold text-white">Role Settings</h1>
             <p className="text-sm text-white/50">اربط رتب السيرفر بأنظمة البوت المختلفة للتحكم التلقائي</p>
           </div>
         </div>
@@ -86,7 +86,7 @@ export default function RolesConfigPage({ guildId }: { guildId: string }) {
           disabled={mutate.isPending}
           className="bg-gradient-to-r from-violet-600 to-indigo-600 text-white rounded-xl shadow-[0_4px_15px_rgba(139,92,246,0.35)] hover:from-violet-500 hover:to-indigo-500 active:scale-95 transition-all h-10 px-8 gap-2"
         >
-          {mutate.isPending ? "جاري الحفظ..." : <><Save className="w-4 h-4" /> حفظ التغييرات</>}
+          {mutate.isPending ? "Saving..." : <><Save className="w-4 h-4" /> Save Changes</>}
         </Button>
       </div>
 
@@ -108,7 +108,7 @@ export default function RolesConfigPage({ guildId }: { guildId: string }) {
                 value={(form as any)[field.key]}
                 onChange={v => setForm(f => ({ ...f, [field.key]: v }))}
                 roles={roles.filter(r => r.name !== "@everyone")}
-                noneLabel="بدون رتبة (إلغاء)"
+                noneLabel="No Role (Clear)"
               />
             </CardContent>
           </Card>
@@ -124,7 +124,7 @@ export default function RolesConfigPage({ guildId }: { guildId: string }) {
                 <Users className="w-5 h-5 text-indigo-400" />
               </div>
               <div>
-                <CardTitle className="text-lg font-bold text-white">رتب الانضمام التلقائي</CardTitle>
+                <CardTitle className="text-lg font-bold text-white">Auto-Join Roles</CardTitle>
                 <CardDescription className="text-xs text-white/40">رتب تُعطى تلقائياً عند انضمام عضو جديد</CardDescription>
               </div>
             </div>
@@ -134,7 +134,7 @@ export default function RolesConfigPage({ guildId }: { guildId: string }) {
               value=""
               onChange={v => { if (v && !form.autoRoles.includes(v)) setForm(f => ({ ...f, autoRoles: [...f.autoRoles, v] })); }}
               roles={roles.filter(r => r.name !== "@everyone" && !form.autoRoles.includes(r.id))}
-              placeholder="أضف رتبة جديدة..."
+              placeholder="Add a new role..."
               allowNone={false}
             />
             <div className="flex flex-wrap gap-2.5 min-h-[40px] p-1">
@@ -145,7 +145,7 @@ export default function RolesConfigPage({ guildId }: { guildId: string }) {
                   <X className="w-3 h-3 opacity-30 group-hover:opacity-100" />
                 </Badge>
               ))}
-              {!form.autoRoles.length && <p className="text-xs text-white/20 italic py-2">لا توجد رتب انضمام تلقائي مضافة</p>}
+              {!form.autoRoles.length && <p className="text-xs text-white/20 italic py-2">No auto-join roles added</p>}
             </div>
           </CardContent>
         </Card>
@@ -158,7 +158,7 @@ export default function RolesConfigPage({ guildId }: { guildId: string }) {
                 <Sparkles className="w-5 h-5 text-pink-400" />
               </div>
               <div>
-                <CardTitle className="text-lg font-bold text-white">إعفاء من الألوان</CardTitle>
+                <CardTitle className="text-lg font-bold text-white">Color Exemptions</CardTitle>
                 <CardDescription className="text-xs text-white/40">رتب معفاة من نظام تغيير الألوان التلقائي</CardDescription>
               </div>
             </div>
@@ -168,7 +168,7 @@ export default function RolesConfigPage({ guildId }: { guildId: string }) {
               value=""
               onChange={v => { if (v && !form.colorExempt.includes(v)) setForm(f => ({ ...f, colorExempt: [...f.colorExempt, v] })); }}
               roles={roles.filter(r => r.name !== "@everyone" && !form.colorExempt.includes(r.id))}
-              placeholder="أضف رتبة للإعفاء..."
+              placeholder="Add role for exemption..."
               allowNone={false}
             />
             <div className="flex flex-wrap gap-2.5 min-h-[40px] p-1">
@@ -179,7 +179,7 @@ export default function RolesConfigPage({ guildId }: { guildId: string }) {
                   <X className="w-3 h-3 opacity-30 group-hover:opacity-100" />
                 </Badge>
               ))}
-              {!form.colorExempt.length && <p className="text-xs text-white/20 italic py-2">لا توجد رتب معفاة مضافة</p>}
+              {!form.colorExempt.length && <p className="text-xs text-white/20 italic py-2">No exempt roles added</p>}
             </div>
           </CardContent>
         </Card>

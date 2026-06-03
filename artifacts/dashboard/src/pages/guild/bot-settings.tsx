@@ -92,7 +92,7 @@ function ImageField({ label, description, currentUrl, onSave, onClear, saving, i
               <button
                 onClick={onClear}
                 className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-red-500/80 hover:bg-red-400 flex items-center justify-center transition-colors"
-                title="حذف"
+                title="Delete"
               >
                 <Trash2 className="w-3 h-3 text-white" />
               </button>
@@ -107,7 +107,7 @@ function ImageField({ label, description, currentUrl, onSave, onClear, saving, i
               mode === "url" ? "bg-blue-600/20 text-blue-400 border border-blue-500/30" : "text-white/40 hover:text-white/60"
             }`}
           >
-            <Link className="w-3.5 h-3.5" /> رابط URL
+            <Link className="w-3.5 h-3.5" /> URL Link
           </button>
           <button
             onClick={() => setMode("file")}
@@ -115,7 +115,7 @@ function ImageField({ label, description, currentUrl, onSave, onClear, saving, i
               mode === "file" ? "bg-violet-600/20 text-violet-400 border border-violet-500/30" : "text-white/40 hover:text-white/60"
             }`}
           >
-            <Upload className="w-3.5 h-3.5" /> رفع صورة
+            <Upload className="w-3.5 h-3.5" /> Upload Image
           </button>
         </div>
 
@@ -141,7 +141,7 @@ function ImageField({ label, description, currentUrl, onSave, onClear, saving, i
           <div className="space-y-2">
             <label className="flex flex-col items-center justify-center gap-2 border-2 border-dashed border-white/10 hover:border-violet-500/40 rounded-xl p-4 cursor-pointer transition-all group">
               <Upload className="w-6 h-6 text-white/30 group-hover:text-violet-400 transition-colors" />
-              <span className="text-xs text-white/40 group-hover:text-white/60 transition-colors">اضغط لاختيار صورة من جهازك</span>
+              <span className="text-xs text-white/40 group-hover:text-white/60 transition-colors">Click to select an image from your device</span>
               <input ref={fileRef} type="file" accept="image/png,image/jpeg,image/gif,image/webp" className="hidden" onChange={handleFile} />
             </label>
             {preview && (
@@ -151,7 +151,7 @@ function ImageField({ label, description, currentUrl, onSave, onClear, saving, i
                 className="w-full bg-violet-600/80 hover:bg-violet-500 text-white rounded-xl h-10 text-sm"
               >
                 {saving ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" /> : <Upload className="w-4 h-4 mr-2" />}
-                {saving ? "جاري الرفع..." : "رفع وتطبيق"}
+                {saving ? "Uploading..." : "Upload & Apply"}
               </Button>
             )}
           </div>
@@ -222,7 +222,7 @@ export default function BotSettingsPage({ guildId }: { guildId: string }) {
       if (res.warnings?.includes("username_rate_limited")) {
         toast({ title: "⚠️ تم الحفظ جزئياً", description: "الإعدادات حُفظت لكن تغيير الاسم محدود من Discord (مرتين/ساعة)، سيُطبق لاحقاً." });
       } else {
-        toast({ title: "✅ تم الحفظ", description: "تم تطبيق إعدادات البوت على Discord." });
+        toast({ title: "✅ تم الحفظ", description: "تم تطبيق Bot Settings على Discord." });
       }
       qc.invalidateQueries({ queryKey: ["guild-full", guildId] });
     } catch (e: any) {
@@ -312,13 +312,13 @@ export default function BotSettingsPage({ guildId }: { guildId: string }) {
         setRestarting(false);
       }
     } catch {
-      toast({ title: "❌ خطأ في الشبكة", description: "تعذّر إعادة تشغيل البوت.", variant: "destructive" });
+      toast({ title: "❌ خطأ في الشبكة", description: "تعذّر Restart Bot.", variant: "destructive" });
       setRestarting(false);
     }
   };
 
   if (isLoading) return (
-    <div className="p-6 space-y-6 page-enter" dir="rtl">
+    <div className="p-6 space-y-6 page-enter">
       <div className="flex items-center gap-3">
         <Skeleton className="w-12 h-12 rounded-2xl shimmer" />
         <div className="space-y-2">
@@ -334,7 +334,7 @@ export default function BotSettingsPage({ guildId }: { guildId: string }) {
   );
 
   return (
-    <div className="p-6 space-y-6 page-enter max-w-4xl" dir="rtl">
+    <div className="p-6 space-y-6 page-enter max-w-4xl">
 
       {/* Header */}
       <div className="flex items-center justify-between flex-wrap gap-3 animate-fade-in-up">
@@ -343,8 +343,8 @@ export default function BotSettingsPage({ guildId }: { guildId: string }) {
             <Wrench className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">إعدادات البوت</h1>
-            <p className="text-white/50 text-sm">تخصيص هوية البوت ونشاطه وحالته</p>
+            <h1 className="text-2xl font-bold tracking-tight text-white">Bot Settings</h1>
+            <p className="text-white/50 text-sm">تخصيص Bot Identity ونشاطه وحالته</p>
           </div>
         </div>
         <Button
@@ -355,7 +355,7 @@ export default function BotSettingsPage({ guildId }: { guildId: string }) {
           {savingSettings
             ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
             : <Save className="w-4 h-4" />}
-          {savingSettings ? "جاري الحفظ..." : "حفظ الإعدادات"}
+          {savingSettings ? "Saving..." : "Save Settings"}
         </Button>
       </div>
 
@@ -409,7 +409,7 @@ export default function BotSettingsPage({ guildId }: { guildId: string }) {
 
       {/* Profile Editing Section */}
       <div>
-        <h2 className="text-sm font-semibold text-white/40 uppercase tracking-widest mb-3 px-1">هوية البوت</h2>
+        <h2 className="text-sm font-semibold text-white/40 uppercase tracking-widest mb-3 px-1">Bot Identity</h2>
         <div className="space-y-4">
 
           {/* Username */}
@@ -417,7 +417,7 @@ export default function BotSettingsPage({ guildId }: { guildId: string }) {
             <CardHeader className="pb-3 pt-5 px-6">
               <CardTitle className="text-md flex items-center gap-2 text-white">
                 <User className="w-5 h-5 text-cyan-400" />
-                اسم البوت (Username)
+                Bot Name (Username)
               </CardTitle>
               <CardDescription className="text-white/30 text-xs">الاسم الظاهر على Discord — محدود بمرتين كل ساعة من Discord</CardDescription>
             </CardHeader>
@@ -427,7 +427,7 @@ export default function BotSettingsPage({ guildId }: { guildId: string }) {
                 <Input
                   value={form.botUsername}
                   onChange={e => setForm(f => ({ ...f, botUsername: e.target.value }))}
-                  placeholder={botInfo?.username ?? "اسم البوت"}
+                  placeholder={botInfo?.username ?? "Bot Name"}
                   className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-11 focus:border-cyan-500/50 transition-all"
                   maxLength={32}
                   dir="ltr"
@@ -442,7 +442,7 @@ export default function BotSettingsPage({ guildId }: { guildId: string }) {
           {/* Avatar + Banner side by side */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <ImageField
-              label="صورة البوت (Avatar)"
+              label="Bot Avatar"
               description="الصورة الرئيسية للبوت — ادخل رابطاً أو ارفع من جهازك"
               currentUrl={localAvatarUrl}
               onSave={(source, value) => uploadImage("bot-avatar", source, value)}
@@ -451,7 +451,7 @@ export default function BotSettingsPage({ guildId }: { guildId: string }) {
               icon={<Image className="w-5 h-5 text-violet-400" />}
             />
             <ImageField
-              label="بنر البوت (Banner)"
+              label="Bot Banner"
               description="الصورة الخلفية لبروفايل البوت — ادخل رابطاً أو ارفع من جهازك"
               currentUrl={localBannerUrl}
               onSave={(source, value) => uploadImage("bot-banner", source, value)}
@@ -465,7 +465,7 @@ export default function BotSettingsPage({ guildId }: { guildId: string }) {
 
       {/* Activity & Status Section */}
       <div>
-        <h2 className="text-sm font-semibold text-white/40 uppercase tracking-widest mb-3 px-1">النشاط والحالة</h2>
+        <h2 className="text-sm font-semibold text-white/40 uppercase tracking-widest mb-3 px-1">Activity & Status</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
 
           {/* Bot Status */}
@@ -473,9 +473,9 @@ export default function BotSettingsPage({ guildId }: { guildId: string }) {
             <CardHeader className="pb-3 pt-5 px-6">
               <CardTitle className="text-md flex items-center gap-2 text-white">
                 <Activity className="w-5 h-5 text-emerald-400" />
-                حالة البوت (Status)
+                Bot Status
               </CardTitle>
-              <CardDescription className="text-white/30 text-xs">الحالة الظاهرة بجانب اسم البوت</CardDescription>
+              <CardDescription className="text-white/30 text-xs">الحالة الظاهرة بجانب Bot Name</CardDescription>
             </CardHeader>
             <CardContent className="px-6 pb-6">
               <Select value={form.botStatus} onValueChange={v => setForm(f => ({ ...f, botStatus: v }))}>
@@ -496,9 +496,9 @@ export default function BotSettingsPage({ guildId }: { guildId: string }) {
             <CardHeader className="pb-3 pt-5 px-6">
               <CardTitle className="text-md flex items-center gap-2 text-white">
                 <Bot className="w-5 h-5 text-violet-400" />
-                نوع النشاط (Activity)
+                Activity Type
               </CardTitle>
-              <CardDescription className="text-white/30 text-xs">نوع النشاط الظاهر تحت اسم البوت</CardDescription>
+              <CardDescription className="text-white/30 text-xs">نوع النشاط الظاهر تحت Bot Name</CardDescription>
             </CardHeader>
             <CardContent className="px-6 pb-6">
               <Select value={form.botActivityType} onValueChange={v => setForm(f => ({ ...f, botActivityType: v }))}>
@@ -534,7 +534,7 @@ export default function BotSettingsPage({ guildId }: { guildId: string }) {
               <Input
                 value={form.botActivityText}
                 onChange={e => setForm(f => ({ ...f, botActivityText: e.target.value }))}
-                placeholder="مثال: /help | سيرفرك"
+                placeholder="e.g., /help | your-server"
                 className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-11 focus:border-blue-500/50 transition-all"
                 maxLength={128}
               />
@@ -578,7 +578,7 @@ export default function BotSettingsPage({ guildId }: { guildId: string }) {
                 <RefreshCw className="w-5 h-5 text-red-400" />
               </div>
               <div>
-                <p className="font-semibold text-white">إعادة تشغيل البوت</p>
+                <p className="font-semibold text-white">Restart Bot</p>
                 <p className="text-xs text-white/40">يقطع البوت ويُعيد الاتصال بـ Discord (توقف لبضع ثوانٍ)</p>
               </div>
             </div>

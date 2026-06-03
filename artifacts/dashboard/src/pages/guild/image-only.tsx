@@ -19,7 +19,7 @@ export default function ImageOnlyPage({ guildId }: { guildId: string }) {
   const getChannelName = (id: string) => guildChannels.find(c => c.id === id)?.name ?? id;
 
   if (isLoading) return (
-    <div className="p-6 space-y-6 page-enter" dir="rtl">
+    <div className="p-6 space-y-6 page-enter">
       <div className="flex items-center gap-3 animate-fade-in-up">
         <Skeleton className="w-10 h-10 rounded-xl shimmer" />
         <div className="space-y-2">
@@ -32,7 +32,7 @@ export default function ImageOnlyPage({ guildId }: { guildId: string }) {
   );
 
   return (
-    <div className="p-6 space-y-6 page-enter max-w-3xl" dir="rtl">
+    <div className="p-6 space-y-6 page-enter max-w-3xl">
       {/* Header */}
       <div className="flex items-center justify-between animate-fade-in-up">
         <div className="flex items-center gap-4">
@@ -40,7 +40,7 @@ export default function ImageOnlyPage({ guildId }: { guildId: string }) {
             <Camera className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">قنوات الصور فقط</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-white">Image-Only Channels</h1>
             <p className="text-white/60">يحذف البوت الرسائل النصية في هذه القنوات</p>
           </div>
         </div>
@@ -50,7 +50,7 @@ export default function ImageOnlyPage({ guildId }: { guildId: string }) {
           className="bg-gradient-to-r from-violet-600 to-indigo-600 text-white rounded-xl shadow-[0_4px_15px_rgba(139,92,246,0.35)] hover:from-violet-500 hover:to-indigo-500 active:scale-95 transition-all gap-2"
         >
           {mutate.isPending ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Save className="w-4 h-4" />}
-          {mutate.isPending ? "جاري الحفظ..." : "حفظ التغييرات"}
+          {mutate.isPending ? "Saving..." : "Save Changes"}
         </Button>
       </div>
 
@@ -58,7 +58,7 @@ export default function ImageOnlyPage({ guildId }: { guildId: string }) {
         <CardHeader>
           <CardTitle className="text-lg text-white flex items-center gap-2">
             <Hash className="w-5 h-5 text-cyan-400" />
-            القنوات المحددة
+            Selected Channels
           </CardTitle>
           <CardDescription className="text-white/40">لا يسمح فيها إلا بالصور والمرفقات والروابط المدعومة</CardDescription>
         </CardHeader>
@@ -68,7 +68,7 @@ export default function ImageOnlyPage({ guildId }: { guildId: string }) {
               value=""
               onChange={v => { if (v && !channels.includes(v)) setChannels(c => [...c, v]); }}
               channels={guildChannels}
-              placeholder="أضف قناة إلى القائمة..."
+              placeholder="Add a channel to the list..."
               allowNone={false}
               className="max-w-md"
             />
@@ -91,7 +91,7 @@ export default function ImageOnlyPage({ guildId }: { guildId: string }) {
                   <div className="w-12 h-12 rounded-full bg-white/[0.02] flex items-center justify-center border border-white/[0.05]">
                     <Camera className="w-6 h-6 text-white/10" />
                   </div>
-                  <p className="text-sm text-white/30 font-medium">لا توجد قنوات صور فقط مضافة حالياً</p>
+                  <p className="text-sm text-white/30 font-medium">No image-only channels added</p>
                 </div>
               )}
             </div>
@@ -105,8 +105,8 @@ export default function ImageOnlyPage({ guildId }: { guildId: string }) {
             <Camera className="w-3 h-3 text-amber-400" />
           </div>
           <div>
-            <p className="font-semibold text-amber-400/80 mb-1">تنبيه:</p>
-            <p>عند تفعيل هذه الميزة، سيقوم البوت تلقائياً بحذف أي رسالة لا تحتوي على صور أو مرفقات في القنوات المحددة أعلاه.</p>
+            <p className="font-semibold text-amber-400/80 mb-1">Warning:</p>
+            <p>عند تفعيل هذه الميزة، سيقوم البوت تلقائياً بحذف أي رسالة لا تحتوي على صور أو مرفقات في Selected Channels أعلاه.</p>
           </div>
         </div>
       </div>

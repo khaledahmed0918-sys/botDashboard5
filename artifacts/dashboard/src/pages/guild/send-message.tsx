@@ -71,14 +71,14 @@ export default function SendMessage({ guildId }: { guildId: string }) {
   const botInitial = botName.charAt(0).toUpperCase();
 
   return (
-    <div className="p-6 space-y-6 page-enter max-w-6xl mx-auto" dir="rtl">
+    <div className="p-6 space-y-6 page-enter max-w-6xl mx-auto">
       <div className="flex items-center gap-4 animate-fade-in-up">
         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center shadow-[0_0_20px_rgba(139,92,246,0.3)] glow-violet">
           <MessageSquare className="w-6 h-6 text-white" />
         </div>
         <div>
-          <h1 className="text-3xl font-black gradient-text">إرسال رسالة</h1>
-          <p className="text-white/60">إرسال رسالة عبر البوت لأي قناة نصية في السيرفر</p>
+          <h1 className="text-3xl font-black gradient-text">Send Message</h1>
+          <p className="text-white/60">Send Message عبر البوت لأي قناة نصية في السيرفر</p>
         </div>
       </div>
 
@@ -88,27 +88,27 @@ export default function SendMessage({ guildId }: { guildId: string }) {
           <CardHeader className="border-b border-white/[0.06] bg-white/[0.01]">
             <CardTitle className="text-xl font-bold text-white/90 flex items-center gap-2">
               <Type className="w-5 h-5 text-violet-400" />
-              محتوى الرسالة
+              Message Content
             </CardTitle>
-            <CardDescription className="text-white/40">قم بكتابة نص الرسالة واختيار القناة المستهدفة</CardDescription>
+            <CardDescription className="text-white/40">قم بكتابة Message Text واختيار Target Channel</CardDescription>
           </CardHeader>
           <CardContent className="space-y-6 pt-6">
             <div className="space-y-2">
-              <Label htmlFor="channel" className="text-white/70 font-bold mr-1">القناة المستهدفة</Label>
+              <Label htmlFor="channel" className="text-white/70 font-bold mr-1">Target Channel</Label>
               <Select value={channelId} onValueChange={setChannelId}>
                 <SelectTrigger id="channel" className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-12 focus:ring-violet-500/20">
-                  <SelectValue placeholder="اختر قناة نصية...">
+                  <SelectValue placeholder="Select a text channel...">
                     {selectedChannel ? (
                       <div className="flex items-center gap-2">
                         <Hash className="w-4 h-4 text-cyan-500" />
                         <span className="font-bold">{selectedChannel.name}</span>
                       </div>
-                    ) : "اختر قناة نصية..."}
+                    ) : "Select a text channel..."}
                   </SelectValue>
                 </SelectTrigger>
                 <SelectContent className="bg-[#0b0c14] border-white/[0.1] text-white/90 rounded-xl max-h-[300px]">
                   {textChannels.length === 0 ? (
-                    <div className="p-4 text-sm text-white/30 text-center">لا توجد قنوات نصية متاحة</div>
+                    <div className="p-4 text-sm text-white/30 text-center">No text channels available</div>
                   ) : (
                     textChannels.map(channel => (
                       <SelectItem key={channel.id} value={channel.id} className="hover:bg-white/5 cursor-pointer py-2.5">
@@ -125,14 +125,14 @@ export default function SendMessage({ guildId }: { guildId: string }) {
 
             <div className="space-y-2">
               <div className="flex items-center justify-between px-1">
-                <Label htmlFor="content" className="text-white/70 font-bold">نص الرسالة</Label>
+                <Label htmlFor="content" className="text-white/70 font-bold">Message Text</Label>
                 <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${content.length > 1800 ? "bg-red-500/20 text-red-400 border-red-500/30" : "bg-white/5 text-white/40 border-white/10"}`}>
                   {content.length} / 2000
                 </span>
               </div>
               <Textarea
                 id="content"
-                placeholder="اكتب ما تود إرساله هنا... (يدعم ماركداون ديسكورد)"
+                placeholder="Type your message here... (supports Discord Markdown)"
                 value={content}
                 onChange={e => setContent(e.target.value.slice(0, 2000))}
                 className="min-h-[220px] bg-white/[0.03] border-white/[0.08] rounded-2xl text-white/90 placeholder:text-white/20 focus:border-violet-500/50 focus:shadow-[0_0_0_3px_rgba(139,92,246,0.1)] transition-all resize-none custom-scrollbar p-4 text-lg leading-relaxed"
@@ -147,12 +147,12 @@ export default function SendMessage({ guildId }: { guildId: string }) {
               {sendMessage.isPending ? (
                 <>
                   <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  جاري الإرسال...
+                  Sending...
                 </>
               ) : (
                 <>
                   <Send className="w-5 h-5 ml-1" />
-                  إرسال الرسالة الآن
+                  Send Message Now
                 </>
               )}
             </Button>
@@ -165,7 +165,7 @@ export default function SendMessage({ guildId }: { guildId: string }) {
             <CardHeader className="bg-white/[0.01] border-b border-white/[0.06] py-4">
               <CardTitle className="text-sm font-bold text-white/50 flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-cyan-500 glow-cyan animate-pulse" />
-                معاينة مباشرة (Preview)
+                Live Preview
               </CardTitle>
             </CardHeader>
             <CardContent className="p-0">
@@ -193,7 +193,7 @@ export default function SendMessage({ guildId }: { guildId: string }) {
                       <span className="text-xs text-[#a3a6aa]">اليوم عند {nowArabic()}</span>
                     </div>
                     <div className="text-[#dbdee1] whitespace-pre-wrap break-words text-[15px] leading-snug">
-                      {content || <span className="text-white/20 italic">اكتب شيئاً لرؤية المعاينة...</span>}
+                      {content || <span className="text-white/20 italic">Type something to see the preview...</span>}
                     </div>
                   </div>
                 </div>
@@ -204,7 +204,7 @@ export default function SendMessage({ guildId }: { guildId: string }) {
           <div className="bg-violet-500/5 border border-violet-500/10 rounded-2xl p-5 space-y-3">
             <h3 className="text-sm font-bold text-violet-300 flex items-center gap-2">
               <ImageIcon className="w-4 h-4" />
-              تلميح الإرسال
+              Sending Hint
             </h3>
             <p className="text-xs text-white/40 leading-relaxed">
               يمكنك استخدام رموز الايموجي واختصارات ديسكورد البرمجية (Markdown) في الرسالة. الرسالة ستُرسل باسم البوت <span className="text-violet-300 font-medium">{botName}</span>.

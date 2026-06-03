@@ -76,7 +76,7 @@ export default function ReactRolesPage({ guildId }: { guildId: string }) {
   };
 
   if (isLoading) return (
-    <div className="p-6 space-y-6 page-enter" dir="rtl">
+    <div className="p-6 space-y-6 page-enter">
       <div className="flex items-center gap-3 animate-fade-in-up">
         <Skeleton className="w-10 h-10 rounded-xl shimmer" />
         <div className="space-y-2">
@@ -92,7 +92,7 @@ export default function ReactRolesPage({ guildId }: { guildId: string }) {
   );
 
   return (
-    <div className="p-6 space-y-6 page-enter max-w-5xl" dir="rtl">
+    <div className="p-6 space-y-6 page-enter max-w-5xl">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-in-up">
         <div className="flex items-center gap-4">
@@ -110,7 +110,7 @@ export default function ReactRolesPage({ guildId }: { guildId: string }) {
           className="bg-gradient-to-r from-violet-600 to-indigo-600 text-white rounded-xl shadow-[0_4px_15px_rgba(139,92,246,0.35)] hover:from-violet-500 hover:to-indigo-500 transition-all gap-2 h-10 px-6"
         >
           {mutate.isPending ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Save className="w-4 h-4" />}
-          {mutate.isPending ? "جاري الحفظ..." : "حفظ الإعدادات"}
+          {mutate.isPending ? "Saving..." : "Save Settings"}
         </Button>
       </div>
 
@@ -120,7 +120,7 @@ export default function ReactRolesPage({ guildId }: { guildId: string }) {
           <Info className="w-5 h-5 text-indigo-400" />
         </div>
         <div className="space-y-1">
-          <p className="font-bold text-white">كيفية الاستخدام:</p>
+          <p className="font-bold text-white">How to use:</p>
           <p className="leading-relaxed">قم بنسخ معرف (ID) رسالة من ديسكورد وإضافته هنا، ثم حدد الإيموجي والرتبة المقابلة له. سيقوم البوت بمراقبة التفاعلات على تلك الرسالة ومنح الرتب للأعضاء تلقائياً.</p>
         </div>
       </div>
@@ -130,7 +130,7 @@ export default function ReactRolesPage({ guildId }: { guildId: string }) {
         <CardHeader className="pb-4 pt-5 px-6 border-b border-white/[0.04] bg-white/[0.01]">
           <CardTitle className="text-md flex items-center gap-2 text-white">
             <MessageSquare className="w-5 h-5 text-indigo-400" />
-            إضافة رسالة جديدة
+            Add New Message
           </CardTitle>
           <CardDescription className="text-white/30 text-xs">أدخل معرف الرسالة التي ترغب في ربطها بنظام الرتب</CardDescription>
         </CardHeader>
@@ -139,7 +139,7 @@ export default function ReactRolesPage({ guildId }: { guildId: string }) {
             <div className="relative flex-1">
               <MousePointer2 className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
               <Input 
-                placeholder="معرف الرسالة (Message ID)..." 
+                placeholder="Message ID..." 
                 value={newMsgId} 
                 onChange={e => setNewMsgId(e.target.value.replace(/\D/g, ""))} 
                 className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-11 pr-10 font-mono text-sm focus:border-indigo-500/40" 
@@ -151,7 +151,7 @@ export default function ReactRolesPage({ guildId }: { guildId: string }) {
               className="bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] rounded-xl h-11 px-6 transition-all shrink-0"
             >
               <Plus className="w-5 h-5 mr-1" />
-              <span>إضافة</span>
+              <span>Add</span>
             </Button>
           </div>
         </CardContent>
@@ -159,15 +159,15 @@ export default function ReactRolesPage({ guildId }: { guildId: string }) {
 
       {/* Messages list */}
       <div className="space-y-4">
-        <h3 className="text-sm font-semibold text-white/40 uppercase tracking-widest mr-1">الرسائل النشطة</h3>
+        <h3 className="text-sm font-semibold text-white/40 uppercase tracking-widest mr-1">Active Messages</h3>
         {Object.keys(reactRoles).length === 0 ? (
           <div className="py-24 flex flex-col items-center justify-center text-center space-y-4 bg-white/[0.01] rounded-2xl border border-dashed border-white/[0.08] animate-fade-in">
             <div className="w-20 h-20 rounded-full bg-white/[0.02] flex items-center justify-center border border-white/[0.05] shadow-inner">
               <Smile className="w-10 h-10 text-white/10" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-xl font-bold text-white/40">لا توجد رسائل مضافة</h3>
-              <p className="text-sm text-white/20 max-w-xs mx-auto">ابدأ بإضافة أول رسالة لربطها بالتفاعلات التلقائية.</p>
+              <h3 className="text-xl font-bold text-white/40">No messages added</h3>
+              <p className="text-sm text-white/20 max-w-xs mx-auto">ابدأ بAdd أول رسالة لربطها بالتفاعلات التلقائية.</p>
             </div>
           </div>
         ) : (
@@ -217,7 +217,7 @@ export default function ReactRolesPage({ guildId }: { guildId: string }) {
                   <CardContent className="p-6 space-y-6 animate-fade-in-down">
                     {/* Existing emoji-role pairs */}
                     <div className="grid gap-3">
-                      <Label className="text-[10px] font-bold text-white/20 uppercase tracking-widest mr-1">الارتباطات الحالية</Label>
+                      <Label className="text-[10px] font-bold text-white/20 uppercase tracking-widest mr-1">Current Links</Label>
                       {Object.entries(emojiMap).length > 0 ? (
                         <div className="grid gap-2">
                           {Object.entries(emojiMap).map(([emoji, roleIds]) => (
@@ -243,7 +243,7 @@ export default function ReactRolesPage({ guildId }: { guildId: string }) {
                         </div>
                       ) : (
                         <div className="py-8 text-center bg-white/[0.01] rounded-2xl border border-dashed border-white/[0.08]">
-                           <p className="text-white/20 text-xs">لم يتم ربط أي إيموجي برتبة لهذه الرسالة</p>
+                           <p className="text-white/20 text-xs">No emoji linked to a role for this message</p>
                         </div>
                       )}
                     </div>
@@ -252,7 +252,7 @@ export default function ReactRolesPage({ guildId }: { guildId: string }) {
                     <div className="pt-6 border-t border-white/[0.05] space-y-4">
                       <div className="flex items-center gap-2">
                         <div className="w-1.5 h-1.5 rounded-full bg-indigo-500 shadow-[0_0_8px_rgba(99,102,241,0.8)]" />
-                        <h4 className="text-xs font-bold text-white uppercase tracking-wider">إضافة ربط جديد</h4>
+                        <h4 className="text-xs font-bold text-white uppercase tracking-wider">Add New Link</h4>
                       </div>
                       <div className="flex gap-3 flex-wrap">
                         <div className="relative w-32">
@@ -262,24 +262,24 @@ export default function ReactRolesPage({ guildId }: { guildId: string }) {
                             onChange={e => setNewEmoji(e.target.value)} 
                             className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-11 text-center text-xl shadow-inner focus:border-indigo-500/40" 
                           />
-                          <div className="absolute -top-2 right-2 bg-indigo-600 text-[8px] px-1 rounded uppercase font-bold text-white">إيموجي</div>
+                          <div className="absolute -top-2 right-2 bg-indigo-600 text-[8px] px-1 rounded uppercase font-bold text-white">Emoji</div>
                         </div>
                         <div className="relative flex-1 min-w-[200px]">
                           <RoleSelect
                             value={selectedRole}
                             onChange={v => setSelectedRole(v)}
                             roles={roles}
-                            placeholder="اختر رتبة..."
+                            placeholder="Select role..."
                             allowNone={false}
                           />
-                          <div className="absolute -top-2 right-2 bg-indigo-600 text-[8px] px-1 rounded uppercase font-bold text-white">الرتبة</div>
+                          <div className="absolute -top-2 right-2 bg-indigo-600 text-[8px] px-1 rounded uppercase font-bold text-white">Role</div>
                         </div>
                         <Button 
                           onClick={addEmojiRole}
                           className="bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.1] rounded-xl h-11 px-8 transition-all font-bold"
                         >
                           <Plus className="w-5 h-5 ml-1.5" />
-                          <span>ربط الآن</span>
+                          <span>Link Now</span>
                         </Button>
                       </div>
                     </div>

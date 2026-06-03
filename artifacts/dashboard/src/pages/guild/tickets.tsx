@@ -20,10 +20,10 @@ const uid = () => Math.random().toString(36).slice(2, 10);
 interface TicketCategory { id: string; name: string; emoji?: string }
 
 const BTN_COLOR_OPTIONS = [
-  { value: "Primary",   label: "أزرق",    bg: "bg-[#5865f2]",   ring: "ring-[#5865f2]" },
-  { value: "Secondary", label: "رمادي",   bg: "bg-[#4e5058]",   ring: "ring-[#4e5058]" },
-  { value: "Success",   label: "أخضر",    bg: "bg-[#248046]",   ring: "ring-[#248046]" },
-  { value: "Danger",    label: "أحمر",    bg: "bg-[#da373c]",   ring: "ring-[#da373c]" },
+  { value: "Primary",   label: "Blue",    bg: "bg-[#5865f2]",   ring: "ring-[#5865f2]" },
+  { value: "Secondary", label: "Grey",   bg: "bg-[#4e5058]",   ring: "ring-[#4e5058]" },
+  { value: "Success",   label: "Green",    bg: "bg-[#248046]",   ring: "ring-[#248046]" },
+  { value: "Danger",    label: "Red",    bg: "bg-[#da373c]",   ring: "ring-[#da373c]" },
 ];
 
 interface FormState {
@@ -48,13 +48,13 @@ interface FormState {
 }
 
 const TABS = [
-  { id: "settings",    label: "الإعدادات",    icon: Settings2 },
-  { id: "reception",   label: "الاستقبال",    icon: Inbox },
-  { id: "messages",    label: "رسالة التذكرة", icon: MessageSquare },
-  { id: "buttons",     label: "الأزرار",       icon: MousePointerClick },
-  { id: "categories",  label: "الفئات",        icon: Folder },
-  { id: "blocked",     label: "المحظورون",     icon: Lock },
-  { id: "points",      label: "النقاط",        icon: Trophy },
+  { id: "settings",    label: "Settings",    icon: Settings2 },
+  { id: "reception",   label: "Reception",    icon: Inbox },
+  { id: "messages",    label: "Ticket Message", icon: MessageSquare },
+  { id: "buttons",     label: "Buttons",       icon: MousePointerClick },
+  { id: "categories",  label: "Categories",        icon: Folder },
+  { id: "blocked",     label: "Blocked",     icon: Lock },
+  { id: "points",      label: "Points",        icon: Trophy },
 ] as const;
 
 type TabId = typeof TABS[number]["id"];
@@ -124,7 +124,7 @@ function ReceptionPreview({ ts, channels, roles, botName, botAvatarUrl }: {
 
         {ts.messageStyle === "plain" ? (
           <div className="text-white/80 text-[13px] leading-relaxed whitespace-pre-wrap">
-            <strong>{ts.receptionEmbedTitle || "🎫 فتح تذكرة دعم"}</strong>
+            <strong>{ts.receptionEmbedTitle || "🎫 Open Support Ticket"}</strong>
             {"\n"}{ts.receptionEmbedDescription || "اختر نوع التذكرة من الأسفل وسيتواصل معك فريق الدعم قريباً."}
           </div>
         ) : (
@@ -133,7 +133,7 @@ function ReceptionPreview({ ts, channels, roles, botName, botAvatarUrl }: {
               <img src={ts.ticketImage} alt="" className="w-full h-28 object-cover opacity-90" onError={() => {}} />
             )}
             <div className="px-4 py-3">
-              <div className="font-bold text-white text-[14px] mb-1">{ts.receptionEmbedTitle || "🎫 فتح تذكرة دعم"}</div>
+              <div className="font-bold text-white text-[14px] mb-1">{ts.receptionEmbedTitle || "🎫 Open Support Ticket"}</div>
               <div className="text-white/60 text-[12px] leading-relaxed">{ts.receptionEmbedDescription || "اختر نوع التذكرة من الأسفل وسيتواصل معك فريق الدعم قريباً."}</div>
             </div>
           </div>
@@ -148,13 +148,13 @@ function ReceptionPreview({ ts, channels, roles, botName, botAvatarUrl }: {
                 <span className="truncate max-w-[80px]">{cat.name}</span>
               </div>
             )) : (
-              <div className="text-white/20 text-[11px] py-2">أضف فئات لتظهر كأزرار هنا</div>
+              <div className="text-white/20 text-[11px] py-2">Add categories to show as buttons here</div>
             )}
           </div>
         ) : (
           <div className="mt-3">
             <div className="bg-[#2b2d31] border border-white/[0.08] rounded-lg px-3 py-2 text-white/40 text-[12px] flex items-center justify-between">
-              <span>{btns.length > 0 ? "🎫 اختر نوع التذكرة..." : "أضف فئات لتظهر في القائمة"}</span>
+              <span>{btns.length > 0 ? "🎫 اختر نوع التذكرة..." : "Add categories to show in the list"}</span>
               <span>▼</span>
             </div>
           </div>
@@ -163,7 +163,7 @@ function ReceptionPreview({ ts, channels, roles, botName, botAvatarUrl }: {
 
       {/* Ticket channel preview */}
       <div className="bg-[#0f0f11] rounded-2xl p-4 border border-white/[0.07] shadow-2xl">
-        <div className="text-[10px] text-white/30 uppercase tracking-widest mb-3 font-bold">معاينة — رسالة فتح التذكرة</div>
+        <div className="text-[10px] text-white/30 uppercase tracking-widest mb-3 font-bold">Preview — Ticket Open Message</div>
         <div className="flex items-center gap-2 mb-3">
           {botAvatarUrl ? (
             <img src={botAvatarUrl} className="w-7 h-7 rounded-full" alt={botName} />
@@ -175,7 +175,7 @@ function ReceptionPreview({ ts, channels, roles, botName, botAvatarUrl }: {
         </div>
         {ts.messageStyle === "embed" && (
           <div className="bg-[#2b2d31] border-l-4 border-[#5865f2] rounded-r-xl px-4 py-3 text-[13px] mb-3">
-            <div className="font-bold text-white mb-1">{ts.openedEmbedTitle || "تذكرة — 🎫 الفئة"}</div>
+            <div className="font-bold text-white mb-1">{ts.openedEmbedTitle || "🎫 Ticket — Category"}</div>
             <div className="text-white/60 text-[12px]">{ts.openedEmbedDescription || "مرحباً! اشرح مشكلتك وسيتواصل معك فريق الدعم قريباً."}</div>
           </div>
         )}
@@ -184,13 +184,13 @@ function ReceptionPreview({ ts, channels, roles, botName, botAvatarUrl }: {
             className="text-white text-[11px] py-1.5 px-4 rounded-md font-medium shadow-sm"
             style={{ background: btnBg[ts.claimButtonColor || "Primary"] ?? btnBg.Primary }}
           >
-            {ts.claimButtonLabel || "✋ استلام"}
+            {ts.claimButtonLabel || "✋ Claim"}
           </div>
           <div
             className="text-white text-[11px] py-1.5 px-4 rounded-md font-medium shadow-sm"
             style={{ background: btnBg[ts.closeButtonColor || "Danger"] ?? btnBg.Danger }}
           >
-            {ts.closeButtonLabel || "🔒 إغلاق"}
+            {ts.closeButtonLabel || "🔒 Close"}
           </div>
         </div>
       </div>
@@ -256,7 +256,7 @@ export default function TicketsPage() {
   );
   if (error || !data) return (
     <div className="max-w-4xl mx-auto p-8 text-center">
-      <div className="text-red-400 font-bold">فشل تحميل إعدادات التذاكر</div>
+      <div className="text-red-400 font-bold">Failed to load ticket settings</div>
     </div>
   );
 
@@ -338,7 +338,7 @@ export default function TicketsPage() {
               <Ticket className="w-5 h-5 text-indigo-400" />
             </div>
             <div>
-              <h1 className="text-xl font-black text-white tracking-tight">نظام التذاكر</h1>
+              <h1 className="text-xl font-black text-white tracking-tight">Ticket System</h1>
               <p className="text-white/40 text-xs">إدارة شاملة لنظام دعم التذاكر</p>
             </div>
           </div>
@@ -349,18 +349,18 @@ export default function TicketsPage() {
           className="bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl h-10 px-5 font-bold shadow-lg shadow-indigo-500/20 transition-all gap-2"
         >
           <Save className="w-4 h-4" />
-          {mutate.isPending ? "جاري الحفظ..." : "حفظ التغييرات"}
+          {mutate.isPending ? "Saving..." : "Save Changes"}
         </Button>
       </div>
 
       {mutate.isSuccess && (
         <div className="p-3 bg-green-500/10 border border-green-500/20 rounded-xl text-green-400 text-sm flex items-center gap-2 animate-fade-in">
-          <CheckCircle2 className="w-4 h-4" /> تم الحفظ بنجاح
+          <CheckCircle2 className="w-4 h-4" /> Saved successfully
         </div>
       )}
       {mutate.isError && (
         <div className="p-3 bg-red-500/10 border border-red-500/20 rounded-xl text-red-400 text-sm flex items-center gap-2">
-          <AlertCircle className="w-4 h-4" /> فشل الحفظ. حاول مجدداً.
+          <AlertCircle className="w-4 h-4" /> Save failed. Try again.
         </div>
       )}
 
@@ -388,55 +388,55 @@ export default function TicketsPage() {
       <div className="xl:grid xl:grid-cols-3 xl:gap-6">
         <div className="xl:col-span-2 space-y-6">
 
-          {/* ── الإعدادات ─────────────────────────────────────────────── */}
+          {/* ── Settings ─────────────────────────────────────────────── */}
           {activeTab === "settings" && (
             <div className="space-y-5 animate-fade-in-up">
               <Card className="bg-white/[0.02] border-white/[0.06] rounded-2xl overflow-hidden">
                 <CardHeader className="pt-6 px-6 pb-4 border-b border-white/[0.05]">
                   <CardTitle className="text-lg text-white flex items-center gap-2">
                     <Settings2 className="w-5 h-5 text-indigo-400" />
-                    الإعدادات العامة
+                    General Settings
                   </CardTitle>
-                  <CardDescription className="text-white/40">الإعدادات الأساسية لنظام التذاكر</CardDescription>
+                  <CardDescription className="text-white/40">Settings الأساسية لTicket System</CardDescription>
                 </CardHeader>
                 <CardContent className="px-6 py-6 space-y-5">
 
                   <div className="space-y-2">
-                    <div className="text-[10px] font-bold text-white/30 uppercase tracking-widest">رتبة الدعم (Staff Role)</div>
+                    <div className="text-[10px] font-bold text-white/30 uppercase tracking-widest">Support Role</div>
                     <RoleSelect
                       roles={roles}
                       value={form.staffRoleId}
                       onChange={v => setForm(f => ({ ...f, staffRoleId: v }))}
-                      placeholder="اختر رتبة الستاف..."
+                      placeholder="Select staff role..."
                     />
-                    <p className="text-[11px] text-white/25">الرتبة التي تستطيع استلام وإغلاق التذاكر</p>
+                    <p className="text-[11px] text-white/25">الرتبة التي تستطيع Claim وClose التذاكر</p>
                   </div>
 
                   <div className="space-y-2">
-                    <div className="text-[10px] font-bold text-white/30 uppercase tracking-widest">قناة اللوق (Log Channel)</div>
+                    <div className="text-[10px] font-bold text-white/30 uppercase tracking-widest">Log Channel</div>
                     <ChannelSelect
                       channels={channels.filter((c: { type: number }) => c.type === 0)}
                       value={form.logChannelId}
                       onChange={v => setForm(f => ({ ...f, logChannelId: v }))}
-                      placeholder="اختر قناة اللوق..."
+                      placeholder="Select log channel..."
                     />
                     <p className="text-[11px] text-white/25">تُرسل هنا سجلات التذاكر والنسخ الاحتياطية (transcript)</p>
                   </div>
 
                   <div className="space-y-2">
-                    <div className="text-[10px] font-bold text-white/30 uppercase tracking-widest">فئة التذاكر (Category Folder)</div>
+                    <div className="text-[10px] font-bold text-white/30 uppercase tracking-widest">Ticket Category (Folder)</div>
                     <ChannelSelect
                       channels={channels.filter((c: { type: number }) => c.type === 4)}
                       value={form.categoryId}
                       onChange={v => setForm(f => ({ ...f, categoryId: v }))}
-                      placeholder="اختر الكاتيجوري..."
+                      placeholder="Select category..."
                     />
                     <p className="text-[11px] text-white/25">الفئة (Folder) التي تُنشأ فيها قنوات التذاكر</p>
                   </div>
 
                   {/* Message Style Toggle */}
                   <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] space-y-3">
-                    <div className="text-[10px] font-bold text-white/30 uppercase tracking-widest">أسلوب الرسالة</div>
+                    <div className="text-[10px] font-bold text-white/30 uppercase tracking-widest">Message Style</div>
                     <div className="grid grid-cols-2 gap-2">
                       {(["embed", "plain"] as const).map(v => (
                         <button
@@ -459,26 +459,26 @@ export default function TicketsPage() {
             </div>
           )}
 
-          {/* ── الاستقبال ──────────────────────────────────────────────── */}
+          {/* ── Reception ──────────────────────────────────────────────── */}
           {activeTab === "reception" && (
             <div className="space-y-5 animate-fade-in-up">
               <Card className="bg-white/[0.02] border-white/[0.06] rounded-2xl overflow-hidden">
                 <CardHeader className="pt-6 px-6 pb-4 border-b border-white/[0.05]">
                   <CardTitle className="text-lg text-white flex items-center gap-2">
                     <Inbox className="w-5 h-5 text-violet-400" />
-                    قناة الاستقبال
+                    Reception Channel
                   </CardTitle>
-                  <CardDescription className="text-white/40">تحكم في رسالة الاستقبال التي يضغط عليها الأعضاء لفتح تذكرة</CardDescription>
+                  <CardDescription className="text-white/40">تحكم في رسالة Reception التي يضغط عليها الأعضاء لفتح تذكرة</CardDescription>
                 </CardHeader>
                 <CardContent className="px-6 py-6 space-y-5">
 
                   <div className="space-y-2">
-                    <div className="text-[10px] font-bold text-white/30 uppercase tracking-widest">قناة الاستقبال</div>
+                    <div className="text-[10px] font-bold text-white/30 uppercase tracking-widest">Reception Channel</div>
                     <ChannelSelect
                       channels={channels.filter((c: { type: number }) => c.type === 0)}
                       value={form.receptionChannelId}
                       onChange={v => setForm(f => ({ ...f, receptionChannelId: v }))}
-                      placeholder="اختر قناة الاستقبال..."
+                      placeholder="Select Reception Channel..."
                     />
                   </div>
 
@@ -508,17 +508,17 @@ export default function TicketsPage() {
 
                   {/* Reception Embed Title/Desc */}
                   <div className="space-y-3">
-                    <div className="text-[10px] font-bold text-white/30 uppercase tracking-widest">محتوى رسالة الاستقبال</div>
+                    <div className="text-[10px] font-bold text-white/30 uppercase tracking-widest">محتوى رسالة Reception</div>
                     <FloatField
-                      label="عنوان رسالة الاستقبال"
+                      label="عنوان رسالة Reception"
                       value={form.receptionEmbedTitle}
                       onChange={v => setForm(f => ({ ...f, receptionEmbedTitle: v }))}
-                      placeholder="مثال: 🎫 فتح تذكرة دعم"
+                      placeholder="e.g., 🎫 Open Support Ticket"
                     />
                     <div className="relative pt-2">
-                      <div className="absolute right-3 -top-1 px-1 bg-[#0d0d0f] text-[9px] text-white/40 font-semibold uppercase tracking-wider">وصف رسالة الاستقبال</div>
+                      <div className="absolute right-3 -top-1 px-1 bg-[#0d0d0f] text-[9px] text-white/40 font-semibold uppercase tracking-wider">وصف رسالة Reception</div>
                       <Textarea
-                        placeholder="مثال: اختر نوع التذكرة من الأسفل وسيتواصل معك فريق الدعم قريباً."
+                        placeholder="e.g., Choose a ticket type below and our team will reach out shortly."
                         value={form.receptionEmbedDescription}
                         onChange={e => setForm(f => ({ ...f, receptionEmbedDescription: e.target.value }))}
                         className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 text-sm focus:border-violet-500/40 resize-none min-h-[80px]"
@@ -533,7 +533,7 @@ export default function TicketsPage() {
                       <div className="relative flex-1">
                         <Image className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
                         <Input
-                          placeholder="رابط الصورة (URL)..."
+                          placeholder="Image URL..."
                           value={form.ticketImage}
                           onChange={e => setForm(f => ({ ...f, ticketImage: e.target.value }))}
                           className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-10 pr-10 text-xs focus:border-violet-500/40"
@@ -547,7 +547,7 @@ export default function TicketsPage() {
                         disabled={uploadingImg}
                         onClick={() => fileRef.current?.click()}
                         className="border-white/[0.08] bg-white/[0.03] rounded-xl hover:bg-white/[0.08] h-10 w-10"
-                        title="رفع صورة"
+                        title="Upload Image"
                       >
                         {uploadingImg ? <RefreshCw className="w-4 h-4 animate-spin text-white/50" /> : <Upload className="w-4 h-4 text-white/50" />}
                       </Button>
@@ -572,8 +572,8 @@ export default function TicketsPage() {
                   <div className="pt-2 border-t border-white/[0.05]">
                     <div className="flex items-center justify-between">
                       <div>
-                        <div className="text-sm font-bold text-white">إرسال رسالة الاستقبال</div>
-                        <div className="text-xs text-white/30 mt-0.5">ترسل رسالة في قناة الاستقبال المحددة بشكل فوري</div>
+                        <div className="text-sm font-bold text-white">Send Reception Message</div>
+                        <div className="text-xs text-white/30 mt-0.5">ترسل رسالة في Reception Channel المحددة بشكل فوري</div>
                       </div>
                       <Button
                         onClick={handleSendReception}
@@ -591,14 +591,14 @@ export default function TicketsPage() {
                         {sendStatus === "loading" ? "جاري الإرسال..." :
                          sendStatus === "ok" ? "تم الإرسال!" :
                          sendStatus === "error" ? "فشل الإرسال" :
-                         "إرسال رسالة الاستقبال"}
+                         "Send Reception Message"}
                       </Button>
                     </div>
                     {sendStatus === "error" && sendError && (
                       <div className="mt-2 text-xs text-red-400 bg-red-400/10 rounded-lg px-3 py-2">{sendError}</div>
                     )}
                     {!form.receptionChannelId && (
-                      <p className="mt-2 text-[11px] text-yellow-400/70">حدد قناة الاستقبال أولاً ثم احفظ التغييرات</p>
+                      <p className="mt-2 text-[11px] text-yellow-400/70">حدد Reception Channel أولاً ثم اSave Changes</p>
                     )}
                   </div>
                 </CardContent>
@@ -606,7 +606,7 @@ export default function TicketsPage() {
             </div>
           )}
 
-          {/* ── رسالة التذكرة ─────────────────────────────────────────── */}
+          {/* ── Ticket Message ─────────────────────────────────────────── */}
           {activeTab === "messages" && (
             <div className="space-y-5 animate-fade-in-up">
               <Card className="bg-white/[0.02] border-white/[0.06] rounded-2xl overflow-hidden">
@@ -619,38 +619,38 @@ export default function TicketsPage() {
                 </CardHeader>
                 <CardContent className="px-6 py-6 space-y-4">
                   <FloatField
-                    label="عنوان رسالة التذكرة"
+                    label="عنوان Ticket Message"
                     value={form.openedEmbedTitle}
                     onChange={v => setForm(f => ({ ...f, openedEmbedTitle: v }))}
-                    placeholder="مثال: 🎫 تذكرة — دعم فني"
+                    placeholder="e.g., 🎫 Ticket — Tech Support"
                   />
                   <div className="relative pt-2">
-                    <div className="absolute right-3 -top-1 px-1 bg-[#0d0d0f] text-[9px] text-white/40 font-semibold uppercase tracking-wider">وصف رسالة التذكرة</div>
+                    <div className="absolute right-3 -top-1 px-1 bg-[#0d0d0f] text-[9px] text-white/40 font-semibold uppercase tracking-wider">وصف Ticket Message</div>
                     <Textarea
-                      placeholder="مثال: مرحباً! اشرح مشكلتك وسيتواصل معك فريق الدعم قريباً."
+                      placeholder="e.g., Hello! Describe your issue and our team will reach out shortly."
                       value={form.openedEmbedDescription}
                       onChange={e => setForm(f => ({ ...f, openedEmbedDescription: e.target.value }))}
                       className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 text-sm focus:border-blue-500/40 resize-none min-h-[100px]"
                     />
                   </div>
                   <div className="p-4 rounded-xl bg-blue-500/5 border border-blue-500/10 text-xs text-white/50">
-                    <strong className="text-blue-400">ملاحظة:</strong> تظهر هذه الرسالة تلقائياً عند فتح أي تذكرة سواء من أزرار الاستقبال أو أمر <code className="bg-black/30 px-1 rounded">!admin</code>. يُضاف اسم الفئة والعضو تلقائياً كحقول.
+                    <strong className="text-blue-400">ملاحظة:</strong> تظهر هذه الرسالة تلقائياً عند فتح أي تذكرة سواء من أزرار Reception أو أمر <code className="bg-black/30 px-1 rounded">!admin</code>. يُضاف اسم الفئة والعضو تلقائياً كحقول.
                   </div>
                 </CardContent>
               </Card>
             </div>
           )}
 
-          {/* ── الأزرار ───────────────────────────────────────────────── */}
+          {/* ── Buttons ───────────────────────────────────────────────── */}
           {activeTab === "buttons" && (
             <div className="space-y-5 animate-fade-in-up">
               <Card className="bg-white/[0.02] border-white/[0.06] rounded-2xl overflow-hidden">
                 <CardHeader className="pt-6 px-6 pb-4 border-b border-white/[0.05]">
                   <CardTitle className="text-lg text-white flex items-center gap-2">
                     <MousePointerClick className="w-5 h-5 text-amber-400" />
-                    تخصيص الأزرار
+                    تخصيص Buttons
                   </CardTitle>
-                  <CardDescription className="text-white/40">أزرار الاستلام والإغلاق تظهر داخل قناة التذكرة — متاحة فقط للستاف وأصحاب الصلاحيات</CardDescription>
+                  <CardDescription className="text-white/40">أزرار الClaim والClose تظهر داخل قناة التذكرة — متاحة فقط للستاف وأصحاب الصلاحيات</CardDescription>
                 </CardHeader>
                 <CardContent className="px-6 py-6 space-y-6">
 
@@ -658,13 +658,13 @@ export default function TicketsPage() {
                   <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] space-y-4">
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-blue-400" />
-                      <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest">زر الاستلام (Claim)</span>
+                      <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest">زر الClaim (Claim)</span>
                     </div>
                     <FloatField
                       label="نص الزر"
                       value={form.claimButtonLabel}
                       onChange={v => setForm(f => ({ ...f, claimButtonLabel: v }))}
-                      placeholder="مثال: ✋ استلام"
+                      placeholder="e.g., ✋ Claim"
                     />
                     <div className="space-y-2">
                       <div className="text-[10px] text-white/30 font-semibold uppercase tracking-wider">لون الزر</div>
@@ -674,7 +674,7 @@ export default function TicketsPage() {
                       className="inline-flex items-center gap-2 text-white text-[12px] py-1.5 px-4 rounded-md font-medium shadow-sm"
                       style={{ background: ({ Primary: "#5865f2", Secondary: "#4e5058", Success: "#248046", Danger: "#da373c" } as any)[form.claimButtonColor] ?? "#5865f2" }}
                     >
-                      {form.claimButtonLabel || "✋ استلام"}
+                      {form.claimButtonLabel || "✋ Claim"}
                     </div>
                   </div>
 
@@ -682,13 +682,13 @@ export default function TicketsPage() {
                   <div className="p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] space-y-4">
                     <div className="flex items-center gap-2">
                       <div className="w-2 h-2 rounded-full bg-red-400" />
-                      <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest">زر الإغلاق (Close)</span>
+                      <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest">زر الClose (Close)</span>
                     </div>
                     <FloatField
                       label="نص الزر"
                       value={form.closeButtonLabel}
                       onChange={v => setForm(f => ({ ...f, closeButtonLabel: v }))}
-                      placeholder="مثال: 🔒 إغلاق"
+                      placeholder="e.g., 🔒 Close"
                     />
                     <div className="space-y-2">
                       <div className="text-[10px] text-white/30 font-semibold uppercase tracking-wider">لون الزر</div>
@@ -698,19 +698,19 @@ export default function TicketsPage() {
                       className="inline-flex items-center gap-2 text-white text-[12px] py-1.5 px-4 rounded-md font-medium shadow-sm"
                       style={{ background: ({ Primary: "#5865f2", Secondary: "#4e5058", Success: "#248046", Danger: "#da373c" } as any)[form.closeButtonColor] ?? "#da373c" }}
                     >
-                      {form.closeButtonLabel || "🔒 إغلاق"}
+                      {form.closeButtonLabel || "🔒 Close"}
                     </div>
                   </div>
 
                   <div className="p-3 rounded-xl bg-amber-500/5 border border-amber-500/10 text-[12px] text-white/50">
-                    <strong className="text-amber-400">صلاحيات الأزرار:</strong> فقط الأعضاء الذين لديهم رتبة الستاف المحددة، أو صلاحية <code className="bg-black/30 px-1 rounded">Administrator</code>، أو المضافون في قائمة Owners البوت يستطيعون استخدام هذه الأزرار.
+                    <strong className="text-amber-400">صلاحيات Buttons:</strong> فقط الأعضاء الذين لديهم رتبة الستاف المحددة، أو صلاحية <code className="bg-black/30 px-1 rounded">Administrator</code>، أو المضافون في قائمة Owners البوت يستطيعون استخدام هذه Buttons.
                   </div>
                 </CardContent>
               </Card>
             </div>
           )}
 
-          {/* ── الفئات ───────────────────────────────────────────────── */}
+          {/* ── Categories ───────────────────────────────────────────────── */}
           {activeTab === "categories" && (
             <div className="space-y-5 animate-fade-in-up">
               <Card className="bg-white/[0.02] border-white/[0.06] rounded-2xl overflow-hidden">
@@ -719,7 +719,7 @@ export default function TicketsPage() {
                     <Folder className="w-5 h-5 text-indigo-400" />
                     فئات التذاكر ({form.categories.length})
                   </CardTitle>
-                  <CardDescription className="text-white/40">الفئات التي يختار منها الأعضاء نوع التذكرة</CardDescription>
+                  <CardDescription className="text-white/40">Categories التي يختار منها الأعضاء نوع التذكرة</CardDescription>
                 </CardHeader>
                 <CardContent className="px-6 py-6 space-y-5">
                   {/* Add new category */}
@@ -735,7 +735,7 @@ export default function TicketsPage() {
                     </div>
                     <div className="flex-1 relative">
                       <Input
-                        placeholder="اسم الفئة... (مثال: دعم فني)"
+                        placeholder="Category name... (e.g., Tech Support)"
                         value={newCat.name}
                         onChange={e => setNewCat(n => ({ ...n, name: e.target.value }))}
                         className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-10 text-sm focus:border-indigo-500/40"
@@ -771,7 +771,7 @@ export default function TicketsPage() {
                             <span className="text-2xl">{cat.emoji || "🎫"}</span>
                             <div>
                               <span className="font-bold text-white text-sm">{cat.name}</span>
-                              <div className="text-[10px] text-white/25 uppercase tracking-wider">فئة #{idx + 1}</div>
+                              <div className="text-[10px] text-white/25 uppercase tracking-wider">Category #{idx + 1}</div>
                             </div>
                           </div>
                           <Button
@@ -785,7 +785,7 @@ export default function TicketsPage() {
                         <div className="relative pt-2">
                           <div className="absolute right-3 -top-1 px-1 bg-[#0d0d0f] text-[9px] text-white/40 font-semibold uppercase tracking-wider">موضوع القناة (Topic)</div>
                           <Input
-                            placeholder={`موضوع قناة تذكرة "${cat.name}"...`}
+                            placeholder={`Ticket channel topic for "${cat.name}"...`}
                             value={form.categoryTopics[cat.name] ?? ""}
                             onChange={e => setForm(f => ({ ...f, categoryTopics: { ...f.categoryTopics, [cat.name]: e.target.value } }))}
                             className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-9 text-xs focus:border-indigo-500/40"
@@ -806,14 +806,14 @@ export default function TicketsPage() {
             </div>
           )}
 
-          {/* ── المحظورون ────────────────────────────────────────────── */}
+          {/* ── Blocked ────────────────────────────────────────────── */}
           {activeTab === "blocked" && (
             <div className="space-y-5 animate-fade-in-up">
               <Card className="bg-white/[0.02] border-white/[0.06] rounded-2xl overflow-hidden">
                 <CardHeader className="pt-6 px-6 pb-4 border-b border-white/[0.05]">
                   <CardTitle className="text-lg text-white flex items-center gap-2">
                     <Lock className="w-5 h-5 text-red-400" />
-                    المحظورون من النظام
+                    Blocked من النظام
                   </CardTitle>
                   <CardDescription className="text-white/40">لن يتمكن هؤلاء المستخدمون من فتح أي تذاكر</CardDescription>
                 </CardHeader>
@@ -822,7 +822,7 @@ export default function TicketsPage() {
                     <div className="relative flex-1">
                       <Users className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
                       <Input
-                        placeholder="آيدي المستخدم (مثال: 123456789012345678)..."
+                        placeholder="User ID (e.g., 123456789012345678)..."
                         value={newBlocked}
                         onChange={e => setNewBlocked(e.target.value)}
                         className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-11 pr-10 focus:border-red-500/40"
@@ -872,7 +872,7 @@ export default function TicketsPage() {
             </div>
           )}
 
-          {/* ── النقاط ──────────────────────────────────────────────── */}
+          {/* ── Points ──────────────────────────────────────────────── */}
           {activeTab === "points" && (
             <div className="space-y-5 animate-fade-in-up">
               <Card className="bg-white/[0.02] border-white/[0.06] rounded-2xl overflow-hidden">
@@ -881,7 +881,7 @@ export default function TicketsPage() {
                     <Trophy className="w-5 h-5 text-yellow-400" />
                     لوحة شرف الستاف
                   </CardTitle>
-                  <CardDescription className="text-white/40">نقاط الستاف المكتسبة من استلام التذاكر</CardDescription>
+                  <CardDescription className="text-white/40">نقاط الستاف المكتسبة من Claim التذاكر</CardDescription>
                 </CardHeader>
                 <CardContent className="px-6 py-6">
                   {sortedPoints.length > 0 ? (
@@ -911,7 +911,7 @@ export default function TicketsPage() {
                     <div className="text-center py-14 bg-white/[0.01] rounded-2xl border border-dashed border-white/[0.08]">
                       <Trophy className="w-12 h-12 mx-auto mb-4 opacity-10 text-yellow-400" />
                       <p className="text-white/30 text-sm">لا توجد نقاط بعد</p>
-                      <p className="text-[10px] text-white/20 mt-1">يحصل الستاف على نقطة عند استلام كل تذكرة</p>
+                      <p className="text-[10px] text-white/20 mt-1">يحصل الستاف على نقطة عند Claim كل تذكرة</p>
                     </div>
                   )}
                 </CardContent>
@@ -926,7 +926,7 @@ export default function TicketsPage() {
             <div className="flex items-center justify-between mb-4 px-1">
               <div className="flex items-center gap-2">
                 <div className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse shadow-[0_0_8px_rgba(99,102,241,0.8)]" />
-                <h3 className="text-sm font-bold text-white/90">معاينة Discord</h3>
+                <h3 className="text-sm font-bold text-white/90">Discord Preview</h3>
               </div>
               <Badge variant="outline" className="text-[9px] border-indigo-500/20 text-indigo-400 bg-indigo-500/5 uppercase tracking-wider px-2">Live</Badge>
             </div>

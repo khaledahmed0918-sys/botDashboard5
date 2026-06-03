@@ -63,7 +63,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
   const [loadingCmds, setLoadingCmds] = useState(true);
   const [cmdConfigs, setCmdConfigs] = useState<Record<string, CmdConfig>>({});
   const [search, setSearch] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState("الكل");
+  const [categoryFilter, setCategoryFilter] = useState("All");
   const [expandedCmd, setExpandedCmd] = useState<string | null>(null);
   const [editingMap, setEditingMap] = useState<Record<string, EditingState>>({});
   const [savingCmds, setSavingCmds] = useState<Set<string>>(new Set());
@@ -124,11 +124,11 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
     }
   };
 
-  const categories = ["الكل", ...Array.from(new Set(allCommands.map(c => c.category)))];
+  const categories = ["All", ...Array.from(new Set(allCommands.map(c => c.category)))];
   const filtered = allCommands.filter(cmd => {
     const q = search.toLowerCase();
     const matchSearch = !q || cmd.name.toLowerCase().includes(q) || cmd.desc.includes(q) || cmd.category.includes(q);
-    const matchCat = categoryFilter === "الكل" || cmd.category === categoryFilter;
+    const matchCat = categoryFilter === "All" || cmd.category === categoryFilter;
     return matchSearch && matchCat;
   });
 
@@ -138,7 +138,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
 
   if (guildLoading || loadingCmds) {
     return (
-      <div className="p-6 space-y-6 page-enter" dir="rtl">
+      <div className="p-6 space-y-6 page-enter">
         <div className="flex items-center gap-3 animate-fade-in-up">
           <Skeleton className="w-10 h-10 rounded-xl shimmer" />
           <div className="space-y-2">
@@ -154,7 +154,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
   }
 
   return (
-    <div className="p-4 md:p-6 space-y-6 page-enter max-w-6xl" dir="rtl">
+    <div className="p-4 md:p-6 space-y-6 page-enter max-w-6xl">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-in-up">
         <div className="flex items-center gap-4">
@@ -162,9 +162,9 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
             <Terminal className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">إدارة الأوامر</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-white">Command Manager</h1>
             <p className="text-white/60 text-sm">
-              <span className="text-violet-400 font-bold">{allCommands.length}</span> أمر متاح — <span className="text-emerald-400">{enabledCount}</span> مفعّل، <span className="text-red-400">{allCommands.length - enabledCount}</span> معطّل
+              <span className="text-violet-400 font-bold">{allCommands.length}</span> commands — <span className="text-emerald-400">{enabledCount}</span> enabled, <span className="text-red-400">{allCommands.length - enabledCount}</span> disabled
             </p>
           </div>
         </div>
@@ -175,7 +175,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
           onClick={fetchAll}
         >
           <RefreshCw className="w-4 h-4 text-violet-400" /> 
-          <span className="text-xs font-bold">تحديث القائمة</span>
+          <span className="text-xs font-bold">Refresh List</span>
         </Button>
       </div>
 
@@ -192,10 +192,10 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
                   : "text-white/40 hover:text-white/80 hover:bg-white/[0.03]"
               }`}
             >
-              {cat === "الكل" && <Filter className="w-3 h-3" />}
+              {cat === "All" && <Filter className="w-3 h-3" />}
               {cat}
               <Badge variant="outline" className={`h-4 px-1 text-[9px] border-white/10 ${categoryFilter === cat ? "text-white/60" : "text-white/20"}`}>
-                {cat === "الكل" ? allCommands.length : allCommands.filter(c => c.category === cat).length}
+                {cat === "All" ? allCommands.length : allCommands.filter(c => c.category === cat).length}
               </Badge>
             </button>
           ))}
@@ -206,7 +206,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
           <Input
             value={search}
             onChange={e => setSearch(e.target.value)}
-            placeholder="ابحث عن أمر معين بالاسم أو الوصف..."
+            placeholder="Search by name or description..."
             className="bg-white/[0.03] border-white/[0.08] rounded-2xl text-white/90 h-12 pr-11 focus:border-violet-500/40 transition-all placeholder:text-white/20"
           />
         </div>
@@ -249,9 +249,9 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
                       <span className={`text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-lg border ${catColor}`}>
                         {cmd.category}
                       </span>
-                      {isDirty && <Badge className="bg-violet-500 text-white text-[9px] h-4">تغييرات غير محفوظة</Badge>}
+                      {isDirty && <Badge className="bg-violet-500 text-white text-[9px] h-4">Unsaved changes</Badge>}
                     </div>
-                    <p className="text-xs text-white/40 truncate font-medium">{cmd.desc || "لا يوجد وصف لهذا الأمر"}</p>
+                    <p className="text-xs text-white/40 truncate font-medium">{cmd.desc || "No description for this command"}</p>
                   </div>
                   
                   <div className="flex items-center gap-2 shrink-0">
@@ -289,7 +289,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
                       <div className="space-y-3">
                         <div className="flex items-center gap-2 text-xs font-bold text-white/30 uppercase tracking-[0.15em] mb-1">
                           <Zap className="w-3 h-3" />
-                          الاختصارات (Aliases)
+                          Aliases
                         </div>
                         <div className="flex flex-wrap gap-1.5 min-h-[32px]">
                           {editing.aliases.map(alias => (
@@ -302,7 +302,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
                               <X className="w-3 h-3 text-white/20 group-hover:text-red-400" />
                             </Badge>
                           ))}
-                          {!editing.aliases.length && <p className="text-[11px] text-white/20 font-medium italic">لا توجد اختصارات</p>}
+                          {!editing.aliases.length && <p className="text-[11px] text-white/20 font-medium italic">No aliases</p>}
                         </div>
                         <div className="flex gap-2">
                           <Input
@@ -313,7 +313,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
                                 setEditing(cmd.name, s => ({ ...s, aliases: [...s.aliases.filter(a => a !== s.newAlias.trim()), s.newAlias.trim()], newAlias: "" }));
                               }
                             }}
-                            placeholder="أدخل اختصاراً..."
+                            placeholder="Enter an alias..."
                             className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-9 text-xs focus:border-violet-500/40 shadow-inner"
                           />
                           <Button
@@ -332,7 +332,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
                       <div className="space-y-3">
                         <div className="flex items-center gap-2 text-xs font-bold text-white/30 uppercase tracking-[0.15em] mb-1">
                           <ShieldCheck className="w-3.5 h-3.5" />
-                          الرتب المسموح لها
+                          Allowed Roles
                         </div>
                         <div className="flex flex-wrap gap-1.5 min-h-[32px]">
                           {editing.allowedRoles.map(roleId => {
@@ -351,7 +351,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
                           {!editing.allowedRoles.length && (
                             <div className="flex items-center gap-1 text-[11px] text-emerald-400/60 font-medium">
                                <ShieldCheck className="w-3 h-3" />
-                               بدون قيود (الكل)
+                               بدون قيود (All)
                             </div>
                           )}
                         </div>
@@ -362,7 +362,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
                               setEditing(cmd.name, s => ({ ...s, allowedRoles: [...s.allowedRoles, v] }));
                           }}
                           roles={roles.filter(r => r.name !== "@everyone" && !editing.allowedRoles.includes(r.id))}
-                          placeholder="أضف رتبة مسموح لها..."
+                          placeholder="Add allowed role..."
                           allowNone={false}
                           className="h-9 text-xs"
                         />
@@ -372,7 +372,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
                       <div className="space-y-3">
                         <div className="flex items-center gap-2 text-xs font-bold text-white/30 uppercase tracking-[0.15em] mb-1">
                           <UserCheck className="w-3.5 h-3.5" />
-                          أعضاء محددون (ID)
+                          Specific Members (ID)
                         </div>
                         <div className="flex flex-wrap gap-1.5 min-h-[32px]">
                           {editing.allowedUsers.map(uid => (
@@ -385,7 +385,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
                               <X className="w-3 h-3 text-white/20 group-hover:text-red-400" />
                             </Badge>
                           ))}
-                          {!editing.allowedUsers.length && <p className="text-[11px] text-white/20 font-medium italic">لا توجد استثناءات</p>}
+                          {!editing.allowedUsers.length && <p className="text-[11px] text-white/20 font-medium italic">No exceptions</p>}
                         </div>
                         <div className="flex gap-2">
                           <Input
@@ -395,7 +395,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
                               if (e.key === "Enter" && editing.newUser.trim())
                                 setEditing(cmd.name, s => ({ ...s, allowedUsers: [...s.allowedUsers.filter(u => u !== s.newUser.trim()), s.newUser.trim()], newUser: "" }));
                             }}
-                            placeholder="User ID (18-19 رقماً)..."
+                            placeholder="User ID (18-19 digits)..."
                             className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-9 text-xs focus:border-violet-500/40 shadow-inner"
                             dir="ltr"
                           />
@@ -421,7 +421,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
                         disabled={isSaving}
                       >
                         {isSaving ? <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Save className="w-3.5 h-3.5" />}
-                        {isSaving ? "جاري الحفظ..." : "حفظ التغييرات"}
+                        {isSaving ? "Saving..." : "Save Changes"}
                       </Button>
                       <Button 
                         size="sm" 
@@ -430,7 +430,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
                         onClick={() => cancelEdit(cmd.name)}
                       >
                         <RotateCcw className="w-3.5 h-3.5" /> 
-                        إلغاء التعديلات
+                        Cancel Changes
                       </Button>
                       
                       {isDirty && (
@@ -456,7 +456,7 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
             <Button 
               variant="link" 
               className="mt-4 text-violet-400 hover:text-violet-300 font-bold" 
-              onClick={() => { setSearch(""); setCategoryFilter("الكل"); }}
+              onClick={() => { setSearch(""); setCategoryFilter("All"); }}
             >
               عرض كافة الأوامر
             </Button>
@@ -464,14 +464,14 @@ export default function CommandsPage({ guildId }: { guildId: string }) {
         )}
       </div>
 
-      <div className="p-6 rounded-[2rem] bg-white/[0.02] border border-white/[0.06] text-sm text-white/50 animate-fade-in-up delay-300" dir="rtl">
+      <div className="p-6 rounded-[2rem] bg-white/[0.02] border border-white/[0.06] text-sm text-white/50 animate-fade-in-up delay-300">
         <div className="flex gap-5">
           <div className="w-12 h-12 rounded-2xl bg-violet-500/10 flex items-center justify-center flex-shrink-0 border border-violet-500/20 shadow-inner">
             <ShieldCheck className="w-6 h-6 text-violet-400" />
           </div>
           <div className="space-y-2">
-            <h4 className="font-bold text-white text-md">حول صلاحيات الأوامر</h4>
-            <p className="leading-relaxed">يمكنك التحكم في من يمكنه استخدام كل أمر على حدة. إذا لم يتم تحديد رتب أو أعضاء، فسيكون الأمر متاحاً للجميع (حسب صلاحيات ديسكورد الأساسية). إضافة رتبة معينة تجعل الأمر متاحاً <span className="text-violet-400 font-bold">فقط</span> لحاملي تلك الرتبة.</p>
+            <h4 className="font-bold text-white text-md">About Command Permissions</h4>
+            <p className="leading-relaxed">يمكنك التحكم في من يمكنه استخدام كل أمر على حدة. إذا لم يتم تحديد رتب أو أعضاء، فسيكون الavailable commandاً للجميع (حسب صلاحيات ديسكورد الأساسية). إضافة رتبة معينة تجعل الavailable commandاً <span className="text-violet-400 font-bold">فقط</span> لحاملي تلك الرتبة.</p>
           </div>
         </div>
       </div>

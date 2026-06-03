@@ -102,7 +102,7 @@ export default function OwnersPage({ guildId }: { guildId: string }) {
   };
 
   if (isLoading) return (
-    <div className="p-6 space-y-6 page-enter" dir="rtl">
+    <div className="p-6 space-y-6 page-enter">
       <div className="flex items-center gap-4 mb-2">
         <Skeleton className="w-12 h-12 rounded-2xl" />
         <div className="space-y-2">
@@ -115,7 +115,7 @@ export default function OwnersPage({ guildId }: { guildId: string }) {
   );
 
   return (
-    <div className="p-6 space-y-8 page-enter max-w-4xl mx-auto" dir="rtl">
+    <div className="p-6 space-y-8 page-enter max-w-4xl mx-auto">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 animate-fade-in-up">
         <div className="flex items-center gap-4">
@@ -123,7 +123,7 @@ export default function OwnersPage({ guildId }: { guildId: string }) {
             <Crown className="w-6 h-6 text-amber-400" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-white tracking-tight">أصحاب البوت</h1>
+            <h1 className="text-2xl font-bold text-white tracking-tight">Bot Owners</h1>
             <p className="text-sm text-white/50">إدارة المستخدمين الذين يملكون صلاحيات التحكم الكاملة في البوت</p>
           </div>
         </div>
@@ -131,7 +131,7 @@ export default function OwnersPage({ guildId }: { guildId: string }) {
           {!isOwner && (
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs text-rose-300">
               <Lock className="w-3.5 h-3.5" />
-              <span>للمشاهدة فقط</span>
+              <span>View Only</span>
             </div>
           )}
           <Button
@@ -139,7 +139,7 @@ export default function OwnersPage({ guildId }: { guildId: string }) {
             disabled={mutate.isPending || !isOwner}
             className="bg-gradient-to-r from-amber-600 to-yellow-600 text-white rounded-xl shadow-[0_4px_15px_rgba(245,158,11,0.3)] hover:from-amber-500 hover:to-yellow-500 active:scale-95 transition-all h-10 px-8 gap-2 disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            {mutate.isPending ? "جاري الحفظ..." : <><Save className="w-4 h-4" /> حفظ القائمة</>}
+            {mutate.isPending ? "Saving..." : <><Save className="w-4 h-4" /> Save List</>}
           </Button>
         </div>
       </div>
@@ -151,9 +151,9 @@ export default function OwnersPage({ guildId }: { guildId: string }) {
             <Lock className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-sm font-bold text-rose-200/80">صلاحية محدودة</p>
+            <p className="text-sm font-bold text-rose-200/80">Limited Permission</p>
             <p className="text-xs text-white/40 mt-1 leading-relaxed">
-              فقط صاحب الاشتراك يمكنه إضافة أو إزالة المسؤولين. يمكنك مشاهدة القائمة الحالية فقط.
+              فقط صاحب الاشتراك يمكنه Add أو إزالة المسؤولين. يمكنك مشاهدة القائمة الحالية فقط.
             </p>
           </div>
         </div>
@@ -169,7 +169,7 @@ export default function OwnersPage({ guildId }: { guildId: string }) {
                   <div className="p-2 rounded-xl bg-white/[0.05]">
                     <LayoutGrid className="w-5 h-5 text-amber-400" />
                   </div>
-                  <CardTitle className="text-lg font-bold text-white">المسؤولون الحاليون</CardTitle>
+                  <CardTitle className="text-lg font-bold text-white">Current Admins</CardTitle>
                 </div>
                 <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/20">{owners.length} مسؤول</Badge>
               </div>
@@ -184,7 +184,7 @@ export default function OwnersPage({ guildId }: { guildId: string }) {
                       {isOwner ? <UserPlus className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
                     </div>
                     <Input
-                      placeholder={isOwner ? "أدخل آيدي المستخدم (User ID)..." : "للمشاهدة فقط..."}
+                      placeholder={isOwner ? "Enter User ID..." : "View Only..."}
                       value={newOwner}
                       onChange={e => handleNewOwnerChange(e.target.value)}
                       className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-11 pr-10 focus:border-amber-500/50 transition-all font-mono placeholder:font-sans placeholder:text-white/20"
@@ -241,7 +241,7 @@ export default function OwnersPage({ guildId }: { guildId: string }) {
                           <p className="text-[10px] text-white/25 font-mono mt-0.5">{newOwner.trim()}</p>
                         </>
                       ) : fetchingMember ? (
-                        <p className="text-xs text-white/40">جاري البحث...</p>
+                        <p className="text-xs text-white/40">Searching...</p>
                       ) : (
                         <p className="text-xs text-white/40 font-mono">{newOwner.trim()}</p>
                       )}
@@ -304,7 +304,7 @@ export default function OwnersPage({ guildId }: { guildId: string }) {
                               <User className="w-3 h-3 text-white/20 flex-shrink-0" />
                               <p className="text-xs font-mono text-white/50 truncate">{id}</p>
                             </div>
-                            <p className="text-[10px] text-white/20">لا توجد معلومات</p>
+                            <p className="text-[10px] text-white/20">No information found</p>
                           </>
                         )}
                       </div>
@@ -324,7 +324,7 @@ export default function OwnersPage({ guildId }: { guildId: string }) {
                 {!owners.length && (
                   <div className="col-span-full py-10 flex flex-col items-center justify-center text-center space-y-3 opacity-20">
                     <Crown className="w-12 h-12" />
-                    <p className="text-sm font-medium">لا يوجد مسؤولون مضافون حالياً</p>
+                    <p className="text-sm font-medium">No admins added currently</p>
                   </div>
                 )}
               </div>
@@ -341,10 +341,10 @@ export default function OwnersPage({ guildId }: { guildId: string }) {
             <div className="relative z-10 space-y-4">
               <div className="flex items-center gap-2.5">
                 <ShieldAlert className="w-5 h-5 text-amber-500" />
-                <h3 className="text-sm font-bold text-amber-200/80 uppercase tracking-wider">تنبيه أمني</h3>
+                <h3 className="text-sm font-bold text-amber-200/80 uppercase tracking-wider">Security Alert</h3>
               </div>
               <p className="text-xs text-white/50 leading-relaxed">
-                أصحاب البوت المضافون هنا يملكون صلاحيات متقدمة جداً تسمح لهم بتجاوز أنظمة الحماية واستخدام أوامر الإدارة الحساسة.
+                Bot Owners المضافون هنا يملكون صلاحيات متقدمة جداً تسمح لهم بتجاوز أنظمة الحماية واستخدام أوامر الإدارة الحساسة.
               </p>
               <div className="p-3 rounded-xl bg-black/20 border border-white/5">
                 <p className="text-[10px] text-white/30 leading-relaxed italic">
@@ -357,7 +357,7 @@ export default function OwnersPage({ guildId }: { guildId: string }) {
 
           <Card className="bg-white/[0.01] border border-white/[0.05] rounded-2xl p-5">
             <div className="space-y-3">
-              <p className="text-[10px] font-bold text-white/20 uppercase tracking-widest">معلومات إضافية</p>
+              <p className="text-[10px] font-bold text-white/20 uppercase tracking-widest">Additional Information</p>
               <div className="flex items-center gap-3 text-xs text-white/40">
                 <div className="w-1.5 h-1.5 rounded-full bg-amber-500 flex-shrink-0" />
                 <span>الصلاحيات تُطبق في هذا السيرفر فقط.</span>

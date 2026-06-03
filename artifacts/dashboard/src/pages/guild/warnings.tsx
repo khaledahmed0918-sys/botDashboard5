@@ -11,7 +11,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 function formatDate(ts: string) {
   try {
-    return new Date(ts).toLocaleString("ar-SA", { dateStyle: "medium", timeStyle: "short" });
+    return new Date(ts).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
   } catch {
     return ts;
   }
@@ -29,11 +29,11 @@ export default function Warnings({ guildId }: { guildId: string }) {
       apiFetch(`/api/guilds/${guildId}/warnings/${warnId}`, { method: "DELETE" }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["guild-query", guildId, "warnings"] });
-      toast({ title: "✅ تم الحذف", description: "تم حذف التحذير بنجاح." });
+      toast({ title: "✅ Deleted", description: "تم حذف التحذير بنجاح." });
       setDeletingId(null);
     },
     onError: () => {
-      toast({ title: "❌ فشل الحذف", description: "حدث خطأ أثناء الحذف.", variant: "destructive" });
+      toast({ title: "❌ Failed", description: "حدث خطأ أثناء الحذف.", variant: "destructive" });
       setDeletingId(null);
     },
   });
@@ -56,13 +56,13 @@ export default function Warnings({ guildId }: { guildId: string }) {
   const list = warnings ?? [];
 
   return (
-    <div className="p-6 space-y-6 page-enter" dir="rtl">
+    <div className="p-6 space-y-6 page-enter">
       <div className="flex items-center gap-4 animate-fade-in-up">
         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-[0_0_20px_rgba(245,158,11,0.3)] glow-amber">
           <ShieldAlert className="w-6 h-6 text-white" />
         </div>
         <div>
-          <h1 className="text-3xl font-black gradient-text">إدارة التحذيرات</h1>
+          <h1 className="text-3xl font-black gradient-text">Warnings</h1>
           <p className="text-white/60">يوجد {list.length} تحذير مسجل في السيرفر</p>
         </div>
       </div>
@@ -71,17 +71,17 @@ export default function Warnings({ guildId }: { guildId: string }) {
         <Table className="data-table">
           <TableHeader className="bg-white/[0.03]">
             <TableRow className="border-white/[0.06] hover:bg-transparent">
-              <TableHead className="text-right text-white/50 h-12">
-                <div className="flex items-center gap-2"><User className="w-4 h-4" /> العضو</div>
+              <TableHead className="text-left text-white/50 h-12">
+                <div className="flex items-center gap-2"><User className="w-4 h-4" /> Member</div>
               </TableHead>
-              <TableHead className="text-right text-white/50 h-12">
-                <div className="flex items-center gap-2"><Shield className="w-4 h-4" /> المشرف</div>
+              <TableHead className="text-left text-white/50 h-12">
+                <div className="flex items-center gap-2"><Shield className="w-4 h-4" /> Moderator</div>
               </TableHead>
-              <TableHead className="text-right text-white/50 h-12">
-                <div className="flex items-center gap-2"><MessageSquare className="w-4 h-4" /> السبب</div>
+              <TableHead className="text-left text-white/50 h-12">
+                <div className="flex items-center gap-2"><MessageSquare className="w-4 h-4" /> Reason</div>
               </TableHead>
-              <TableHead className="text-right text-white/50 h-12">
-                <div className="flex items-center gap-2"><Calendar className="w-4 h-4" /> التاريخ</div>
+              <TableHead className="text-left text-white/50 h-12">
+                <div className="flex items-center gap-2"><Calendar className="w-4 h-4" /> Date</div>
               </TableHead>
               <TableHead className="w-[80px]" />
             </TableRow>
@@ -92,7 +92,7 @@ export default function Warnings({ guildId }: { guildId: string }) {
                 <TableCell colSpan={5} className="text-center py-20">
                   <div className="flex flex-col items-center opacity-20 animate-pulse">
                     <ShieldAlert className="w-16 h-16 mb-4" />
-                    <p className="text-xl font-bold">لا توجد تحذيرات مسجلة</p>
+                    <p className="text-xl font-bold">No warnings found</p>
                   </div>
                 </TableCell>
               </TableRow>
@@ -106,7 +106,7 @@ export default function Warnings({ guildId }: { guildId: string }) {
                         <AvatarFallback><User /></AvatarFallback>
                       </Avatar>
                       <div>
-                        <div className="font-bold text-white/90">{warning.username || "غير معروف"}</div>
+                        <div className="font-bold text-white/90">{warning.username || "Unknown"}</div>
                         <div className="text-xs text-white/30 font-mono">{warning.userId}</div>
                       </div>
                     </div>
@@ -114,12 +114,12 @@ export default function Warnings({ guildId }: { guildId: string }) {
                   <TableCell>
                     <div className="flex items-center gap-2 text-white/80">
                       <span className="w-2 h-2 rounded-full bg-violet-500/50" />
-                      {warning.moderatorName || "غير معروف"}
+                      {warning.moderatorName || "Unknown"}
                     </div>
                   </TableCell>
                   <TableCell className="max-w-xs">
                     <div className="text-white/60 bg-white/[0.03] px-3 py-1 rounded-lg border border-white/[0.05] truncate">
-                      {warning.reason || "بدون سبب"}
+                      {warning.reason || "No reason provided"}
                     </div>
                   </TableCell>
                   <TableCell className="whitespace-nowrap">
@@ -142,18 +142,18 @@ export default function Warnings({ guildId }: { guildId: string }) {
                       </AlertDialogTrigger>
                       <AlertDialogContent className="bg-[#0b0c14] border-white/[0.1] rounded-2xl">
                         <AlertDialogHeader>
-                          <AlertDialogTitle className="text-xl font-bold text-white">حذف التحذير؟</AlertDialogTitle>
+                          <AlertDialogTitle className="text-xl font-bold text-white">Delete Warning?</AlertDialogTitle>
                           <AlertDialogDescription className="text-white/60">
                             سيتم حذف هذا التحذير نهائياً ولا يمكن التراجع عن هذا الإجراء.
                           </AlertDialogDescription>
                         </AlertDialogHeader>
                         <AlertDialogFooter className="gap-2 mt-4">
-                          <AlertDialogCancel className="bg-white/5 text-white/70 border-white/10 hover:bg-white/10 rounded-xl">إلغاء</AlertDialogCancel>
+                          <AlertDialogCancel className="bg-white/5 text-white/70 border-white/10 hover:bg-white/10 rounded-xl">Cancel</AlertDialogCancel>
                           <AlertDialogAction
                             onClick={() => deleteWarning.mutate(warning.id)}
                             className="bg-gradient-to-r from-red-600 to-rose-700 text-white hover:from-red-500 hover:to-rose-600 rounded-xl border-none"
                           >
-                            {deleteWarning.isPending && deletingId === warning.id ? "جاري الحذف..." : "حذف التحذير"}
+                            {deleteWarning.isPending && deletingId === warning.id ? "Deleting..." : "Delete Warning"}
                           </AlertDialogAction>
                         </AlertDialogFooter>
                       </AlertDialogContent>

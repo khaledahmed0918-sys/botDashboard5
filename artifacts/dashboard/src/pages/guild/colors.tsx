@@ -30,7 +30,7 @@ function DiscordColorsPreview({
     <div className="space-y-4">
       <div className={`flex items-center gap-2 text-xs px-3 py-2.5 rounded-xl border transition-all ${enabled ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400" : "bg-white/[0.02] border-white/[0.06] text-white/40"}`}>
         <span className={`w-2 h-2 rounded-full ${enabled ? "bg-emerald-400 animate-pulse" : "bg-white/20"}`} />
-        {enabled ? "نظام الألوان مفعّل وشغال" : "نظام الألوان معطّل حالياً"}
+        {enabled ? "Color System مفعّل وشغال" : "Color System معطّل حالياً"}
       </div>
 
       <div className="discord-preview p-4 rounded-2xl border border-white/[0.05] shadow-2xl overflow-hidden relative">
@@ -50,7 +50,7 @@ function DiscordColorsPreview({
         </div>
         <div className="discord-embed rounded-r-lg bg-[#2b2d31] border-l-4 border-violet-500 shadow-md">
           <div className="flex-1 px-4 py-3">
-            <div className="font-bold text-white mb-1.5 text-[14px]">🎨 اختر لون رتبتك</div>
+            <div className="font-bold text-white mb-1.5 text-[14px]">🎨 Choose your role color</div>
             <div className="text-white/60 text-[12px] mb-3 leading-relaxed">اختر اللون الذي تفضله من القائمة أدناه ليتم تطبيقه على اسمك في السيرفر.</div>
             {colorImage && (
               <div className="rounded-lg overflow-hidden border border-white/5 mb-3 bg-black/20">
@@ -85,7 +85,7 @@ function DiscordColorsPreview({
         )}
         {colors.length === 0 && (
           <div className="mt-3 text-[12px] text-white/20 text-center py-6 bg-white/[0.01] rounded-lg border border-dashed border-white/[0.05]">
-            لم تُضف ألوان بعد
+            No colors added yet
           </div>
         )}
       </div>
@@ -94,7 +94,7 @@ function DiscordColorsPreview({
         <div className="animate-fade-in">
           <p className="text-[11px] font-semibold text-white/30 uppercase tracking-wider mb-2 flex items-center gap-2">
             <Sparkles className="w-3 h-3" />
-            معاينة الرتب ({colors.length})
+            Role Preview ({colors.length})
           </p>
           <div className="flex flex-wrap gap-2">
             {colors.slice(0, 15).map((c, i) => (
@@ -183,10 +183,10 @@ export default function ColorsPage({ guildId }: { guildId: string }) {
         body: file,
       });
       const json = await res.json();
-      if (!res.ok) throw new Error(json.message ?? "فشل الرفع");
+      if (!res.ok) throw new Error(json.message ?? "فشل الUpload");
       return json.url as string;
     } catch (err: any) {
-      toast({ title: "❌ خطأ", description: err?.message ?? "فشل رفع الصورة", variant: "destructive" });
+      toast({ title: "❌ خطأ", description: err?.message ?? "فشل Upload الصورة", variant: "destructive" });
       return null;
     } finally {
       setImageUploading(false);
@@ -212,7 +212,7 @@ export default function ColorsPage({ guildId }: { guildId: string }) {
   };
 
   if (isLoading) return (
-    <div className="p-6 space-y-6 page-enter" dir="rtl">
+    <div className="p-6 space-y-6 page-enter">
       <div className="flex items-center gap-3">
         <Skeleton className="w-12 h-12 rounded-2xl shimmer" />
         <div className="space-y-2">
@@ -231,7 +231,7 @@ export default function ColorsPage({ guildId }: { guildId: string }) {
   );
 
   return (
-    <div className="p-6 space-y-6 page-enter" dir="rtl">
+    <div className="p-6 space-y-6 page-enter">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-in-up">
         <div className="flex items-center gap-4">
@@ -239,7 +239,7 @@ export default function ColorsPage({ guildId }: { guildId: string }) {
             <Palette className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">نظام الألوان</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-white">Color System</h1>
             <p className="text-white/60 text-sm">إدارة رتب الألوان التي يمكن للأعضاء الاختيار منها</p>
           </div>
         </div>
@@ -251,7 +251,7 @@ export default function ColorsPage({ guildId }: { guildId: string }) {
             className="rounded-xl border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.05] gap-2 h-10 px-4"
           >
             <Eye className="w-4 h-4 text-violet-400" />
-            <span className="text-xs">{showPreview ? "إخفاء المعاينة" : "إظهار المعاينة"}</span>
+            <span className="text-xs">{showPreview ? "Hide Preview" : "Show Preview"}</span>
           </Button>
           <Button
             onClick={save}
@@ -259,8 +259,8 @@ export default function ColorsPage({ guildId }: { guildId: string }) {
             className="bg-gradient-to-r from-violet-600 to-indigo-600 text-white rounded-xl shadow-[0_4px_15px_rgba(139,92,246,0.35)] hover:from-violet-500 hover:to-indigo-500 transition-all gap-2 h-10 px-6"
           >
             {(mutate.isPending || imageUploading)
-              ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> جاري الحفظ...</>
-              : <><Save className="w-4 h-4" /> حفظ الإعدادات</>
+              ? <><div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Saving...</>
+              : <><Save className="w-4 h-4" /> Save Settings</>
             }
           </Button>
         </div>
@@ -276,7 +276,7 @@ export default function ColorsPage({ guildId }: { guildId: string }) {
                 <div className="space-y-1">
                   <CardTitle className="text-lg flex items-center gap-2 text-white font-bold">
                     <Sparkles className={`w-5 h-5 transition-colors ${form.colorSystemEnabled ? "text-emerald-400" : "text-white/20"}`} />
-                    تفعيل نظام الألوان
+                    تفعيل Color System
                   </CardTitle>
                   <CardDescription className="text-white/40">يسمح للأعضاء باختيار لون رتبتهم عبر الأوامر أو القائمة</CardDescription>
                 </div>
@@ -295,17 +295,17 @@ export default function ColorsPage({ guildId }: { guildId: string }) {
               <CardHeader className="pb-3 pt-5 px-6">
                 <CardTitle className="text-md flex items-center gap-2 text-white">
                   <Hash className="w-5 h-5 text-blue-400" />
-                  قناة الألوان
+                  Color Channel
                 </CardTitle>
                 <CardDescription className="text-white/30 text-xs">القناة التي تظهر فيها قائمة اختيار الألوان</CardDescription>
               </CardHeader>
               <CardContent className="px-6 pb-6">
                 <Select value={form.colorChannelId || "none"} onValueChange={v => setForm(f => ({ ...f, colorChannelId: v === "none" ? "" : v }))}>
                   <SelectTrigger className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-11">
-                    <SelectValue placeholder="اختر قناة..." />
+                    <SelectValue placeholder="Select channel..." />
                   </SelectTrigger>
                   <SelectContent className="bg-[#0a0a0c] border-white/[0.08]">
-                    <SelectItem value="none">بدون قناة (تعطيل القائمة)</SelectItem>
+                    <SelectItem value="none">No Channel (Disable List)</SelectItem>
                     {guildChannels.map((c: any) => <SelectItem key={c.id} value={c.id}>#{c.name}</SelectItem>)}
                   </SelectContent>
                 </Select>
@@ -318,7 +318,7 @@ export default function ColorsPage({ guildId }: { guildId: string }) {
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-md flex items-center gap-2 text-white">
                     <Image className="w-5 h-5 text-pink-400" />
-                    صورة قائمة الألوان
+                    Color List Image
                   </CardTitle>
                   <div className="flex gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/[0.06]">
                     <button
@@ -333,7 +333,7 @@ export default function ColorsPage({ guildId }: { guildId: string }) {
                       onClick={() => { setImageUploadMode(true); setForm(f => ({ ...f, colorImage: "" })); }}
                       className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all ${imageUploadMode ? "bg-white/[0.08] text-white" : "text-white/40 hover:text-white/60"}`}
                     >
-                      <Upload className="w-3 h-3" /> رفع
+                      <Upload className="w-3 h-3" /> Upload
                     </button>
                   </div>
                 </div>
@@ -377,7 +377,7 @@ export default function ColorsPage({ guildId }: { guildId: string }) {
                         onClick={() => { setImagePreview(null); if (fileInputRef.current) fileInputRef.current.value = ""; }}
                         className="text-[10px] text-white/30 hover:text-rose-400 transition-colors flex items-center gap-1"
                       >
-                        <X className="w-3 h-3" /> إزالة
+                        <X className="w-3 h-3" /> Remove
                       </button>
                     )}
                   </div>
@@ -396,22 +396,22 @@ export default function ColorsPage({ guildId }: { guildId: string }) {
             <CardHeader className="pb-4 pt-5 px-6">
               <CardTitle className="text-lg flex items-center gap-2 text-white">
                 <Palette className="w-5 h-5 text-purple-400" />
-                الألوان المتاحة
+                Available Colors
                 {form.colors.length > 0 && (
                   <Badge className="bg-violet-500/10 text-violet-400 border-violet-500/20 text-[10px]">{form.colors.length}</Badge>
                 )}
               </CardTitle>
-              <CardDescription className="text-white/40">اختر رتبة من السيرفر — الألوان مرقمة من 1 وتُعرض بلونها الصحيح</CardDescription>
+              <CardDescription className="text-white/40">Select a role من السيرفر — الألوان مرقمة من 1 وتُعرض بلونها الصحيح</CardDescription>
             </CardHeader>
             <CardContent className="px-6 pb-6 space-y-5">
               {/* Role picker */}
               <div className="flex gap-2">
                 <Select value={selectedRoleId || "none"} onValueChange={v => setSelectedRoleId(v === "none" ? "" : v)}>
                   <SelectTrigger className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-11 flex-1 focus:border-violet-500/50">
-                    <SelectValue placeholder="اختر رتبة لإضافتها كلون..." />
+                    <SelectValue placeholder="Select a role to add as a color..." />
                   </SelectTrigger>
                   <SelectContent className="bg-[#0a0a0c] border-white/[0.08] max-h-64">
-                    <SelectItem value="none">— اختر رتبة —</SelectItem>
+                    <SelectItem value="none">— Select a role —</SelectItem>
                     {guildRoles
                       .filter((r: any) => !form.colors.some(c => c.roleId === r.id))
                       .map((r: any) => (
@@ -441,7 +441,7 @@ export default function ColorsPage({ guildId }: { guildId: string }) {
 
               {/* Current colors */}
               <div className="space-y-3">
-                <h4 className="text-[10px] font-bold text-white/20 uppercase tracking-[0.2em]">الرتب الحالية ({form.colors.length})</h4>
+                <h4 className="text-[10px] font-bold text-white/20 uppercase tracking-[0.2em]">Current Roles ({form.colors.length})</h4>
                 <div className="space-y-2">
                   {form.colors.map((entry, i) => (
                     <div
@@ -467,7 +467,7 @@ export default function ColorsPage({ guildId }: { guildId: string }) {
                     <div className="text-center py-10 bg-white/[0.01] rounded-2xl border border-dashed border-white/[0.08]">
                       <Palette className="w-10 h-10 mx-auto mb-3 opacity-10 text-purple-400" />
                       <p className="text-white/30 text-sm">لم يتم إضافة رتب ألوان بعد</p>
-                      <p className="text-white/20 text-xs mt-1">اختر رتبة من القائمة أعلاه</p>
+                      <p className="text-white/20 text-xs mt-1">Select a role من القائمة أعلاه</p>
                     </div>
                   )}
                 </div>
@@ -483,7 +483,7 @@ export default function ColorsPage({ guildId }: { guildId: string }) {
               <div className="flex items-center justify-between mb-4 px-1">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-violet-500 animate-pulse" />
-                  <h3 className="text-sm font-bold text-white/90">معاينة مباشرة</h3>
+                  <h3 className="text-sm font-bold text-white/90">Live Preview</h3>
                 </div>
                 <Badge variant="outline" className="text-[9px] border-violet-500/20 text-violet-400 bg-violet-500/5 uppercase tracking-wider px-2">Discord Live</Badge>
               </div>

@@ -45,7 +45,7 @@ export default function ShortcutsPage({ guildId }: { guildId: string }) {
   const removeCmd = (cmd: string) => { setShortcuts(s => { const n = { ...s }; delete n[cmd]; return n; }); if (selectedCmd === cmd) setSelectedCmd(""); };
 
   if (isLoading) return (
-    <div className="p-6 space-y-6 page-enter" dir="rtl">
+    <div className="p-6 space-y-6 page-enter">
       <div className="flex items-center gap-3 animate-fade-in-up">
         <Skeleton className="w-10 h-10 rounded-xl shimmer" />
         <div className="space-y-2">
@@ -63,7 +63,7 @@ export default function ShortcutsPage({ guildId }: { guildId: string }) {
   const shortcutKeys = Object.keys(shortcuts);
 
   return (
-    <div className="p-6 space-y-6 page-enter max-w-6xl" dir="rtl">
+    <div className="p-6 space-y-6 page-enter max-w-6xl">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-in-up">
         <div className="flex items-center gap-4">
@@ -71,7 +71,7 @@ export default function ShortcutsPage({ guildId }: { guildId: string }) {
             <Zap className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">الاختصارات (Shortcuts)</h1>
+            <h1 className="text-2xl font-bold tracking-tight text-white">Shortcuts</h1>
             <p className="text-white/60 text-sm">تخصيص أسماء بديلة للأوامر لتسهيل الاستخدام</p>
           </div>
         </div>
@@ -81,7 +81,7 @@ export default function ShortcutsPage({ guildId }: { guildId: string }) {
           className="bg-gradient-to-r from-violet-600 to-indigo-600 text-white rounded-xl shadow-[0_4px_15px_rgba(139,92,246,0.35)] hover:from-violet-500 hover:to-indigo-500 transition-all gap-2 h-10 px-6"
         >
           {mutate.isPending ? <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Save className="w-4 h-4" />}
-          {mutate.isPending ? "جاري الحفظ..." : "حفظ التغييرات"}
+          {mutate.isPending ? "Saving..." : "Save Changes"}
         </Button>
       </div>
 
@@ -91,7 +91,7 @@ export default function ShortcutsPage({ guildId }: { guildId: string }) {
           <CardHeader className="pb-4 pt-5 px-6 border-b border-white/[0.04] bg-white/[0.01]">
             <CardTitle className="text-md flex items-center gap-2 text-white">
               <Terminal className="w-5 h-5 text-amber-400" />
-              أوامر السيرفر
+              Server Commands
             </CardTitle>
             <CardDescription className="text-white/30 text-xs">اختر أمراً لإدارة اختصاراته</CardDescription>
           </CardHeader>
@@ -99,7 +99,7 @@ export default function ShortcutsPage({ guildId }: { guildId: string }) {
             <div className="relative">
               <Plus className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
               <Input 
-                placeholder="اسم الأمر (مثل: ban)" 
+                placeholder="Command name (e.g., ban)" 
                 value={newCmd} 
                 onChange={e => setNewCmd(e.target.value)} 
                 className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-10 pr-10 focus:ring-amber-500/20"
@@ -111,7 +111,7 @@ export default function ShortcutsPage({ guildId }: { guildId: string }) {
                 onClick={addShortcut}
                 className="absolute left-1.5 top-1/2 -translate-y-1/2 h-7 px-2 rounded-lg text-xs font-bold text-amber-400 hover:bg-amber-400/10"
               >
-                إضافة
+                Add
               </Button>
             </div>
 
@@ -155,7 +155,7 @@ export default function ShortcutsPage({ guildId }: { guildId: string }) {
               ) : (
                 <div className="py-12 text-center bg-white/[0.01] rounded-2xl border border-dashed border-white/[0.08]">
                    <Terminal className="w-10 h-10 mx-auto mb-3 opacity-10" />
-                   <p className="text-white/20 text-sm">لا توجد أوامر مضافة</p>
+                   <p className="text-white/20 text-sm">No commands added</p>
                 </div>
               )}
             </div>
@@ -176,7 +176,7 @@ export default function ShortcutsPage({ guildId }: { guildId: string }) {
                   ) : (
                     <>
                       <Search className="w-5 h-5 text-white/20" />
-                      اختصارات الأوامر
+                      Command Shortcuts
                     </>
                   )}
                 </CardTitle>
@@ -193,12 +193,12 @@ export default function ShortcutsPage({ guildId }: { guildId: string }) {
             {selectedCmd ? (
               <div className="space-y-6">
                 <div className="space-y-3">
-                  <Label className="text-xs font-bold text-white/40 uppercase tracking-widest mr-1">إضافة اختصار جديد</Label>
+                  <Label className="text-xs font-bold text-white/40 uppercase tracking-widest mr-1">Add اختصار جديد</Label>
                   <div className="flex gap-2">
                     <div className="relative flex-1">
                       <Zap className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20" />
                       <Input 
-                        placeholder="أدخل الاختصار (مثال: ب، ban-h...)" 
+                        placeholder="Enter shortcut (e.g., b, ban-h...)" 
                         value={newAlias} 
                         onChange={e => setNewAlias(e.target.value)} 
                         className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 h-11 pr-10 focus:border-amber-500/40"
@@ -210,13 +210,13 @@ export default function ShortcutsPage({ guildId }: { guildId: string }) {
                       className="bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/20 text-amber-400 rounded-xl h-11 px-6 transition-all font-bold gap-2"
                     >
                       <Plus className="w-5 h-5" />
-                      <span>إضافة</span>
+                      <span>Add</span>
                     </Button>
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <Label className="text-xs font-bold text-white/40 uppercase tracking-widest mr-1">الاختصارات الحالية ({shortcuts[selectedCmd]?.length ?? 0})</Label>
+                  <Label className="text-xs font-bold text-white/40 uppercase tracking-widest mr-1">Current Shortcuts ({shortcuts[selectedCmd]?.length ?? 0})</Label>
                   <div className="flex flex-wrap gap-2.5 pt-1">
                     {(shortcuts[selectedCmd] ?? []).map((alias, index) => (
                       <Badge 
@@ -234,7 +234,7 @@ export default function ShortcutsPage({ guildId }: { guildId: string }) {
                          <div className="w-12 h-12 rounded-full bg-white/[0.02] flex items-center justify-center border border-white/[0.05]">
                             <Zap className="w-6 h-6 text-white/10" />
                          </div>
-                         <p className="text-sm text-white/30 font-medium">لا توجد اختصارات لهذا الأمر بعد</p>
+                         <p className="text-sm text-white/30 font-medium">No shortcuts for this command yet</p>
                       </div>
                     )}
                   </div>
@@ -246,7 +246,7 @@ export default function ShortcutsPage({ guildId }: { guildId: string }) {
                   <Terminal className="w-10 h-10 text-white/10" />
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-xl font-bold text-white/40">يرجى اختيار أمر</h3>
+                  <h3 className="text-xl font-bold text-white/40">Please select a command</h3>
                   <p className="text-sm text-white/20 max-w-xs">اختر أمراً من القائمة الجانبية لإدارة وتخصيص الأسماء البديلة له.</p>
                 </div>
                 <div className="flex gap-2">
@@ -266,7 +266,7 @@ export default function ShortcutsPage({ guildId }: { guildId: string }) {
             <Zap className="w-5 h-5 text-amber-400" />
           </div>
           <div className="space-y-1">
-            <p className="font-bold text-white text-md">كيف تعمل الاختصارات؟</p>
+            <p className="font-bold text-white text-md">How do shortcuts work?</p>
             <p className="leading-relaxed">الاختصارات تتيح لك تشغيل الأوامر بكلمات أقصر أو بلغات مختلفة. على سبيل المثال، إذا أضفت اختصار <span className="bg-white/10 px-1.5 py-0.5 rounded text-amber-400 font-mono">ب</span> لأمر <span className="text-white font-mono">ban</span>، يمكنك كتابة <span className="bg-white/10 px-1.5 py-0.5 rounded text-amber-400 font-mono">/ب @user</span> وسيقوم البوت بتنفيذ أمر الحظر.</p>
           </div>
         </div>

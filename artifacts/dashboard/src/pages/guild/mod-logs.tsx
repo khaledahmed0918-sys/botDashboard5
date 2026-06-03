@@ -7,15 +7,15 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 function formatDate(ts: string) {
   try {
-    return new Date(ts).toLocaleString("ar-SA", { dateStyle: "medium", timeStyle: "short" });
+    return new Date(ts).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
   } catch {
     return ts;
   }
 }
 
 const TYPE_LABELS: Record<string, string> = {
-  ban: "باند", kick: "طرد", timeout: "تايم أوت",
-  mute: "ميوت", warn: "تحذير", prison: "سجن",
+  ban: "Ban", kick: "Kick", timeout: "Timeout",
+  mute: "Mute", warn: "Warning", prison: "Prison",
 };
 
 const TYPE_BADGES: Record<string, string> = {
@@ -48,13 +48,13 @@ export default function ModLogs({ guildId }: { guildId: string }) {
   const list = logs ?? [];
 
   return (
-    <div className="p-6 space-y-6 page-enter" dir="rtl">
+    <div className="p-6 space-y-6 page-enter">
       <div className="flex items-center gap-4 animate-fade-in-up">
         <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-[0_0_20px_rgba(99,102,241,0.3)] glow-violet">
           <ScrollText className="w-6 h-6 text-white" />
         </div>
         <div>
-          <h1 className="text-3xl font-black gradient-text">سجل الإشراف</h1>
+          <h1 className="text-3xl font-black gradient-text">Moderation Logs</h1>
           <p className="text-white/60">يوجد {list.length} إجراء إشرافي مسجل</p>
         </div>
       </div>
@@ -64,20 +64,20 @@ export default function ModLogs({ guildId }: { guildId: string }) {
           <Table className="data-table">
             <TableHeader className="bg-white/[0.03]">
               <TableRow className="border-white/[0.06] hover:bg-transparent">
-                <TableHead className="text-right text-white/50 h-14 font-bold">
-                  <div className="flex items-center gap-2"><Activity className="w-4 h-4" /> النوع</div>
+                <TableHead className="text-left text-white/50 h-14 font-bold">
+                  <div className="flex items-center gap-2"><Activity className="w-4 h-4" /> Type</div>
                 </TableHead>
-                <TableHead className="text-right text-white/50 h-14 font-bold">
-                  <div className="flex items-center gap-2"><User className="w-4 h-4" /> العضو</div>
+                <TableHead className="text-left text-white/50 h-14 font-bold">
+                  <div className="flex items-center gap-2"><User className="w-4 h-4" /> Member</div>
                 </TableHead>
-                <TableHead className="text-right text-white/50 h-14 font-bold">
-                  <div className="flex items-center gap-2"><Shield className="w-4 h-4" /> المشرف</div>
+                <TableHead className="text-left text-white/50 h-14 font-bold">
+                  <div className="flex items-center gap-2"><Shield className="w-4 h-4" /> Moderator</div>
                 </TableHead>
-                <TableHead className="text-right text-white/50 h-14 font-bold">
-                  <div className="flex items-center gap-2"><MessageSquare className="w-4 h-4" /> السبب</div>
+                <TableHead className="text-left text-white/50 h-14 font-bold">
+                  <div className="flex items-center gap-2"><MessageSquare className="w-4 h-4" /> Reason</div>
                 </TableHead>
-                <TableHead className="text-right text-white/50 h-14 font-bold">
-                  <div className="flex items-center gap-2"><Calendar className="w-4 h-4" /> التاريخ</div>
+                <TableHead className="text-left text-white/50 h-14 font-bold">
+                  <div className="flex items-center gap-2"><Calendar className="w-4 h-4" /> Date</div>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -87,8 +87,8 @@ export default function ModLogs({ guildId }: { guildId: string }) {
                   <TableCell colSpan={5} className="text-center py-24">
                     <div className="flex flex-col items-center opacity-15">
                       <ScrollText className="w-20 h-20 mb-4" />
-                      <p className="text-2xl font-black">سجل الإشراف فارغ</p>
-                      <p className="text-sm">لا توجد أي إجراءات مسجلة حتى الآن</p>
+                      <p className="text-2xl font-black">Moderation log is empty</p>
+                      <p className="text-sm text-white/40">No actions have been recorded yet</p>
                     </div>
                   </TableCell>
                 </TableRow>
@@ -107,7 +107,7 @@ export default function ModLogs({ guildId }: { guildId: string }) {
                           <AvatarFallback><User className="text-white/20" /></AvatarFallback>
                         </Avatar>
                         <div>
-                          <div className="font-bold text-white/90">{log.username || "غير معروف"}</div>
+                          <div className="font-bold text-white/90">{log.username || "Unknown"}</div>
                           <div className="text-[10px] text-white/30 font-mono">{log.userId}</div>
                         </div>
                       </div>
@@ -115,18 +115,18 @@ export default function ModLogs({ guildId }: { guildId: string }) {
                     <TableCell>
                       <div className="flex items-center gap-2 text-white/80 font-medium">
                         <div className="w-1.5 h-1.5 rounded-full bg-violet-500 shadow-[0_0_6px_rgba(139,92,246,0.6)]" />
-                        {log.moderatorName || "غير معروف"}
+                        {log.moderatorName || "Unknown"}
                       </div>
                     </TableCell>
                     <TableCell className="max-w-md">
                       <div className="space-y-1">
                         <div className="text-white/60 text-sm leading-relaxed">
-                          {log.reason || <span className="text-white/20 italic font-normal">بدون سبب</span>}
+                          {log.reason || <span className="text-white/20 italic font-normal">No reason provided</span>}
                         </div>
                         {log.duration && (
                           <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-violet-500/10 text-violet-400 text-[10px] font-bold border border-violet-500/20">
                             <Calendar className="w-3 h-3" />
-                            المدة: {log.duration}
+                            Duration: {log.duration}
                           </div>
                         )}
                       </div>

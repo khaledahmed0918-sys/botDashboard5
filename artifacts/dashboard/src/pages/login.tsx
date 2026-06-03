@@ -78,7 +78,7 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen w-full relative overflow-hidden flex items-center justify-center bg-background" dir="rtl">
+    <div className="min-h-screen w-full relative overflow-hidden flex items-center justify-center bg-background">
 
       {/* ── Animated background orbs ── */}
       <div className="absolute inset-0 pointer-events-none">
@@ -108,9 +108,9 @@ export default function Login() {
       {/* ── Feature badges (desktop) ── */}
       <div className="absolute top-8 left-8 hidden lg:flex flex-col gap-3 animate-slide-in-left delay-300">
         {[
-          { icon: <Shield className="w-4 h-4 text-emerald-400" />, label: "حماية متقدمة" },
-          { icon: <Zap className="w-4 h-4 text-amber-400" />, label: "أوامر فورية" },
-          { icon: <Bot className="w-4 h-4 text-violet-400" />, label: "بوت قابل للتخصيص" },
+          { icon: <Shield className="w-4 h-4 text-emerald-400" />, label: "Advanced Protection" },
+          { icon: <Zap className="w-4 h-4 text-amber-400" />, label: "Instant Commands" },
+          { icon: <Bot className="w-4 h-4 text-violet-400" />, label: "Customizable Bot" },
         ].map((f, i) => (
           <div
             key={i}
@@ -166,7 +166,7 @@ export default function Login() {
                     <div className="w-10 h-10 rounded-xl bg-violet-500/15 border border-violet-500/20 flex items-center justify-center">
                       <Loader2 className="w-5 h-5 text-violet-400 animate-spin" />
                     </div>
-                    <p className="text-xs text-white/30">جاري التحقق من حساباتك...</p>
+                    <p className="text-xs text-white/30">Verifying your accounts...</p>
                   </div>
                 </div>
               )}
@@ -174,7 +174,7 @@ export default function Login() {
               {/* Existing accounts */}
               {!loading && accounts.length > 0 && (
                 <div>
-                  <p className="text-[10px] font-bold text-white/25 uppercase tracking-[0.18em] mb-3">الحسابات المسجلة</p>
+                  <p className="text-[10px] font-bold text-white/25 uppercase tracking-[0.18em] mb-3">Saved Accounts</p>
                   <div className="space-y-2">
                     {accounts.map((account, i) => (
                       <button
@@ -192,7 +192,7 @@ export default function Login() {
                           />
                           <span className={`absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full border-2 border-background ${account.isActive ? "bg-emerald-400 shadow-[0_0_6px_rgba(52,211,153,0.7)]" : "bg-white/20"}`} />
                         </div>
-                        <div className="flex-1 text-right min-w-0">
+                        <div className="flex-1 min-w-0">
                           <p className="font-semibold text-sm text-white/90 truncate">
                             {account.username}
                             {account.discriminator !== "0" && (
@@ -200,7 +200,7 @@ export default function Login() {
                             )}
                           </p>
                           <p className="text-[11px] text-white/35 mt-0.5">
-                            {account.isActive ? "الحساب النشط" : "انقر للدخول"}
+                            {account.isActive ? "Active account" : "Click to sign in"}
                           </p>
                         </div>
                         <div className="flex-shrink-0">
@@ -220,7 +220,7 @@ export default function Login() {
                       className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.05] hover:border-white/[0.1] text-white/40 hover:text-white/70 text-xs font-medium transition-all"
                     >
                       <Plus className="w-3.5 h-3.5" />
-                      إضافة حساب آخر
+                      Add Another Account
                     </button>
                   </div>
                 </div>
@@ -230,7 +230,7 @@ export default function Login() {
               {!loading && accounts.length === 0 && (
                 <div className="space-y-5">
                   <div className="text-center space-y-1.5">
-                    <h2 className="text-lg font-bold text-white/90">مرحباً بك</h2>
+                    <h2 className="text-lg font-bold text-white/90">Welcome</h2>
                     <p className="text-sm text-white/35">سجّل دخولك عبر Discord للوصول إلى لوحة التحكم</p>
                   </div>
 
@@ -247,15 +247,15 @@ export default function Login() {
                     <svg className="w-5 h-5 flex-shrink-0 relative z-10" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057A19.9 19.9 0 0 0 5.9 21.84a.077.077 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.033.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/>
                     </svg>
-                    <span className="relative z-10">تسجيل الدخول عبر Discord</span>
+                    <span className="relative z-10">Login with Discord</span>
                   </button>
 
                   {/* Stats row */}
                   <div className="grid grid-cols-3 gap-2 pt-1">
                     {[
-                      { value: publicStats ? `${publicStats.commandCount}+` : "…", label: "أمر" },
-                      { value: publicStats ? `${publicStats.guildCount}` : "…", label: "سيرفر" },
-                      { value: "24/7", label: "متاح" },
+                      { value: publicStats ? `${publicStats.commandCount}+` : "…", label: "Commands" },
+                      { value: publicStats ? `${publicStats.guildCount}` : "…", label: "Servers" },
+                      { value: "24/7", label: "Online" },
                     ].map((s, i) => (
                       <div key={i} className="text-center py-2 rounded-lg bg-white/[0.025] border border-white/[0.04]">
                         <div className="text-sm font-black gradient-text">{s.value}</div>
@@ -283,7 +283,7 @@ export default function Login() {
       <div className="absolute bottom-8 left-8 hidden lg:block animate-fade-in delay-700">
         <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
           <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_rgba(52,211,153,0.7)]" />
-          <span className="text-xs text-emerald-400/80 font-medium">الأنظمة تعمل بشكل طبيعي</span>
+          <span className="text-xs text-emerald-400/80 font-medium">All systems operational</span>
         </div>
       </div>
     </div>

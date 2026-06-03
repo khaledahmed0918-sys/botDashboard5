@@ -15,10 +15,10 @@ function DiscordProtectionPreview({ enabled, antispam, antilink, antibot, antigi
   botName: string; botAvatarUrl: string | null;
 }) {
   const active = [
-    antispam && "مكافحة السبام",
-    antilink && "مكافحة الروابط",
-    antibot && "مكافحة البوتات",
-    antigif && "مكافحة GIF",
+    antispam && "Anti-Spam",
+    antilink && "Anti-Link",
+    antibot && "Anti-Bot",
+    antigif && "Anti-GIF",
   ].filter(Boolean);
 
   const nowTime = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
@@ -35,7 +35,7 @@ function DiscordProtectionPreview({ enabled, antispam, antilink, antibot, antigi
           "w-2 h-2 rounded-full",
           enabled ? "bg-emerald-400 animate-pulse glow-emerald" : "bg-white/20"
         )} />
-        <span className="font-medium">{enabled ? "الحماية مفعّلة" : "الحماية معطّلة"}</span>
+        <span className="font-medium">{enabled ? "Protection Active" : "Protection Disabled"}</span>
       </div>
 
       <div className="discord-preview p-4 rounded-xl shadow-2xl overflow-hidden relative group">
@@ -59,12 +59,12 @@ function DiscordProtectionPreview({ enabled, antispam, antilink, antibot, antigi
               <div key={i} className="flex items-center gap-2 text-[12px] text-white/80 animate-fade-in-up" style={{ animationDelay: `${i * 100}ms` }}>
                 <div className="w-1.5 h-1.5 bg-emerald-400 rounded-full glow-emerald" />
                 <span>{s}</span>
-                <span className="text-emerald-400/80 font-medium">مفعّل</span>
+                <span className="text-emerald-400/80 font-medium">Active</span>
               </div>
             ))}
           </div>
         ) : (
-          <div className="text-[12px] text-white/30 italic py-2">لا توجد أنظمة حماية مفعّلة</div>
+          <div className="text-[12px] text-white/30 italic py-2">No active protection systems</div>
         )}
       </div>
 
@@ -113,7 +113,7 @@ export default function ProtectionPage({ guildId }: { guildId: string }) {
     : null;
 
   if (isLoading) return (
-    <div className="p-6 space-y-6 page-enter" dir="rtl">
+    <div className="p-6 space-y-6 page-enter">
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-4">
           <Skeleton className="w-12 h-12 rounded-2xl" />
@@ -132,16 +132,16 @@ export default function ProtectionPage({ guildId }: { guildId: string }) {
   );
 
   const systems = [
-    { key: "antispam", label: "مكافحة السبام", desc: "تايم اوت تلقائي عند الإرسال الكثير", icon: <Zap className="w-5 h-5 text-amber-400" />, badge: "badge-amber" },
-    { key: "antilink", label: "مكافحة الروابط", desc: "حذف الروابط + تايم اوت 3 دقائق", icon: <Link2 className="w-5 h-5 text-cyan-400" />, badge: "badge-cyan" },
-    { key: "antibot", label: "مكافحة البوتات", desc: "منع البوتات غير المصرح بها", icon: <Bot className="w-5 h-5 text-violet-400" />, badge: "badge-violet" },
-    { key: "antigif", label: "مكافحة GIF", desc: "حذف الصور المتحركة تلقائياً", icon: <Image className="w-5 h-5 text-pink-400" />, badge: "badge-pink" },
-    { key: "antiservera", label: "حماية السيرفر (أ)", desc: "منع الإجراءات الضارة", icon: <Server className="w-5 h-5 text-emerald-400" />, badge: "badge-emerald" },
-    { key: "antiservern", label: "حماية السيرفر (ب)", desc: "حماية إضافية على مستوى السيرفر", icon: <Shield className="w-5 h-5 text-rose-400" />, badge: "badge-red" },
+    { key: "antispam", label: "Anti-Spam", desc: "تايم اوت تلقائي عند الإرسال الكثير", icon: <Zap className="w-5 h-5 text-amber-400" />, badge: "badge-amber" },
+    { key: "antilink", label: "Anti-Link", desc: "حذف الروابط + تايم اوت 3 دقائق", icon: <Link2 className="w-5 h-5 text-cyan-400" />, badge: "badge-cyan" },
+    { key: "antibot", label: "Anti-Bot", desc: "منع البوتات غير المصرح بها", icon: <Bot className="w-5 h-5 text-violet-400" />, badge: "badge-violet" },
+    { key: "antigif", label: "Anti-GIF", desc: "حذف الصور المتحركة تلقائياً", icon: <Image className="w-5 h-5 text-pink-400" />, badge: "badge-pink" },
+    { key: "antiservera", label: "Server Protection (A)", desc: "منع الإجراءات الضارة", icon: <Server className="w-5 h-5 text-emerald-400" />, badge: "badge-emerald" },
+    { key: "antiservern", label: "Server Protection (B)", desc: "حماية إضافية على مستوى السيرفر", icon: <Shield className="w-5 h-5 text-rose-400" />, badge: "badge-red" },
   ];
 
   return (
-    <div className="p-6 space-y-6 page-enter" dir="rtl">
+    <div className="p-6 space-y-6 page-enter">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 animate-fade-in-up">
         <div className="flex items-center gap-4">
@@ -149,7 +149,7 @@ export default function ProtectionPage({ guildId }: { guildId: string }) {
             <Shield className="w-6 h-6 text-rose-400" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-white tracking-tight">الحماية والفلتر</h1>
+            <h1 className="text-2xl font-bold text-white tracking-tight">Protection & Filter</h1>
             <p className="text-sm text-white/50">تحكم كامل في أنظمة حماية السيرفر والفلاتر الذكية</p>
           </div>
         </div>
@@ -161,7 +161,7 @@ export default function ProtectionPage({ guildId }: { guildId: string }) {
             className="gap-2 bg-white/[0.03] border-white/[0.08] hover:bg-white/[0.06] rounded-xl text-xs h-10 px-4"
           >
             <Eye className="w-4 h-4" />
-            {showPreview ? "إخفاء المعاينة" : "إظهار المعاينة"}
+            {showPreview ? "Hide Preview" : "Show Preview"}
           </Button>
           <Button 
             onClick={save} 
@@ -171,12 +171,12 @@ export default function ProtectionPage({ guildId }: { guildId: string }) {
             {mutate.isPending ? (
               <span className="flex items-center gap-2">
                 <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                جاري الحفظ...
+                Saving...
               </span>
             ) : (
               <>
                 <Save className="w-4 h-4" />
-                حفظ التغييرات
+                Save Changes
               </>
             )}
           </Button>
@@ -206,7 +206,7 @@ export default function ProtectionPage({ guildId }: { guildId: string }) {
                     <Zap className={cn("w-6 h-6", form.toggleProtection && "animate-pulse")} />
                   </div>
                   <div>
-                    <CardTitle className="text-lg font-bold text-white">تفعيل الحماية الكاملة</CardTitle>
+                    <CardTitle className="text-lg font-bold text-white">Enable Full Protection</CardTitle>
                     <CardDescription className="text-white/40">المفتاح الرئيسي لجميع أنظمة الحماية التلقائية</CardDescription>
                   </div>
                 </div>
@@ -262,7 +262,7 @@ export default function ProtectionPage({ guildId }: { guildId: string }) {
               <CardHeader className="pb-3 pt-5 px-5">
                 <CardTitle className="text-base flex items-center gap-2 text-white">
                   <Eye className="w-4 h-4 text-indigo-400" />
-                  قناة سجل الحماية
+                  Protection Log Channel
                 </CardTitle>
                 <CardDescription className="text-xs text-white/40">القناة التي تُرسل إليها سجلات الحماية والتحذيرات</CardDescription>
               </CardHeader>
@@ -280,14 +280,14 @@ export default function ProtectionPage({ guildId }: { guildId: string }) {
               <CardHeader className="pb-3 pt-5 px-5">
                 <CardTitle className="text-base flex items-center gap-2 text-white">
                   <X className="w-4 h-4 text-rose-400" />
-                  الكلمات المحظورة
+                  Banned Words
                 </CardTitle>
                 <CardDescription className="text-xs text-white/40">كلمات يتم حذفها تلقائياً عند إرسالها</CardDescription>
               </CardHeader>
               <CardContent className="px-5 pb-5 space-y-4">
                 <div className="flex gap-2">
                   <Input
-                    placeholder="أضف كلمة..."
+                    placeholder="Add word..."
                     value={newWord}
                     onChange={e => setNewWord(e.target.value)}
                     className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 placeholder:text-white/20 focus:border-violet-500/50 transition-all h-10"
@@ -319,7 +319,7 @@ export default function ProtectionPage({ guildId }: { guildId: string }) {
                       <X className="w-3 h-3 text-white/30 group-hover:text-rose-400" />
                     </Badge>
                   ))}
-                  {!form.bannedWords.length && <p className="text-xs text-white/20 italic py-2">لا توجد كلمات محظورة</p>}
+                  {!form.bannedWords.length && <p className="text-xs text-white/20 italic py-2">No banned words</p>}
                 </div>
               </CardContent>
             </Card>
@@ -330,14 +330,14 @@ export default function ProtectionPage({ guildId }: { guildId: string }) {
             <CardHeader className="pb-3 pt-5 px-5">
               <CardTitle className="text-base flex items-center gap-2 text-white">
                 <Shield className="w-4 h-4 text-emerald-400" />
-                المستثنون من الحماية
+                Protection Exempt
               </CardTitle>
               <CardDescription className="text-xs text-white/40">آيديات المستخدمين المعفيين من أنظمة الحماية بالكامل</CardDescription>
             </CardHeader>
             <CardContent className="px-5 pb-5 space-y-4">
               <div className="flex gap-2">
                 <Input
-                  placeholder="أدخل ID المستخدم..."
+                  placeholder="Enter user ID..."
                   value={newExempt}
                   onChange={e => setNewExempt(e.target.value)}
                   className="bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 placeholder:text-white/20 focus:border-violet-500/50 transition-all h-10 font-mono"
@@ -370,7 +370,7 @@ export default function ProtectionPage({ guildId }: { guildId: string }) {
                     <X className="w-3 h-3 opacity-50 group-hover:opacity-100" />
                   </Badge>
                 ))}
-                {!form.protectionExempt.length && <p className="text-xs text-white/20 italic py-2">لا يوجد مستثنون</p>}
+                {!form.protectionExempt.length && <p className="text-xs text-white/20 italic py-2">No exemptions</p>}
               </div>
             </CardContent>
           </Card>
@@ -383,7 +383,7 @@ export default function ProtectionPage({ guildId }: { guildId: string }) {
               <div className="flex items-center justify-between mb-2 px-1">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 rounded-full bg-rose-500 glow-red animate-pulse" />
-                  <h3 className="text-sm font-bold text-white uppercase tracking-wider">المعاينة المباشرة</h3>
+                  <h3 className="text-sm font-bold text-white uppercase tracking-wider">Live Preview</h3>
                 </div>
                 <Badge variant="outline" className="text-[10px] bg-white/[0.03] border-white/[0.1] text-white/40">Discord Live</Badge>
               </div>
@@ -407,7 +407,7 @@ export default function ProtectionPage({ guildId }: { guildId: string }) {
                 <div className="flex items-start gap-3">
                   <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
                   <div className="space-y-1">
-                    <p className="text-xs font-bold text-white">نصيحة الحماية</p>
+                    <p className="text-xs font-bold text-white">Protection Tip</p>
                     <p className="text-[11px] text-white/40 leading-relaxed">
                       تفعيل "مكافحة البوتات" يمنع أي بوت خارجي من دخول السيرفر إلا إذا كان مضافاً في قائمة المستثنين.
                     </p>

@@ -41,24 +41,24 @@ export default function GuildSettings({ guildId }: { guildId: string }) {
   );
 
   return (
-    <div className="p-6 space-y-6 page-enter max-w-4xl" dir="rtl">
+    <div className="p-6 space-y-6 page-enter max-w-4xl">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-fade-in-up">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500 to-indigo-600 flex items-center justify-center shadow-[0_0_20px_rgba(139,92,246,0.3)] glow-violet">
             <Settings className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-3xl font-black gradient-text">الإعدادات العامة</h1>
+            <h1 className="text-3xl font-black gradient-text">General Settings</h1>
             <p className="text-white/60">الإعدادات الأساسية للبوت في هذا السيرفر</p>
           </div>
         </div>
-        <Button 
-          onClick={() => mutate.mutate({ ...form, commandChannelId: form.commandChannelId || null })} 
+        <Button
+          onClick={() => mutate.mutate({ ...form, commandChannelId: form.commandChannelId || null })}
           disabled={mutate.isPending}
           className="bg-gradient-to-r from-violet-600 to-indigo-600 text-white rounded-xl shadow-[0_4px_15px_rgba(139,92,246,0.35)] hover:from-violet-500 hover:to-indigo-500 active:scale-95 transition-all px-6 h-11"
         >
-          <Save className="w-4 h-4 ml-2" />
-          {mutate.isPending ? "جاري الحفظ..." : "حفظ الإعدادات"}
+          <Save className="w-4 h-4 mr-2" />
+          {mutate.isPending ? "Saving..." : "Save Settings"}
         </Button>
       </div>
 
@@ -67,18 +67,18 @@ export default function GuildSettings({ guildId }: { guildId: string }) {
         <Card className="bg-white/[0.02] border border-white/[0.06] rounded-2xl animate-fade-in-up delay-75 overflow-hidden">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg text-white/90">
-              <Terminal className="w-5 h-5 text-violet-400" /> 
-              بادئة الأوامر (Prefix)
+              <Terminal className="w-5 h-5 text-violet-400" />
+              Command Prefix
             </CardTitle>
             <CardDescription className="text-white/40">الرمز الذي يُكتب قبل الأوامر لتشغيل البوت</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-              <Input 
-                value={form.prefix} 
-                onChange={e => setForm(f => ({ ...f, prefix: e.target.value.slice(0, 5) }))} 
-                className="w-24 text-center text-xl font-mono bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 placeholder:text-white/25 focus:border-violet-500/50 focus:shadow-[0_0_0_3px_rgba(139,92,246,0.1)] transition-all h-12" 
-                placeholder="!" 
+              <Input
+                value={form.prefix}
+                onChange={e => setForm(f => ({ ...f, prefix: e.target.value.slice(0, 5) }))}
+                className="w-24 text-center text-xl font-mono bg-white/[0.03] border-white/[0.08] rounded-xl text-white/90 placeholder:text-white/25 focus:border-violet-500/50 focus:shadow-[0_0_0_3px_rgba(139,92,246,0.1)] transition-all h-12"
+                placeholder="!"
               />
               <div className="flex flex-col">
                 <p className="text-sm text-white/50">مثال على استخدام الأوامر:</p>
@@ -99,12 +99,12 @@ export default function GuildSettings({ guildId }: { guildId: string }) {
                   <Sparkles className={`w-5 h-5 ${form.embedMode ? "text-violet-400" : "text-white/40"}`} />
                 </div>
                 <div>
-                  <CardTitle className="text-lg text-white/90 font-bold">وضع الـ Embed</CardTitle>
+                  <CardTitle className="text-lg text-white/90 font-bold">Embed Mode</CardTitle>
                   <CardDescription className="text-white/40">يرسل البوت ردوده كـ رسائل منسقة (Embed) بدلاً من نص عادي</CardDescription>
                 </div>
               </div>
-              <Switch 
-                checked={form.embedMode} 
+              <Switch
+                checked={form.embedMode}
                 onCheckedChange={v => setForm(f => ({ ...f, embedMode: v }))}
                 className="data-[state=checked]:bg-violet-600"
               />
@@ -116,8 +116,8 @@ export default function GuildSettings({ guildId }: { guildId: string }) {
         <Card className="bg-white/[0.02] border border-white/[0.06] rounded-2xl animate-fade-in-up delay-200 overflow-hidden">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-lg text-white/90">
-              <Hash className="w-5 h-5 text-cyan-400" /> 
-              قناة الأوامر المخصصة
+              <Hash className="w-5 h-5 text-cyan-400" />
+              Commands Channel
             </CardTitle>
             <CardDescription className="text-white/40">تقييد الأوامر على قناة معينة فقط (اتركها فارغة للسماح في كل القنوات)</CardDescription>
           </CardHeader>
@@ -127,8 +127,8 @@ export default function GuildSettings({ guildId }: { guildId: string }) {
                 value={form.commandChannelId}
                 onChange={v => setForm(f => ({ ...f, commandChannelId: v }))}
                 channels={allChannels}
-                placeholder="كل القنوات"
-                noneLabel="كل القنوات (بدون تقييد)"
+                placeholder="All Channels"
+                noneLabel="All Channels (no restriction)"
               />
             </div>
           </CardContent>

@@ -32,12 +32,12 @@ function ChannelRow({ channel }: { channel: { id: string; name: string; type: nu
 }
 
 const statConfig = [
-  { key: "totalWarnings",  label: "تحذيرات",  icon: AlertTriangle, color: "amber",  glow: "rgba(245,158,11,0.3)" },
-  { key: "totalBans",      label: "حظر",       icon: Ban,           color: "red",    glow: "rgba(239,68,68,0.3)" },
-  { key: "totalKicks",     label: "طرد",       icon: Users,         color: "orange", glow: "rgba(249,115,22,0.3)" },
-  { key: "totalTimeouts",  label: "توقيت",     icon: Clock,         color: "blue",   glow: "rgba(59,130,246,0.3)" },
-  { key: "totalMutes",     label: "كتم",       icon: Shield,        color: "violet", glow: "rgba(139,92,246,0.3)" },
-  { key: "totalPrisons",   label: "سجن",       icon: Zap,           color: "pink",   glow: "rgba(236,72,153,0.3)" },
+  { key: "totalWarnings",  label: "Warnings",  icon: AlertTriangle, color: "amber",  glow: "rgba(245,158,11,0.3)" },
+  { key: "totalBans",      label: "Bans",      icon: Ban,           color: "red",    glow: "rgba(239,68,68,0.3)" },
+  { key: "totalKicks",     label: "Kicks",     icon: Users,         color: "orange", glow: "rgba(249,115,22,0.3)" },
+  { key: "totalTimeouts",  label: "Timeouts",  icon: Clock,         color: "blue",   glow: "rgba(59,130,246,0.3)" },
+  { key: "totalMutes",     label: "Mutes",     icon: Shield,        color: "violet", glow: "rgba(139,92,246,0.3)" },
+  { key: "totalPrisons",   label: "Prisons",   icon: Zap,           color: "pink",   glow: "rgba(236,72,153,0.3)" },
 ] as const;
 
 const colorMap: Record<string, string> = {
@@ -105,7 +105,7 @@ export default function GuildDashboard({ guildId }: { guildId: string }) {
     : null;
 
   return (
-    <div className="p-6 space-y-6 page-enter" dir="rtl">
+    <div className="p-6 space-y-6 page-enter">
 
       {/* ── Hero Banner ── */}
       <div className="relative rounded-2xl overflow-hidden border border-white/[0.06] shadow-[0_20px_60px_rgba(0,0,0,0.5)]">
@@ -147,17 +147,17 @@ export default function GuildDashboard({ guildId }: { guildId: string }) {
             <div className="flex items-center flex-wrap gap-x-3 gap-y-1 mt-1.5">
               <span className="flex items-center gap-1.5 text-xs text-white/50">
                 <Users className="w-3.5 h-3.5 text-violet-400" />
-                <span className="text-white/80 font-semibold">{guild.memberCount.toLocaleString()}</span> عضو
+                <span className="text-white/80 font-semibold">{guild.memberCount.toLocaleString()}</span> members
               </span>
               <span className="w-px h-3 bg-white/10" />
               <span className="flex items-center gap-1.5 text-xs text-white/50">
                 <Hash className="w-3.5 h-3.5 text-cyan-400" />
-                <span className="text-white/80 font-semibold">{guild.channels.length}</span> قناة
+                <span className="text-white/80 font-semibold">{guild.channels.length}</span> channels
               </span>
               <span className="w-px h-3 bg-white/10" />
               <span className="flex items-center gap-1.5 text-xs text-white/50">
                 <ShieldAlert className="w-3.5 h-3.5 text-pink-400" />
-                <span className="text-white/80 font-semibold">{guild.roles.length}</span> رتبة
+                <span className="text-white/80 font-semibold">{guild.roles.length}</span> roles
               </span>
               <span className="w-px h-3 bg-white/10" />
               <span className="font-mono text-[10px] text-white/25 bg-white/[0.04] px-2 py-0.5 rounded-md border border-white/[0.06]">
@@ -187,15 +187,15 @@ export default function GuildDashboard({ guildId }: { guildId: string }) {
               <div className="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-500/20 flex items-center justify-center">
                 <Hash className="w-3.5 h-3.5 text-cyan-400" />
               </div>
-              <span className="font-bold text-sm text-white/90">القنوات</span>
+              <span className="font-bold text-sm text-white/90">Channels</span>
               <span className="text-xs text-white/30 bg-white/[0.04] px-2 py-0.5 rounded-full border border-white/[0.05]">
                 {guild.channels.length}
               </span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="badge-cyan text-[10px] px-2 py-0.5 rounded-full">{textChannels.length} نصية</span>
-              <span className="badge-emerald text-[10px] px-2 py-0.5 rounded-full">{voiceChannels.length} صوتية</span>
-              <span className="badge-amber text-[10px] px-2 py-0.5 rounded-full">{categories.length} فئة</span>
+              <span className="badge-cyan text-[10px] px-2 py-0.5 rounded-full">{textChannels.length} text</span>
+              <span className="badge-emerald text-[10px] px-2 py-0.5 rounded-full">{voiceChannels.length} voice</span>
+              <span className="badge-amber text-[10px] px-2 py-0.5 rounded-full">{categories.length} categories</span>
             </div>
           </div>
           <div className="p-3 max-h-80 overflow-y-auto custom-scrollbar space-y-0.5">
@@ -212,7 +212,7 @@ export default function GuildDashboard({ guildId }: { guildId: string }) {
             <div className="w-7 h-7 rounded-lg bg-pink-500/15 border border-pink-500/20 flex items-center justify-center">
               <ShieldAlert className="w-3.5 h-3.5 text-pink-400" />
             </div>
-            <span className="font-bold text-sm text-white/90">الرتب</span>
+            <span className="font-bold text-sm text-white/90">Roles</span>
             <span className="text-xs text-white/30 bg-white/[0.04] px-2 py-0.5 rounded-full border border-white/[0.05]">
               {guild.roles.length}
             </span>
