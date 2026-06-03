@@ -1,7 +1,8 @@
-import { Client, GatewayIntentBits } from "discord.js";
+import { Client, GatewayIntentBits, Message } from "discord.js";
 import { getSubscriptionsData, updateSubscription, getGuildData } from "./data.js";
 import { logger } from "../lib/logger.js";
 import { setupColorChannel } from "./events/guildEvents.js";
+import { handleMessage } from "./events/handleMessage.js";
 
 const botClients = new Map<string, Client>();
 
@@ -25,19 +26,41 @@ async function startSubBot(subId: string, token: string): Promise<boolean> {
   const bot = new Client({ intents: INTENTS });
   try {
     await bot.login(token);
+    // Wait for READY so guild cache is fully populated before using the client
+    if (!bot.isReady()) {
+      await new Promise<void>((resolve, reject) => {
+        const timeout = setTimeout(() => reject(new Error("ready timeout")), 30_000);
+        bot.once("ready", () => { clearTimeout(timeout); resolve(); });
+      });
+    }
+
     botClients.set(subId, bot);
     logger.info({ subId }, "Subscription bot connected");
 
-    // Restore color channel loops for all guilds this bot is in
-    bot.once("ready", () => {
-      for (const [guildId] of bot.guilds.cache) {
-        try {
-          const gd = getGuildData(guildId);
-          if (gd.colorSystemEnabled && gd.colorChannelId) {
-            setupColorChannel(guildId, gd.colorChannelId, bot);
-          }
-        } catch { /* ignore */ }
-      }
+    // Restore color channel loops
+    for (const [guildId] of bot.guilds.cache) {
+      try {
+        const gd = getGuildData(guildId);
+        if (gd.colorSystemEnabled && gd.colorChannelId) {
+          setupColorChannel(guildId, gd.colorChannelId, bot);
+        }
+      } catch { /* ignore */ }
+    }
+
+    // Register command handler — only respond in the subscription's designated guild
+    bot.on("messageCreate", async (message) => {
+      if (!message.inGuild() || message.author.bot) return;
+      const typedMessage = message as Message<true>;
+
+      // Re-read subscription data each time so guildId changes take effect immediately
+      const data = getSubscriptionsData();
+      const sub = data.subscriptions.find(s => s.id === subId);
+      if (!sub) return;
+
+      // If subscription has a designated guild, restrict to it
+      if (sub.guildId && typedMessage.guild.id !== sub.guildId) return;
+
+      await handleMessage(typedMessage);
     });
 
     return true;
@@ -72,6 +95,34 @@ export function getClientByGuildAndUser(userId: string, guildId: string): Client
     if (client?.guilds.cache.has(guildId)) return client;
   }
   return null;
+}
+
+/** Returns true if any subscription bot is currently in the given guild */
+export function isGuildCoveredBySubBot(guildId: string): boolean {
+  for (const client of botClients.values()) {
+    if (client.guilds.cache.has(guildId)) return true;
+  }
+  return false;
+}
+
+/**
+ * When a user accesses a guild via the dashboard, update the subscription's
+ * guildId so the bot knows which guild to respond in.
+ */
+export function updateGuildAssignment(userId: string, botClient: Client, guildId: string): void {
+  const data = getSubscriptionsData();
+  const now = new Date();
+  const sub = data.subscriptions.find(
+    s => s.ownerId === userId &&
+      s.active &&
+      new Date(s.endDate) > now &&
+      botClients.get(s.id) === botClient
+  );
+  if (!sub) return;
+  if (sub.guildId === guildId) return; // already set — no change needed
+  const guild = botClient.guilds.cache.get(guildId);
+  updateSubscription(sub.id, { guildId, guildName: guild?.name ?? sub.guildName });
+  logger.info({ subId: sub.id, guildId }, "Subscription guild assignment updated");
 }
 
 export function isTokenInUse(token: string, excludeSubId?: string): boolean {
