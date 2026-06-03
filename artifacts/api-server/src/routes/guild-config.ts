@@ -525,16 +525,6 @@ router.put("/guilds/:guildId/bot-settings", csrfProtect, (req, res) => {
   res.json({ ok: true, data: gd });
 });
 
-// ─── Bot Restart ──────────────────────────────────────────────────────────────
-router.post("/guilds/:guildId/bot-restart", csrfProtect, (req, res) => {
-  const id = guildId(req);
-  const userId = (req as any).discordUser?.userId as string;
-  res.json({ ok: true, message: "Bot restart initiated" });
-  setTimeout(() => {
-    restartSubBotForGuild(userId, id).catch(() => {});
-  }, 300);
-});
-
 // ─── General settings (prefix, embed, commandChannel) ────────────────────────
 router.put("/guilds/:guildId/general", csrfProtect, (req, res) => {
   const id = guildId(req);
