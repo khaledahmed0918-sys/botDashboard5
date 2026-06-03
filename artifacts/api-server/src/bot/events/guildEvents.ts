@@ -14,6 +14,7 @@ import { logger } from "../../lib/logger.js";
 // ─── Welcome system + invite tracking on join ─────────────────────────────────
 client.on("guildMemberAdd", async (member) => {
   if (member.user.bot) return;
+  try {
   const guildData = getGuildData(member.guild.id);
 
   // Auto roles
@@ -130,6 +131,9 @@ client.on("guildMemberAdd", async (member) => {
         })] }).catch(() => null);
       }
     }
+  }
+  } catch (err) {
+    logger.error({ err }, "guildMemberAdd error");
   }
 });
 
@@ -282,54 +286,64 @@ client.on("inviteDelete", (invite) => {
 
 // ─── React-to-get-role ────────────────────────────────────────────────────────
 client.on("messageReactionAdd", async (reaction, user) => {
-  if (user.bot) return;
-  if (reaction.partial) await reaction.fetch().catch(() => null);
-  const message = reaction.message;
-  if (!message.guild) return;
+  try {
+    if (user.bot) return;
+    if (reaction.partial) await reaction.fetch().catch(() => null);
+    if (reaction.message.partial) await reaction.message.fetch().catch(() => null);
+    const message = reaction.message;
+    if (!message.guild) return;
 
-  const guildData = getGuildData(message.guild.id);
-  const reactRoles = guildData.reactRoles;
-  if (!reactRoles) return;
+    const guildData = getGuildData(message.guild.id);
+    const reactRoles = guildData.reactRoles;
+    if (!reactRoles) return;
 
-  const msgEntry = reactRoles[message.id ?? ""];
-  if (!msgEntry) return;
+    const msgEntry = reactRoles[message.id ?? ""];
+    if (!msgEntry) return;
 
-  const emojiKey = reaction.emoji.id ?? reaction.emoji.name ?? "";
-  const roleIds = msgEntry[emojiKey];
-  if (!roleIds) return;
+    const emojiKey = reaction.emoji.id ?? reaction.emoji.name ?? "";
+    const roleIds = msgEntry[emojiKey];
+    if (!roleIds?.length) return;
 
-  const member = await message.guild.members.fetch(user.id).catch(() => null);
-  if (!member) return;
+    const member = await message.guild.members.fetch(user.id).catch(() => null);
+    if (!member) return;
 
-  for (const roleId of roleIds) {
-    const role = message.guild.roles.cache.get(roleId);
-    if (role) await member.roles.add(role).catch(() => null);
+    for (const roleId of roleIds) {
+      const role = message.guild.roles.cache.get(roleId);
+      if (role) await member.roles.add(role).catch(() => null);
+    }
+  } catch (err) {
+    logger.error({ err }, "messageReactionAdd error");
   }
 });
 
 client.on("messageReactionRemove", async (reaction, user) => {
-  if (user.bot) return;
-  if (reaction.partial) await reaction.fetch().catch(() => null);
-  const message = reaction.message;
-  if (!message.guild) return;
+  try {
+    if (user.bot) return;
+    if (reaction.partial) await reaction.fetch().catch(() => null);
+    if (reaction.message.partial) await reaction.message.fetch().catch(() => null);
+    const message = reaction.message;
+    if (!message.guild) return;
 
-  const guildData = getGuildData(message.guild.id);
-  const reactRoles = guildData.reactRoles;
-  if (!reactRoles) return;
+    const guildData = getGuildData(message.guild.id);
+    const reactRoles = guildData.reactRoles;
+    if (!reactRoles) return;
 
-  const msgEntry = reactRoles[message.id ?? ""];
-  if (!msgEntry) return;
+    const msgEntry = reactRoles[message.id ?? ""];
+    if (!msgEntry) return;
 
-  const emojiKey = reaction.emoji.id ?? reaction.emoji.name ?? "";
-  const roleIds = msgEntry[emojiKey];
-  if (!roleIds) return;
+    const emojiKey = reaction.emoji.id ?? reaction.emoji.name ?? "";
+    const roleIds = msgEntry[emojiKey];
+    if (!roleIds?.length) return;
 
-  const member = await message.guild.members.fetch(user.id).catch(() => null);
-  if (!member) return;
+    const member = await message.guild.members.fetch(user.id).catch(() => null);
+    if (!member) return;
 
-  for (const roleId of roleIds) {
-    const role = message.guild.roles.cache.get(roleId);
-    if (role) await member.roles.remove(role).catch(() => null);
+    for (const roleId of roleIds) {
+      const role = message.guild.roles.cache.get(roleId);
+      if (role) await member.roles.remove(role).catch(() => null);
+    }
+  } catch (err) {
+    logger.error({ err }, "messageReactionRemove error");
   }
 });
 
@@ -674,6 +688,18 @@ async function createTicketChannel(
     }
   }
 
+  // Track open ticket for one-per-user enforcement
+  try {
+    const currentGd = getGuildData(guildId);
+    const currentTs = currentGd.ticketSettings ?? {};
+    updateGuildData(guildId, {
+      ticketSettings: {
+        ...currentTs,
+        openTickets: { ...(currentTs.openTickets ?? {}), [member.id]: ticket.id }
+      }
+    });
+  } catch { /* ignore — tracking failure should not block ticket creation */ }
+
   return ticket;
 }
 
@@ -723,6 +749,22 @@ export async function closeTicket(
   } catch (err) {
     logger.warn({ err }, "closeTicket transcript error");
   }
+
+  // Remove user from open tickets tracking
+  try {
+    const currentGd = getGuildData(guildId);
+    const currentTs = currentGd.ticketSettings ?? {};
+    if (currentTs.openTickets) {
+      const ownerId = Object.keys(currentTs.openTickets).find(
+        uid => currentTs.openTickets![uid] === channel.id
+      );
+      if (ownerId) {
+        const newOpenTickets = { ...currentTs.openTickets };
+        delete newOpenTickets[ownerId];
+        updateGuildData(guildId, { ticketSettings: { ...currentTs, openTickets: newOpenTickets } });
+      }
+    }
+  } catch { /* ignore */ }
 
   await channel.send({ embeds: [infoEmbed(guildId, "🔒 جاري إغلاق التذكرة في 5 ثواني...")] }).catch(() => null);
   setTimeout(() => channel.delete().catch(() => null), 5000);
@@ -813,6 +855,7 @@ export function ensureTicketInteractionHandler(botClient: DjsClient): void {
   _ticketHandlerClients.add(botClient);
 
   botClient.on("interactionCreate", async (interaction) => {
+    try {
     if (!interaction.guild || !interaction.isMessageComponent()) return;
     const guildId = interaction.guild.id;
     const cid = interaction.customId;
@@ -829,6 +872,19 @@ export function ensureTicketInteractionHandler(botClient: DjsClient): void {
       }
       if (ts.blockedUsers?.includes(interaction.user.id)) {
         await interaction.reply({ content: "❌ أنت محظور من إنشاء تذاكر.", ephemeral: true }); return;
+      }
+      // One-ticket-per-user check
+      const existingChId = ts.openTickets?.[interaction.user.id];
+      if (existingChId) {
+        const existingCh = interaction.guild.channels.cache.get(existingChId);
+        if (existingCh) {
+          await interaction.reply({ content: `❌ لديك تذكرة مفتوحة بالفعل: <#${existingChId}>`, ephemeral: true }); return;
+        }
+        const staleGd = getGuildData(guildId);
+        const staleTs = staleGd.ticketSettings ?? {};
+        const staleOpen = { ...(staleTs.openTickets ?? {}) };
+        delete staleOpen[interaction.user.id];
+        updateGuildData(guildId, { ticketSettings: { ...staleTs, openTickets: staleOpen } });
       }
       await interaction.deferReply({ ephemeral: true });
       const member = await interaction.guild.members.fetch(interaction.user.id).catch(() => null);
@@ -851,6 +907,19 @@ export function ensureTicketInteractionHandler(botClient: DjsClient): void {
       }
       if (ts.blockedUsers?.includes(interaction.user.id)) {
         await interaction.reply({ content: "❌ أنت محظور من إنشاء تذاكر.", ephemeral: true }); return;
+      }
+      // One-ticket-per-user check
+      const existingChIdSel = ts.openTickets?.[interaction.user.id];
+      if (existingChIdSel) {
+        const existingChSel = interaction.guild.channels.cache.get(existingChIdSel);
+        if (existingChSel) {
+          await interaction.reply({ content: `❌ لديك تذكرة مفتوحة بالفعل: <#${existingChIdSel}>`, ephemeral: true }); return;
+        }
+        const staleGdSel = getGuildData(guildId);
+        const staleTsSel = staleGdSel.ticketSettings ?? {};
+        const staleOpenSel = { ...(staleTsSel.openTickets ?? {}) };
+        delete staleOpenSel[interaction.user.id];
+        updateGuildData(guildId, { ticketSettings: { ...staleTsSel, openTickets: staleOpenSel } });
       }
       await interaction.deferReply({ ephemeral: true });
       const member = await interaction.guild.members.fetch(interaction.user.id).catch(() => null);
@@ -896,6 +965,14 @@ export function ensureTicketInteractionHandler(botClient: DjsClient): void {
       const points = { ...(ts.claimPoints ?? {}), [interaction.user.id]: (ts.claimPoints?.[interaction.user.id] ?? 0) + 1 };
       updateGuildData(guildId, { ticketSettings: { ...ts, claimPoints: points } });
       await interaction.reply({ content: `✋ تم استلام التذكرة بواسطة **${member.displayName}**.` });
+    }
+    } catch (err) {
+      logger.error({ err }, "ticket interaction error");
+      try {
+        if ("replied" in interaction && !(interaction as any).replied && !(interaction as any).deferred) {
+          await (interaction as any).reply({ content: "❌ حدث خطأ غير متوقع. يرجى المحاولة مجدداً.", ephemeral: true });
+        }
+      } catch { /* ignore */ }
     }
   });
 }

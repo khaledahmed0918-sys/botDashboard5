@@ -115823,107 +115823,111 @@ async function generateWelcomeImage(backgroundUrl, avatarUrl, username, coords) 
 // src/bot/events/guildEvents.ts
 client.on("guildMemberAdd", async (member) => {
   if (member.user.bot) return;
-  const guildData = getGuildData(member.guild.id);
-  if (guildData.autoRoles?.length) {
-    for (const roleId of guildData.autoRoles) {
-      const role = member.guild.roles.cache.get(roleId);
-      if (role) await member.roles.add(role).catch(() => null);
-    }
-  }
-  let inviterId = null;
-  let inviterUsername = "\u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641";
-  let inviterMention = "\u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641";
-  let inviterInviteCount = 0;
   try {
-    const currentInvites = await member.guild.invites.fetch();
-    const cached = inviteCache.get(member.guild.id) ?? /* @__PURE__ */ new Map();
-    for (const [code, invite] of currentInvites) {
-      const cachedUses = cached.get(code) ?? 0;
-      if ((invite.uses ?? 0) > cachedUses) {
-        inviterId = invite.inviter?.id ?? null;
-        if (invite.inviter) {
-          inviterUsername = invite.inviter.username;
-          inviterMention = `<@${invite.inviter.id}>`;
-        }
-        cached.set(code, invite.uses ?? 0);
-        break;
+    const guildData = getGuildData(member.guild.id);
+    if (guildData.autoRoles?.length) {
+      for (const roleId of guildData.autoRoles) {
+        const role = member.guild.roles.cache.get(roleId);
+        if (role) await member.roles.add(role).catch(() => null);
       }
     }
-    for (const [code, invite] of currentInvites) {
-      if (!cached.has(code)) cached.set(code, invite.uses ?? 0);
-    }
-    inviteCache.set(member.guild.id, cached);
-    if (inviterId) {
-      const invData = getInviteData(member.guild.id);
-      if (!invData.invites[inviterId]) invData.invites[inviterId] = {};
-      invData.invites[inviterId].count = (invData.invites[inviterId].count ?? 0) + 1;
-      inviterInviteCount = invData.invites[inviterId].count ?? 0;
-      if (!invData.invites[inviterId].joined) invData.invites[inviterId].joined = [];
-      invData.invites[inviterId].joined.push(member.id);
-      saveInviteData(member.guild.id, invData);
-      const userData = getUserData(member.id);
-      userData.invitedBy = inviterId;
-      saveUserData(member.id, userData);
-    }
-  } catch {
-  }
-  if (guildData.welcomeEnabled && guildData.welcomeChannelId) {
-    const channel = member.guild.channels.cache.get(guildData.welcomeChannelId);
-    if (channel?.isTextBased()) {
-      const msgText = (guildData.welcomeMessage ?? `\u0645\u0631\u062D\u0628\u0627\u064B \u0628\u0643 **${member.user.username}** \u0641\u064A **${member.guild.name}**! \u{1F389}`).replace(/{user}/g, `<@${member.id}>`).replace(/{username}/g, member.user.username).replace(/{server}/g, member.guild.name).replace(/{count}/g, String(member.guild.memberCount)).replace(/{membercount}/g, String(member.guild.memberCount)).replace(/{invitername}/g, inviterMention).replace(/{invitename}/g, inviterUsername).replace(/{invites}/g, String(inviterInviteCount));
-      if (guildData.welcomeImageEnabled && guildData.welcomeImageUrl) {
-        try {
-          const avatarUrl = member.user.displayAvatarURL({ extension: "png", size: 256 });
-          const coords = {
-            avatarX: 150,
-            avatarY: 150,
-            avatarSize: 120,
-            nameX: 460,
-            nameY: 140,
-            nameSize: 36,
-            nameColor: "#ffffff",
-            ...guildData.welcomeImageCoords ?? {}
-          };
-          const imgBuffer = await generateWelcomeImage(
-            guildData.welcomeImageUrl,
-            avatarUrl,
-            member.user.username,
-            coords
-          );
-          const attachment = new import_discord3.AttachmentBuilder(imgBuffer, { name: "welcome.png" });
-          if (guildData.mergeImageWithMessage) {
-            await channel.send({ content: msgText || void 0, files: [attachment] }).catch(() => null);
-          } else {
-            await channel.send(msgText).catch(() => null);
-            await channel.send({ files: [attachment] }).catch(() => null);
+    let inviterId = null;
+    let inviterUsername = "\u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641";
+    let inviterMention = "\u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641";
+    let inviterInviteCount = 0;
+    try {
+      const currentInvites = await member.guild.invites.fetch();
+      const cached = inviteCache.get(member.guild.id) ?? /* @__PURE__ */ new Map();
+      for (const [code, invite] of currentInvites) {
+        const cachedUses = cached.get(code) ?? 0;
+        if ((invite.uses ?? 0) > cachedUses) {
+          inviterId = invite.inviter?.id ?? null;
+          if (invite.inviter) {
+            inviterUsername = invite.inviter.username;
+            inviterMention = `<@${invite.inviter.id}>`;
           }
-        } catch (err) {
-          logger.error({ err }, "Welcome image generation failed, falling back to text");
+          cached.set(code, invite.uses ?? 0);
+          break;
+        }
+      }
+      for (const [code, invite] of currentInvites) {
+        if (!cached.has(code)) cached.set(code, invite.uses ?? 0);
+      }
+      inviteCache.set(member.guild.id, cached);
+      if (inviterId) {
+        const invData = getInviteData(member.guild.id);
+        if (!invData.invites[inviterId]) invData.invites[inviterId] = {};
+        invData.invites[inviterId].count = (invData.invites[inviterId].count ?? 0) + 1;
+        inviterInviteCount = invData.invites[inviterId].count ?? 0;
+        if (!invData.invites[inviterId].joined) invData.invites[inviterId].joined = [];
+        invData.invites[inviterId].joined.push(member.id);
+        saveInviteData(member.guild.id, invData);
+        const userData = getUserData(member.id);
+        userData.invitedBy = inviterId;
+        saveUserData(member.id, userData);
+      }
+    } catch {
+    }
+    if (guildData.welcomeEnabled && guildData.welcomeChannelId) {
+      const channel = member.guild.channels.cache.get(guildData.welcomeChannelId);
+      if (channel?.isTextBased()) {
+        const msgText = (guildData.welcomeMessage ?? `\u0645\u0631\u062D\u0628\u0627\u064B \u0628\u0643 **${member.user.username}** \u0641\u064A **${member.guild.name}**! \u{1F389}`).replace(/{user}/g, `<@${member.id}>`).replace(/{username}/g, member.user.username).replace(/{server}/g, member.guild.name).replace(/{count}/g, String(member.guild.memberCount)).replace(/{membercount}/g, String(member.guild.memberCount)).replace(/{invitername}/g, inviterMention).replace(/{invitename}/g, inviterUsername).replace(/{invites}/g, String(inviterInviteCount));
+        if (guildData.welcomeImageEnabled && guildData.welcomeImageUrl) {
+          try {
+            const avatarUrl = member.user.displayAvatarURL({ extension: "png", size: 256 });
+            const coords = {
+              avatarX: 150,
+              avatarY: 150,
+              avatarSize: 120,
+              nameX: 460,
+              nameY: 140,
+              nameSize: 36,
+              nameColor: "#ffffff",
+              ...guildData.welcomeImageCoords ?? {}
+            };
+            const imgBuffer = await generateWelcomeImage(
+              guildData.welcomeImageUrl,
+              avatarUrl,
+              member.user.username,
+              coords
+            );
+            const attachment = new import_discord3.AttachmentBuilder(imgBuffer, { name: "welcome.png" });
+            if (guildData.mergeImageWithMessage) {
+              await channel.send({ content: msgText || void 0, files: [attachment] }).catch(() => null);
+            } else {
+              await channel.send(msgText).catch(() => null);
+              await channel.send({ files: [attachment] }).catch(() => null);
+            }
+          } catch (err) {
+            logger.error({ err }, "Welcome image generation failed, falling back to text");
+            await channel.send(msgText).catch(() => null);
+          }
+        } else {
           await channel.send(msgText).catch(() => null);
         }
-      } else {
-        await channel.send(msgText).catch(() => null);
       }
     }
-  }
-  if (inviterId) {
-    const invLogId = guildData.logChannels?.["invite"];
-    if (invLogId) {
-      const invLogCh = member.guild.channels.cache.get(invLogId);
-      if (invLogCh?.isTextBased()) {
-        await invLogCh.send({ embeds: [createEmbed(member.guild.id, {
-          title: "\u{1F4E8} \u0639\u0636\u0648 \u062C\u062F\u064A\u062F \u0639\u0628\u0631 \u062F\u0639\u0648\u0629",
-          fields: [
-            { name: "\u0627\u0644\u0639\u0636\u0648", value: `${member.user.tag} (${member.id})`, inline: true },
-            { name: "\u0627\u0644\u0645\u062F\u0639\u0648\u0651 \u0628\u0648\u0627\u0633\u0637\u0629", value: `${inviterUsername} (${inviterId})`, inline: true },
-            { name: "\u0627\u0644\u0623\u0639\u0636\u0627\u0621 \u0627\u0644\u0622\u0646", value: `${member.guild.memberCount}`, inline: true }
-          ],
-          thumbnail: member.user.displayAvatarURL({ size: 128 }),
-          color: import_discord3.Colors.Green,
-          timestamp: true
-        })] }).catch(() => null);
+    if (inviterId) {
+      const invLogId = guildData.logChannels?.["invite"];
+      if (invLogId) {
+        const invLogCh = member.guild.channels.cache.get(invLogId);
+        if (invLogCh?.isTextBased()) {
+          await invLogCh.send({ embeds: [createEmbed(member.guild.id, {
+            title: "\u{1F4E8} \u0639\u0636\u0648 \u062C\u062F\u064A\u062F \u0639\u0628\u0631 \u062F\u0639\u0648\u0629",
+            fields: [
+              { name: "\u0627\u0644\u0639\u0636\u0648", value: `${member.user.tag} (${member.id})`, inline: true },
+              { name: "\u0627\u0644\u0645\u062F\u0639\u0648\u0651 \u0628\u0648\u0627\u0633\u0637\u0629", value: `${inviterUsername} (${inviterId})`, inline: true },
+              { name: "\u0627\u0644\u0623\u0639\u0636\u0627\u0621 \u0627\u0644\u0622\u0646", value: `${member.guild.memberCount}`, inline: true }
+            ],
+            thumbnail: member.user.displayAvatarURL({ size: 128 }),
+            color: import_discord3.Colors.Green,
+            timestamp: true
+          })] }).catch(() => null);
+        }
       }
     }
+  } catch (err) {
+    logger.error({ err }, "guildMemberAdd error");
   }
 });
 client.on("guildMemberAdd", async (member) => {
@@ -116059,43 +116063,53 @@ client.on("inviteDelete", (invite) => {
   if (cache) cache.delete(invite.code);
 });
 client.on("messageReactionAdd", async (reaction, user) => {
-  if (user.bot) return;
-  if (reaction.partial) await reaction.fetch().catch(() => null);
-  const message = reaction.message;
-  if (!message.guild) return;
-  const guildData = getGuildData(message.guild.id);
-  const reactRoles = guildData.reactRoles;
-  if (!reactRoles) return;
-  const msgEntry = reactRoles[message.id ?? ""];
-  if (!msgEntry) return;
-  const emojiKey = reaction.emoji.id ?? reaction.emoji.name ?? "";
-  const roleIds = msgEntry[emojiKey];
-  if (!roleIds) return;
-  const member = await message.guild.members.fetch(user.id).catch(() => null);
-  if (!member) return;
-  for (const roleId of roleIds) {
-    const role = message.guild.roles.cache.get(roleId);
-    if (role) await member.roles.add(role).catch(() => null);
+  try {
+    if (user.bot) return;
+    if (reaction.partial) await reaction.fetch().catch(() => null);
+    if (reaction.message.partial) await reaction.message.fetch().catch(() => null);
+    const message = reaction.message;
+    if (!message.guild) return;
+    const guildData = getGuildData(message.guild.id);
+    const reactRoles = guildData.reactRoles;
+    if (!reactRoles) return;
+    const msgEntry = reactRoles[message.id ?? ""];
+    if (!msgEntry) return;
+    const emojiKey = reaction.emoji.id ?? reaction.emoji.name ?? "";
+    const roleIds = msgEntry[emojiKey];
+    if (!roleIds?.length) return;
+    const member = await message.guild.members.fetch(user.id).catch(() => null);
+    if (!member) return;
+    for (const roleId of roleIds) {
+      const role = message.guild.roles.cache.get(roleId);
+      if (role) await member.roles.add(role).catch(() => null);
+    }
+  } catch (err) {
+    logger.error({ err }, "messageReactionAdd error");
   }
 });
 client.on("messageReactionRemove", async (reaction, user) => {
-  if (user.bot) return;
-  if (reaction.partial) await reaction.fetch().catch(() => null);
-  const message = reaction.message;
-  if (!message.guild) return;
-  const guildData = getGuildData(message.guild.id);
-  const reactRoles = guildData.reactRoles;
-  if (!reactRoles) return;
-  const msgEntry = reactRoles[message.id ?? ""];
-  if (!msgEntry) return;
-  const emojiKey = reaction.emoji.id ?? reaction.emoji.name ?? "";
-  const roleIds = msgEntry[emojiKey];
-  if (!roleIds) return;
-  const member = await message.guild.members.fetch(user.id).catch(() => null);
-  if (!member) return;
-  for (const roleId of roleIds) {
-    const role = message.guild.roles.cache.get(roleId);
-    if (role) await member.roles.remove(role).catch(() => null);
+  try {
+    if (user.bot) return;
+    if (reaction.partial) await reaction.fetch().catch(() => null);
+    if (reaction.message.partial) await reaction.message.fetch().catch(() => null);
+    const message = reaction.message;
+    if (!message.guild) return;
+    const guildData = getGuildData(message.guild.id);
+    const reactRoles = guildData.reactRoles;
+    if (!reactRoles) return;
+    const msgEntry = reactRoles[message.id ?? ""];
+    if (!msgEntry) return;
+    const emojiKey = reaction.emoji.id ?? reaction.emoji.name ?? "";
+    const roleIds = msgEntry[emojiKey];
+    if (!roleIds?.length) return;
+    const member = await message.guild.members.fetch(user.id).catch(() => null);
+    if (!member) return;
+    for (const roleId of roleIds) {
+      const role = message.guild.roles.cache.get(roleId);
+      if (role) await member.roles.remove(role).catch(() => null);
+    }
+  } catch (err) {
+    logger.error({ err }, "messageReactionRemove error");
   }
 });
 var colorIntervals = /* @__PURE__ */ new Map();
@@ -116371,6 +116385,17 @@ ${openDesc}`, components: [btnRow] });
       })] }).catch(() => null);
     }
   }
+  try {
+    const currentGd = getGuildData(guildId2);
+    const currentTs = currentGd.ticketSettings ?? {};
+    updateGuildData(guildId2, {
+      ticketSettings: {
+        ...currentTs,
+        openTickets: { ...currentTs.openTickets ?? {}, [member.id]: ticket.id }
+      }
+    });
+  } catch {
+  }
   return ticket;
 }
 async function closeTicket(channel, closedByTag, guildId2) {
@@ -116409,6 +116434,21 @@ async function closeTicket(channel, closedByTag, guildId2) {
     }
   } catch (err) {
     logger.warn({ err }, "closeTicket transcript error");
+  }
+  try {
+    const currentGd = getGuildData(guildId2);
+    const currentTs = currentGd.ticketSettings ?? {};
+    if (currentTs.openTickets) {
+      const ownerId = Object.keys(currentTs.openTickets).find(
+        (uid) => currentTs.openTickets[uid] === channel.id
+      );
+      if (ownerId) {
+        const newOpenTickets = { ...currentTs.openTickets };
+        delete newOpenTickets[ownerId];
+        updateGuildData(guildId2, { ticketSettings: { ...currentTs, openTickets: newOpenTickets } });
+      }
+    }
+  } catch {
   }
   await channel.send({ embeds: [infoEmbed(guildId2, "\u{1F512} \u062C\u0627\u0631\u064A \u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u062A\u0630\u0643\u0631\u0629 \u0641\u064A 5 \u062B\u0648\u0627\u0646\u064A...")] }).catch(() => null);
   setTimeout(() => channel.delete().catch(() => null), 5e3);
@@ -116484,92 +116524,128 @@ function ensureTicketInteractionHandler(botClient) {
   if (_ticketHandlerClients.has(botClient)) return;
   _ticketHandlerClients.add(botClient);
   botClient.on("interactionCreate", async (interaction) => {
-    if (!interaction.guild || !interaction.isMessageComponent()) return;
-    const guildId2 = interaction.guild.id;
-    const cid = interaction.customId;
-    if (interaction.isButton() && cid.startsWith("ticket_open:")) {
-      const parts = cid.split(":");
-      const catId = parts[2];
-      const gd = getGuildData(guildId2);
-      const ts = gd.ticketSettings ?? {};
-      const category = ts.categories?.find((c) => c.id === catId);
-      if (!category) {
-        await interaction.reply({ content: "\u274C \u0647\u0630\u0647 \u0627\u0644\u0641\u0626\u0629 \u0644\u0645 \u062A\u0639\u062F \u0645\u0648\u062C\u0648\u062F\u0629.", ephemeral: true });
-        return;
+    try {
+      if (!interaction.guild || !interaction.isMessageComponent()) return;
+      const guildId2 = interaction.guild.id;
+      const cid = interaction.customId;
+      if (interaction.isButton() && cid.startsWith("ticket_open:")) {
+        const parts = cid.split(":");
+        const catId = parts[2];
+        const gd = getGuildData(guildId2);
+        const ts = gd.ticketSettings ?? {};
+        const category = ts.categories?.find((c) => c.id === catId);
+        if (!category) {
+          await interaction.reply({ content: "\u274C \u0647\u0630\u0647 \u0627\u0644\u0641\u0626\u0629 \u0644\u0645 \u062A\u0639\u062F \u0645\u0648\u062C\u0648\u062F\u0629.", ephemeral: true });
+          return;
+        }
+        if (ts.blockedUsers?.includes(interaction.user.id)) {
+          await interaction.reply({ content: "\u274C \u0623\u0646\u062A \u0645\u062D\u0638\u0648\u0631 \u0645\u0646 \u0625\u0646\u0634\u0627\u0621 \u062A\u0630\u0627\u0643\u0631.", ephemeral: true });
+          return;
+        }
+        const existingChId = ts.openTickets?.[interaction.user.id];
+        if (existingChId) {
+          const existingCh = interaction.guild.channels.cache.get(existingChId);
+          if (existingCh) {
+            await interaction.reply({ content: `\u274C \u0644\u062F\u064A\u0643 \u062A\u0630\u0643\u0631\u0629 \u0645\u0641\u062A\u0648\u062D\u0629 \u0628\u0627\u0644\u0641\u0639\u0644: <#${existingChId}>`, ephemeral: true });
+            return;
+          }
+          const staleGd = getGuildData(guildId2);
+          const staleTs = staleGd.ticketSettings ?? {};
+          const staleOpen = { ...staleTs.openTickets ?? {} };
+          delete staleOpen[interaction.user.id];
+          updateGuildData(guildId2, { ticketSettings: { ...staleTs, openTickets: staleOpen } });
+        }
+        await interaction.deferReply({ ephemeral: true });
+        const member = await interaction.guild.members.fetch(interaction.user.id).catch(() => null);
+        if (!member) {
+          await interaction.editReply({ content: "\u274C \u062D\u062F\u062B \u062E\u0637\u0623." });
+          return;
+        }
+        const ticket = await createTicketChannel(interaction.guild, member, category, guildId2, ts, botClient).catch((e) => {
+          logger.error({ e }, "createTicketChannel error");
+          return null;
+        });
+        if (!ticket) {
+          await interaction.editReply({ content: "\u274C \u0641\u0634\u0644 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u062A\u0630\u0643\u0631\u0629. \u062A\u0623\u0643\u062F \u0645\u0646 \u0635\u0644\u0627\u062D\u064A\u0627\u062A \u0627\u0644\u0628\u0648\u062A." });
+          return;
+        }
+        await interaction.editReply({ content: `\u2705 \u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u062A\u0630\u0643\u0631\u062A\u0643: <#${ticket.id}>` });
+      } else if (interaction.isStringSelectMenu() && cid.startsWith("ticket_open_select:")) {
+        const catId = interaction.values[0];
+        const gd = getGuildData(guildId2);
+        const ts = gd.ticketSettings ?? {};
+        const category = ts.categories?.find((c) => c.id === catId);
+        if (!category) {
+          await interaction.reply({ content: "\u274C \u0647\u0630\u0647 \u0627\u0644\u0641\u0626\u0629 \u0644\u0645 \u062A\u0639\u062F \u0645\u0648\u062C\u0648\u062F\u0629.", ephemeral: true });
+          return;
+        }
+        if (ts.blockedUsers?.includes(interaction.user.id)) {
+          await interaction.reply({ content: "\u274C \u0623\u0646\u062A \u0645\u062D\u0638\u0648\u0631 \u0645\u0646 \u0625\u0646\u0634\u0627\u0621 \u062A\u0630\u0627\u0643\u0631.", ephemeral: true });
+          return;
+        }
+        const existingChIdSel = ts.openTickets?.[interaction.user.id];
+        if (existingChIdSel) {
+          const existingChSel = interaction.guild.channels.cache.get(existingChIdSel);
+          if (existingChSel) {
+            await interaction.reply({ content: `\u274C \u0644\u062F\u064A\u0643 \u062A\u0630\u0643\u0631\u0629 \u0645\u0641\u062A\u0648\u062D\u0629 \u0628\u0627\u0644\u0641\u0639\u0644: <#${existingChIdSel}>`, ephemeral: true });
+            return;
+          }
+          const staleGdSel = getGuildData(guildId2);
+          const staleTsSel = staleGdSel.ticketSettings ?? {};
+          const staleOpenSel = { ...staleTsSel.openTickets ?? {} };
+          delete staleOpenSel[interaction.user.id];
+          updateGuildData(guildId2, { ticketSettings: { ...staleTsSel, openTickets: staleOpenSel } });
+        }
+        await interaction.deferReply({ ephemeral: true });
+        const member = await interaction.guild.members.fetch(interaction.user.id).catch(() => null);
+        if (!member) {
+          await interaction.editReply({ content: "\u274C \u062D\u062F\u062B \u062E\u0637\u0623." });
+          return;
+        }
+        const ticket = await createTicketChannel(interaction.guild, member, category, guildId2, ts, botClient).catch((e) => {
+          logger.error({ e }, "createTicketChannel error");
+          return null;
+        });
+        if (!ticket) {
+          await interaction.editReply({ content: "\u274C \u0641\u0634\u0644 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u062A\u0630\u0643\u0631\u0629. \u062A\u0623\u0643\u062F \u0645\u0646 \u0635\u0644\u0627\u062D\u064A\u0627\u062A \u0627\u0644\u0628\u0648\u062A." });
+          return;
+        }
+        await interaction.editReply({ content: `\u2705 \u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u062A\u0630\u0643\u0631\u062A\u0643: <#${ticket.id}>` });
+      } else if (interaction.isButton() && cid.startsWith("ticket_close:")) {
+        const gd = getGuildData(guildId2);
+        const ts = gd.ticketSettings ?? {};
+        const member = await interaction.guild.members.fetch(interaction.user.id).catch(() => null);
+        if (!member) return;
+        const canClose = ts.staffRoleId && member.roles.cache.has(ts.staffRoleId) || member.permissions.has(import_discord3.PermissionFlagsBits.Administrator) || gd.owners?.includes(interaction.user.id);
+        if (!canClose) {
+          await interaction.reply({ content: "\u274C \u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629 \u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u062A\u0630\u0643\u0631\u0629.", ephemeral: true });
+          return;
+        }
+        await interaction.reply({ content: "\u{1F512} \u062C\u0627\u0631\u064A \u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u062A\u0630\u0643\u0631\u0629...", ephemeral: true });
+        const ch = interaction.channel;
+        if (ch) await closeTicket(ch, interaction.user.tag, guildId2).catch((e) => logger.error({ e }, "closeTicket error"));
+      } else if (interaction.isButton() && cid.startsWith("ticket_claim:")) {
+        const gd = getGuildData(guildId2);
+        const ts = gd.ticketSettings ?? {};
+        const member = await interaction.guild.members.fetch(interaction.user.id).catch(() => null);
+        if (!member) return;
+        const canClaim = ts.staffRoleId && member.roles.cache.has(ts.staffRoleId) || member.permissions.has(import_discord3.PermissionFlagsBits.Administrator) || gd.owners?.includes(interaction.user.id);
+        if (!canClaim) {
+          await interaction.reply({ content: "\u274C \u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0633\u062A\u0644\u0627\u0645 \u0627\u0644\u062A\u0630\u0643\u0631\u0629.", ephemeral: true });
+          return;
+        }
+        const points = { ...ts.claimPoints ?? {}, [interaction.user.id]: (ts.claimPoints?.[interaction.user.id] ?? 0) + 1 };
+        updateGuildData(guildId2, { ticketSettings: { ...ts, claimPoints: points } });
+        await interaction.reply({ content: `\u270B \u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0627\u0644\u062A\u0630\u0643\u0631\u0629 \u0628\u0648\u0627\u0633\u0637\u0629 **${member.displayName}**.` });
       }
-      if (ts.blockedUsers?.includes(interaction.user.id)) {
-        await interaction.reply({ content: "\u274C \u0623\u0646\u062A \u0645\u062D\u0638\u0648\u0631 \u0645\u0646 \u0625\u0646\u0634\u0627\u0621 \u062A\u0630\u0627\u0643\u0631.", ephemeral: true });
-        return;
+    } catch (err) {
+      logger.error({ err }, "ticket interaction error");
+      try {
+        if ("replied" in interaction && !interaction.replied && !interaction.deferred) {
+          await interaction.reply({ content: "\u274C \u062D\u062F\u062B \u062E\u0637\u0623 \u063A\u064A\u0631 \u0645\u062A\u0648\u0642\u0639. \u064A\u0631\u062C\u0649 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0645\u062C\u062F\u062F\u0627\u064B.", ephemeral: true });
+        }
+      } catch {
       }
-      await interaction.deferReply({ ephemeral: true });
-      const member = await interaction.guild.members.fetch(interaction.user.id).catch(() => null);
-      if (!member) {
-        await interaction.editReply({ content: "\u274C \u062D\u062F\u062B \u062E\u0637\u0623." });
-        return;
-      }
-      const ticket = await createTicketChannel(interaction.guild, member, category, guildId2, ts, botClient).catch((e) => {
-        logger.error({ e }, "createTicketChannel error");
-        return null;
-      });
-      if (!ticket) {
-        await interaction.editReply({ content: "\u274C \u0641\u0634\u0644 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u062A\u0630\u0643\u0631\u0629. \u062A\u0623\u0643\u062F \u0645\u0646 \u0635\u0644\u0627\u062D\u064A\u0627\u062A \u0627\u0644\u0628\u0648\u062A." });
-        return;
-      }
-      await interaction.editReply({ content: `\u2705 \u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u062A\u0630\u0643\u0631\u062A\u0643: <#${ticket.id}>` });
-    } else if (interaction.isStringSelectMenu() && cid.startsWith("ticket_open_select:")) {
-      const catId = interaction.values[0];
-      const gd = getGuildData(guildId2);
-      const ts = gd.ticketSettings ?? {};
-      const category = ts.categories?.find((c) => c.id === catId);
-      if (!category) {
-        await interaction.reply({ content: "\u274C \u0647\u0630\u0647 \u0627\u0644\u0641\u0626\u0629 \u0644\u0645 \u062A\u0639\u062F \u0645\u0648\u062C\u0648\u062F\u0629.", ephemeral: true });
-        return;
-      }
-      if (ts.blockedUsers?.includes(interaction.user.id)) {
-        await interaction.reply({ content: "\u274C \u0623\u0646\u062A \u0645\u062D\u0638\u0648\u0631 \u0645\u0646 \u0625\u0646\u0634\u0627\u0621 \u062A\u0630\u0627\u0643\u0631.", ephemeral: true });
-        return;
-      }
-      await interaction.deferReply({ ephemeral: true });
-      const member = await interaction.guild.members.fetch(interaction.user.id).catch(() => null);
-      if (!member) {
-        await interaction.editReply({ content: "\u274C \u062D\u062F\u062B \u062E\u0637\u0623." });
-        return;
-      }
-      const ticket = await createTicketChannel(interaction.guild, member, category, guildId2, ts, botClient).catch((e) => {
-        logger.error({ e }, "createTicketChannel error");
-        return null;
-      });
-      if (!ticket) {
-        await interaction.editReply({ content: "\u274C \u0641\u0634\u0644 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u062A\u0630\u0643\u0631\u0629. \u062A\u0623\u0643\u062F \u0645\u0646 \u0635\u0644\u0627\u062D\u064A\u0627\u062A \u0627\u0644\u0628\u0648\u062A." });
-        return;
-      }
-      await interaction.editReply({ content: `\u2705 \u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u062A\u0630\u0643\u0631\u062A\u0643: <#${ticket.id}>` });
-    } else if (interaction.isButton() && cid.startsWith("ticket_close:")) {
-      const gd = getGuildData(guildId2);
-      const ts = gd.ticketSettings ?? {};
-      const member = await interaction.guild.members.fetch(interaction.user.id).catch(() => null);
-      if (!member) return;
-      const canClose = ts.staffRoleId && member.roles.cache.has(ts.staffRoleId) || member.permissions.has(import_discord3.PermissionFlagsBits.Administrator) || gd.owners?.includes(interaction.user.id);
-      if (!canClose) {
-        await interaction.reply({ content: "\u274C \u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629 \u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u062A\u0630\u0643\u0631\u0629.", ephemeral: true });
-        return;
-      }
-      await interaction.reply({ content: "\u{1F512} \u062C\u0627\u0631\u064A \u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u062A\u0630\u0643\u0631\u0629...", ephemeral: true });
-      const ch = interaction.channel;
-      if (ch) await closeTicket(ch, interaction.user.tag, guildId2).catch((e) => logger.error({ e }, "closeTicket error"));
-    } else if (interaction.isButton() && cid.startsWith("ticket_claim:")) {
-      const gd = getGuildData(guildId2);
-      const ts = gd.ticketSettings ?? {};
-      const member = await interaction.guild.members.fetch(interaction.user.id).catch(() => null);
-      if (!member) return;
-      const canClaim = ts.staffRoleId && member.roles.cache.has(ts.staffRoleId) || member.permissions.has(import_discord3.PermissionFlagsBits.Administrator) || gd.owners?.includes(interaction.user.id);
-      if (!canClaim) {
-        await interaction.reply({ content: "\u274C \u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0633\u062A\u0644\u0627\u0645 \u0627\u0644\u062A\u0630\u0643\u0631\u0629.", ephemeral: true });
-        return;
-      }
-      const points = { ...ts.claimPoints ?? {}, [interaction.user.id]: (ts.claimPoints?.[interaction.user.id] ?? 0) + 1 };
-      updateGuildData(guildId2, { ticketSettings: { ...ts, claimPoints: points } });
-      await interaction.reply({ content: `\u270B \u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0627\u0644\u062A\u0630\u0643\u0631\u0629 \u0628\u0648\u0627\u0633\u0637\u0629 **${member.displayName}**.` });
     }
   });
 }
@@ -119826,6 +119902,16 @@ commands.set("admin", async (message) => {
   const guildId2 = message.guild.id;
   const gd = getGuildData(guildId2);
   const ts = gd.ticketSettings ?? {};
+  const existingChannelId = ts.openTickets?.[message.author.id];
+  if (existingChannelId) {
+    const existingCh = message.guild.channels.cache.get(existingChannelId);
+    if (existingCh) {
+      return message.reply({ embeds: [errorEmbed(guildId2, `\u0644\u062F\u064A\u0643 \u062A\u0630\u0643\u0631\u0629 \u0645\u0641\u062A\u0648\u062D\u0629 \u0628\u0627\u0644\u0641\u0639\u0644: <#${existingChannelId}>`)] });
+    }
+    const cleanOpen = { ...ts.openTickets ?? {} };
+    delete cleanOpen[message.author.id];
+    updateGuildData(guildId2, { ticketSettings: { ...ts, openTickets: cleanOpen } });
+  }
   if (ts.blockedUsers?.includes(message.author.id)) {
     return message.reply({ embeds: [errorEmbed(guildId2, "\u0623\u0646\u062A \u0645\u062D\u0638\u0648\u0631 \u0645\u0646 \u0625\u0646\u0634\u0627\u0621 \u062A\u0630\u0627\u0643\u0631.")] });
   }
@@ -119911,6 +119997,9 @@ commands.set("admin", async (message) => {
     parent: ts.categoryId ?? void 0,
     permissionOverwrites: perms,
     topic
+  });
+  updateGuildData(guildId2, {
+    ticketSettings: { ...ts, openTickets: { ...ts.openTickets ?? {}, [message.author.id]: ticket.id } }
   });
   const closeBtn = new import_discord56.ButtonBuilder().setCustomId(`ticket_close:${guildId2}:${ticket.id}`).setLabel(ts.closeButtonLabel ?? "\u{1F512} \u0625\u063A\u0644\u0627\u0642").setStyle(BTN_STYLE[ts.closeButtonColor ?? "Danger"] ?? import_discord56.ButtonStyle.Danger);
   const claimBtn = new import_discord56.ButtonBuilder().setCustomId(`ticket_claim:${guildId2}:${ticket.id}`).setLabel(ts.claimButtonLabel ?? "\u270B \u0627\u0633\u062A\u0644\u0627\u0645").setStyle(BTN_STYLE[ts.claimButtonColor ?? "Primary"] ?? import_discord56.ButtonStyle.Primary);
@@ -122181,45 +122270,25 @@ async function sendLog(guildId2, channelKey, embed) {
   await channel.send({ embeds: [embed] }).catch(() => null);
 }
 client.on(import_discord117.Events.MessageDelete, async (message) => {
-  if (!message.guild) return;
-  if (message.author?.bot) return;
-  const guildId2 = message.guild.id;
-  let deletedBy = "\u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641";
   try {
-    await new Promise((r) => setTimeout(r, 1e3));
-    const auditLogs = await message.guild.fetchAuditLogs({
-      type: import_discord117.AuditLogEvent.MessageDelete,
-      limit: 5
-    });
-    const entry = auditLogs.entries.find(
-      (e) => e.target?.id === message.author?.id && Date.now() - e.createdTimestamp < 5e3
-    );
-    if (entry?.executor) deletedBy = `${entry.executor.tag} (${entry.executor.id})`;
-  } catch {
-  }
-  const embed = createEmbed(guildId2, {
-    title: "\u{1F5D1}\uFE0F \u0631\u0633\u0627\u0644\u0629 \u0645\u062D\u0630\u0648\u0641\u0629",
-    fields: [
-      {
-        name: "\u0627\u0644\u0645\u0631\u0633\u0644",
-        value: message.author ? `${message.author.tag} (${message.author.id})` : "\u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641",
-        inline: true
-      },
-      { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${message.channelId}>`, inline: true },
-      { name: "\u0627\u0644\u0645\u064F\u062D\u0630\u0650\u0651\u0641", value: deletedBy, inline: true },
-      {
-        name: "\u0627\u0644\u0645\u062D\u062A\u0648\u0649",
-        value: message.content?.slice(0, 1024) || "*\u0644\u0627 \u064A\u0648\u062C\u062F \u0646\u0635*",
-        inline: false
-      }
-    ],
-    color: import_discord117.Colors.Red,
-    timestamp: true
-  });
-  await sendLog(guildId2, "messages", embed);
-  if (message.attachments.size > 0) {
-    const attachEmbed = createEmbed(guildId2, {
-      title: "\u{1F5BC}\uFE0F \u0645\u0644\u0641/\u0635\u0648\u0631\u0629 \u0645\u062D\u0630\u0648\u0641\u0629",
+    if (!message.guild) return;
+    if (message.author?.bot) return;
+    const guildId2 = message.guild.id;
+    let deletedBy = "\u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641";
+    try {
+      await new Promise((r) => setTimeout(r, 1e3));
+      const auditLogs = await message.guild.fetchAuditLogs({
+        type: import_discord117.AuditLogEvent.MessageDelete,
+        limit: 5
+      });
+      const entry = auditLogs.entries.find(
+        (e) => e.target?.id === message.author?.id && Date.now() - e.createdTimestamp < 5e3
+      );
+      if (entry?.executor) deletedBy = `${entry.executor.tag} (${entry.executor.id})`;
+    } catch {
+    }
+    const embed = createEmbed(guildId2, {
+      title: "\u{1F5D1}\uFE0F \u0631\u0633\u0627\u0644\u0629 \u0645\u062D\u0630\u0648\u0641\u0629",
       fields: [
         {
           name: "\u0627\u0644\u0645\u0631\u0633\u0644",
@@ -122227,243 +122296,307 @@ client.on(import_discord117.Events.MessageDelete, async (message) => {
           inline: true
         },
         { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${message.channelId}>`, inline: true },
+        { name: "\u0627\u0644\u0645\u064F\u062D\u0630\u0650\u0651\u0641", value: deletedBy, inline: true },
         {
-          name: "\u0627\u0644\u0645\u0644\u0641\u0627\u062A",
-          value: [...message.attachments.values()].map((a) => a.url).join("\n").slice(0, 1024),
+          name: "\u0627\u0644\u0645\u062D\u062A\u0648\u0649",
+          value: message.content?.slice(0, 1024) || "*\u0644\u0627 \u064A\u0648\u062C\u062F \u0646\u0635*",
           inline: false
         }
       ],
-      color: import_discord117.Colors.Orange,
-      timestamp: true
-    });
-    await sendLog(guildId2, "deleted-pic", attachEmbed);
-  }
-});
-client.on(import_discord117.Events.MessageUpdate, async (oldMsg, newMsg) => {
-  if (!newMsg.guild) return;
-  if (newMsg.author?.bot) return;
-  if (oldMsg.content === newMsg.content) return;
-  const guildId2 = newMsg.guild.id;
-  const embed = createEmbed(guildId2, {
-    title: "\u270F\uFE0F \u0631\u0633\u0627\u0644\u0629 \u0645\u0639\u062F\u064E\u0651\u0644\u0629",
-    fields: [
-      {
-        name: "\u0627\u0644\u0645\u0631\u0633\u0644",
-        value: newMsg.author ? `${newMsg.author.tag} (${newMsg.author.id})` : "\u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641",
-        inline: true
-      },
-      { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${newMsg.channelId}>`, inline: true },
-      {
-        name: "\u0642\u0628\u0644 \u0627\u0644\u062A\u0639\u062F\u064A\u0644",
-        value: oldMsg.content?.slice(0, 512) || "*\u0641\u0627\u0631\u063A*",
-        inline: false
-      },
-      {
-        name: "\u0628\u0639\u062F \u0627\u0644\u062A\u0639\u062F\u064A\u0644",
-        value: newMsg.content?.slice(0, 512) || "*\u0641\u0627\u0631\u063A*",
-        inline: false
-      }
-    ],
-    color: import_discord117.Colors.Yellow,
-    timestamp: true
-  });
-  await sendLog(guildId2, "messages", embed);
-});
-client.on(import_discord117.Events.VoiceStateUpdate, async (oldState, newState) => {
-  const guild = newState.guild ?? oldState.guild;
-  const member = newState.member ?? oldState.member;
-  if (!guild || !member) return;
-  if (member.user.bot) return;
-  const guildId2 = guild.id;
-  if (!oldState.channelId && newState.channelId) {
-    const embed = createEmbed(guildId2, {
-      title: "\u{1F50A} \u0627\u0646\u0636\u0645\u0627\u0645 \u0644\u0642\u0646\u0627\u0629 \u0635\u0648\u062A\u064A\u0629",
-      fields: [
-        { name: "\u0627\u0644\u0639\u0636\u0648", value: `${member.user.tag} (${member.id})`, inline: true },
-        { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${newState.channelId}>`, inline: true }
-      ],
-      thumbnail: member.user.displayAvatarURL({ size: 64 }),
-      color: import_discord117.Colors.Green,
-      timestamp: true
-    });
-    await sendLog(guildId2, "voice", embed);
-  } else if (oldState.channelId && !newState.channelId) {
-    const embed = createEmbed(guildId2, {
-      title: "\u{1F507} \u0645\u063A\u0627\u062F\u0631\u0629 \u0642\u0646\u0627\u0629 \u0635\u0648\u062A\u064A\u0629",
-      fields: [
-        { name: "\u0627\u0644\u0639\u0636\u0648", value: `${member.user.tag} (${member.id})`, inline: true },
-        { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${oldState.channelId}>`, inline: true }
-      ],
-      thumbnail: member.user.displayAvatarURL({ size: 64 }),
       color: import_discord117.Colors.Red,
       timestamp: true
     });
-    await sendLog(guildId2, "voice", embed);
-    await sendLog(guildId2, "disconnect", embed);
-  } else if (oldState.channelId && newState.channelId && oldState.channelId !== newState.channelId) {
+    await sendLog(guildId2, "messages", embed);
+    if (message.attachments.size > 0) {
+      const attachEmbed = createEmbed(guildId2, {
+        title: "\u{1F5BC}\uFE0F \u0645\u0644\u0641/\u0635\u0648\u0631\u0629 \u0645\u062D\u0630\u0648\u0641\u0629",
+        fields: [
+          {
+            name: "\u0627\u0644\u0645\u0631\u0633\u0644",
+            value: message.author ? `${message.author.tag} (${message.author.id})` : "\u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641",
+            inline: true
+          },
+          { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${message.channelId}>`, inline: true },
+          {
+            name: "\u0627\u0644\u0645\u0644\u0641\u0627\u062A",
+            value: [...message.attachments.values()].map((a) => a.url).join("\n").slice(0, 1024),
+            inline: false
+          }
+        ],
+        color: import_discord117.Colors.Orange,
+        timestamp: true
+      });
+      await sendLog(guildId2, "deleted-pic", attachEmbed);
+    }
+  } catch (err) {
+    logger.error({ err }, "MessageDelete log error");
+  }
+});
+client.on(import_discord117.Events.MessageUpdate, async (oldMsg, newMsg) => {
+  try {
+    if (!newMsg.guild) return;
+    if (newMsg.author?.bot) return;
+    if (oldMsg.content === newMsg.content) return;
+    const guildId2 = newMsg.guild.id;
     const embed = createEmbed(guildId2, {
-      title: "\u{1F500} \u0627\u0646\u062A\u0642\u0627\u0644 \u0628\u064A\u0646 \u0627\u0644\u0642\u0646\u0648\u0627\u062A \u0627\u0644\u0635\u0648\u062A\u064A\u0629",
+      title: "\u270F\uFE0F \u0631\u0633\u0627\u0644\u0629 \u0645\u0639\u062F\u064E\u0651\u0644\u0629",
       fields: [
-        { name: "\u0627\u0644\u0639\u0636\u0648", value: `${member.user.tag} (${member.id})`, inline: true },
-        { name: "\u0645\u0646", value: `<#${oldState.channelId}>`, inline: true },
-        { name: "\u0625\u0644\u0649", value: `<#${newState.channelId}>`, inline: true }
+        {
+          name: "\u0627\u0644\u0645\u0631\u0633\u0644",
+          value: newMsg.author ? `${newMsg.author.tag} (${newMsg.author.id})` : "\u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641",
+          inline: true
+        },
+        { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${newMsg.channelId}>`, inline: true },
+        {
+          name: "\u0642\u0628\u0644 \u0627\u0644\u062A\u0639\u062F\u064A\u0644",
+          value: oldMsg.content?.slice(0, 512) || "*\u0641\u0627\u0631\u063A*",
+          inline: false
+        },
+        {
+          name: "\u0628\u0639\u062F \u0627\u0644\u062A\u0639\u062F\u064A\u0644",
+          value: newMsg.content?.slice(0, 512) || "*\u0641\u0627\u0631\u063A*",
+          inline: false
+        }
       ],
-      thumbnail: member.user.displayAvatarURL({ size: 64 }),
-      color: import_discord117.Colors.Blurple,
+      color: import_discord117.Colors.Yellow,
       timestamp: true
     });
-    await sendLog(guildId2, "voice", embed);
+    await sendLog(guildId2, "messages", embed);
+  } catch (err) {
+    logger.error({ err }, "MessageUpdate log error");
+  }
+});
+client.on(import_discord117.Events.VoiceStateUpdate, async (oldState, newState) => {
+  try {
+    const guild = newState.guild ?? oldState.guild;
+    const member = newState.member ?? oldState.member;
+    if (!guild || !member) return;
+    if (member.user.bot) return;
+    const guildId2 = guild.id;
+    if (!oldState.channelId && newState.channelId) {
+      const embed = createEmbed(guildId2, {
+        title: "\u{1F50A} \u0627\u0646\u0636\u0645\u0627\u0645 \u0644\u0642\u0646\u0627\u0629 \u0635\u0648\u062A\u064A\u0629",
+        fields: [
+          { name: "\u0627\u0644\u0639\u0636\u0648", value: `${member.user.tag} (${member.id})`, inline: true },
+          { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${newState.channelId}>`, inline: true }
+        ],
+        thumbnail: member.user.displayAvatarURL({ size: 64 }),
+        color: import_discord117.Colors.Green,
+        timestamp: true
+      });
+      await sendLog(guildId2, "voice", embed);
+    } else if (oldState.channelId && !newState.channelId) {
+      const embed = createEmbed(guildId2, {
+        title: "\u{1F507} \u0645\u063A\u0627\u062F\u0631\u0629 \u0642\u0646\u0627\u0629 \u0635\u0648\u062A\u064A\u0629",
+        fields: [
+          { name: "\u0627\u0644\u0639\u0636\u0648", value: `${member.user.tag} (${member.id})`, inline: true },
+          { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${oldState.channelId}>`, inline: true }
+        ],
+        thumbnail: member.user.displayAvatarURL({ size: 64 }),
+        color: import_discord117.Colors.Red,
+        timestamp: true
+      });
+      await sendLog(guildId2, "voice", embed);
+      await sendLog(guildId2, "disconnect", embed);
+    } else if (oldState.channelId && newState.channelId && oldState.channelId !== newState.channelId) {
+      const embed = createEmbed(guildId2, {
+        title: "\u{1F500} \u0627\u0646\u062A\u0642\u0627\u0644 \u0628\u064A\u0646 \u0627\u0644\u0642\u0646\u0648\u0627\u062A \u0627\u0644\u0635\u0648\u062A\u064A\u0629",
+        fields: [
+          { name: "\u0627\u0644\u0639\u0636\u0648", value: `${member.user.tag} (${member.id})`, inline: true },
+          { name: "\u0645\u0646", value: `<#${oldState.channelId}>`, inline: true },
+          { name: "\u0625\u0644\u0649", value: `<#${newState.channelId}>`, inline: true }
+        ],
+        thumbnail: member.user.displayAvatarURL({ size: 64 }),
+        color: import_discord117.Colors.Blurple,
+        timestamp: true
+      });
+      await sendLog(guildId2, "voice", embed);
+    }
+  } catch (err) {
+    logger.error({ err }, "VoiceStateUpdate log error");
   }
 });
 client.on(import_discord117.Events.GuildMemberUpdate, async (oldMember, newMember) => {
-  if (newMember.user.bot) return;
-  const guildId2 = newMember.guild.id;
-  if (oldMember.nickname !== newMember.nickname) {
-    const embed = createEmbed(guildId2, {
-      title: "\u{1F4DD} \u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0646\u064A\u0643 \u0646\u064A\u0645",
-      fields: [
-        { name: "\u0627\u0644\u0639\u0636\u0648", value: `${newMember.user.tag} (${newMember.id})`, inline: true },
-        { name: "\u0642\u0628\u0644", value: oldMember.nickname ?? "*\u0644\u0627 \u064A\u0648\u062C\u062F*", inline: true },
-        { name: "\u0628\u0639\u062F", value: newMember.nickname ?? "*\u0644\u0627 \u064A\u0648\u062C\u062F*", inline: true }
-      ],
-      thumbnail: newMember.user.displayAvatarURL({ size: 64 }),
-      color: 10181046,
-      timestamp: true
-    });
-    await sendLog(guildId2, "nicknames", embed);
-  }
-  const addedRoles = newMember.roles.cache.filter((r) => !oldMember.roles.cache.has(r.id));
-  const removedRoles = oldMember.roles.cache.filter((r) => !newMember.roles.cache.has(r.id));
-  if (addedRoles.size > 0 || removedRoles.size > 0) {
-    const fields = [
-      { name: "\u0627\u0644\u0639\u0636\u0648", value: `${newMember.user.tag} (${newMember.id})`, inline: false }
-    ];
-    if (addedRoles.size > 0) {
-      fields.push({
-        name: "\u2705 \u0631\u062A\u0628 \u0623\u064F\u0636\u064A\u0641\u062A",
-        value: [...addedRoles.values()].map((r) => `<@&${r.id}>`).join(", ").slice(0, 512),
-        inline: false
+  try {
+    if (newMember.user.bot) return;
+    const guildId2 = newMember.guild.id;
+    if (oldMember.nickname !== newMember.nickname) {
+      const embed = createEmbed(guildId2, {
+        title: "\u{1F4DD} \u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0646\u064A\u0643 \u0646\u064A\u0645",
+        fields: [
+          { name: "\u0627\u0644\u0639\u0636\u0648", value: `${newMember.user.tag} (${newMember.id})`, inline: true },
+          { name: "\u0642\u0628\u0644", value: oldMember.nickname ?? "*\u0644\u0627 \u064A\u0648\u062C\u062F*", inline: true },
+          { name: "\u0628\u0639\u062F", value: newMember.nickname ?? "*\u0644\u0627 \u064A\u0648\u062C\u062F*", inline: true }
+        ],
+        thumbnail: newMember.user.displayAvatarURL({ size: 64 }),
+        color: 10181046,
+        timestamp: true
       });
+      await sendLog(guildId2, "nicknames", embed);
     }
-    if (removedRoles.size > 0) {
-      fields.push({
-        name: "\u274C \u0631\u062A\u0628 \u0623\u064F\u0632\u064A\u0644\u062A",
-        value: [...removedRoles.values()].map((r) => `<@&${r.id}>`).join(", ").slice(0, 512),
-        inline: false
+    const addedRoles = newMember.roles.cache.filter((r) => !oldMember.roles.cache.has(r.id));
+    const removedRoles = oldMember.roles.cache.filter((r) => !newMember.roles.cache.has(r.id));
+    if (addedRoles.size > 0 || removedRoles.size > 0) {
+      const fields = [
+        { name: "\u0627\u0644\u0639\u0636\u0648", value: `${newMember.user.tag} (${newMember.id})`, inline: false }
+      ];
+      if (addedRoles.size > 0) {
+        fields.push({
+          name: "\u2705 \u0631\u062A\u0628 \u0623\u064F\u0636\u064A\u0641\u062A",
+          value: [...addedRoles.values()].map((r) => `<@&${r.id}>`).join(", ").slice(0, 512),
+          inline: false
+        });
+      }
+      if (removedRoles.size > 0) {
+        fields.push({
+          name: "\u274C \u0631\u062A\u0628 \u0623\u064F\u0632\u064A\u0644\u062A",
+          value: [...removedRoles.values()].map((r) => `<@&${r.id}>`).join(", ").slice(0, 512),
+          inline: false
+        });
+      }
+      const embed = createEmbed(guildId2, {
+        title: "\u{1F3F7}\uFE0F \u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0631\u062A\u0628",
+        fields,
+        thumbnail: newMember.user.displayAvatarURL({ size: 64 }),
+        color: import_discord117.Colors.Orange,
+        timestamp: true
       });
+      await sendLog(guildId2, "roles", embed);
     }
-    const embed = createEmbed(guildId2, {
-      title: "\u{1F3F7}\uFE0F \u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0631\u062A\u0628",
-      fields,
-      thumbnail: newMember.user.displayAvatarURL({ size: 64 }),
-      color: import_discord117.Colors.Orange,
-      timestamp: true
-    });
-    await sendLog(guildId2, "roles", embed);
+  } catch (err) {
+    logger.error({ err }, "GuildMemberUpdate log error");
   }
 });
 client.on(import_discord117.Events.ChannelCreate, async (channel) => {
-  if (!("guild" in channel) || !channel.guild) return;
-  const guildId2 = channel.guild.id;
-  const embed = createEmbed(guildId2, {
-    title: "\u{1F4C1} \u0642\u0646\u0627\u0629 \u062C\u062F\u064A\u062F\u0629 \u0623\u064F\u0646\u0634\u0626\u062A",
-    fields: [
-      { name: "\u0627\u0644\u0627\u0633\u0645", value: channel.name, inline: true },
-      { name: "\u0627\u0644\u0646\u0648\u0639", value: String(channel.type), inline: true }
-    ],
-    color: import_discord117.Colors.Green,
-    timestamp: true
-  });
-  await sendLog(guildId2, "channel", embed);
+  try {
+    if (!("guild" in channel) || !channel.guild) return;
+    const guildId2 = channel.guild.id;
+    const embed = createEmbed(guildId2, {
+      title: "\u{1F4C1} \u0642\u0646\u0627\u0629 \u062C\u062F\u064A\u062F\u0629 \u0623\u064F\u0646\u0634\u0626\u062A",
+      fields: [
+        { name: "\u0627\u0644\u0627\u0633\u0645", value: channel.name, inline: true },
+        { name: "\u0627\u0644\u0646\u0648\u0639", value: String(channel.type), inline: true }
+      ],
+      color: import_discord117.Colors.Green,
+      timestamp: true
+    });
+    await sendLog(guildId2, "channel", embed);
+  } catch (err) {
+    logger.error({ err }, "ChannelCreate log error");
+  }
 });
 client.on(import_discord117.Events.ChannelDelete, async (channel) => {
-  if (!("guild" in channel) || !channel.guild) return;
-  const guildId2 = channel.guild.id;
-  const embed = createEmbed(guildId2, {
-    title: "\u{1F5D1}\uFE0F \u0642\u0646\u0627\u0629 \u062D\u064F\u0630\u0641\u062A",
-    fields: [
-      { name: "\u0627\u0644\u0627\u0633\u0645", value: channel.name, inline: true },
-      { name: "\u0627\u0644\u0646\u0648\u0639", value: String(channel.type), inline: true }
-    ],
-    color: import_discord117.Colors.Red,
-    timestamp: true
-  });
-  await sendLog(guildId2, "channel", embed);
+  try {
+    if (!("guild" in channel) || !channel.guild) return;
+    const guildId2 = channel.guild.id;
+    const embed = createEmbed(guildId2, {
+      title: "\u{1F5D1}\uFE0F \u0642\u0646\u0627\u0629 \u062D\u064F\u0630\u0641\u062A",
+      fields: [
+        { name: "\u0627\u0644\u0627\u0633\u0645", value: channel.name, inline: true },
+        { name: "\u0627\u0644\u0646\u0648\u0639", value: String(channel.type), inline: true }
+      ],
+      color: import_discord117.Colors.Red,
+      timestamp: true
+    });
+    await sendLog(guildId2, "channel", embed);
+  } catch (err) {
+    logger.error({ err }, "ChannelDelete log error");
+  }
 });
 client.on(import_discord117.Events.ChannelUpdate, async (oldChannel, newChannel) => {
-  if (!("guild" in newChannel) || !newChannel.guild) return;
-  if (!("name" in oldChannel) || !("name" in newChannel)) return;
-  if (oldChannel.name === newChannel.name) return;
-  const guildId2 = newChannel.guild.id;
-  const embed = createEmbed(guildId2, {
-    title: "\u270F\uFE0F \u062A\u0639\u062F\u064A\u0644 \u0642\u0646\u0627\u0629",
-    fields: [
-      { name: "\u0642\u0628\u0644", value: oldChannel.name, inline: true },
-      { name: "\u0628\u0639\u062F", value: newChannel.name, inline: true }
-    ],
-    color: import_discord117.Colors.Yellow,
-    timestamp: true
-  });
-  await sendLog(guildId2, "channel", embed);
+  try {
+    if (!("guild" in newChannel) || !newChannel.guild) return;
+    if (!("name" in oldChannel) || !("name" in newChannel)) return;
+    if (oldChannel.name === newChannel.name) return;
+    const guildId2 = newChannel.guild.id;
+    const embed = createEmbed(guildId2, {
+      title: "\u270F\uFE0F \u062A\u0639\u062F\u064A\u0644 \u0642\u0646\u0627\u0629",
+      fields: [
+        { name: "\u0642\u0628\u0644", value: oldChannel.name, inline: true },
+        { name: "\u0628\u0639\u062F", value: newChannel.name, inline: true }
+      ],
+      color: import_discord117.Colors.Yellow,
+      timestamp: true
+    });
+    await sendLog(guildId2, "channel", embed);
+  } catch (err) {
+    logger.error({ err }, "ChannelUpdate log error");
+  }
 });
 client.on(import_discord117.Events.GuildEmojiCreate, async (emoji) => {
-  const guildId2 = emoji.guild.id;
-  const embed = createEmbed(guildId2, {
-    title: "\u{1F600} \u0625\u064A\u0645\u0648\u062C\u064A \u062C\u062F\u064A\u062F \u0623\u064F\u0636\u064A\u0641",
-    fields: [
-      { name: "\u0627\u0644\u0627\u0633\u0645", value: emoji.name ?? "?", inline: true },
-      { name: "\u0627\u0644\u0645\u0639\u0631\u0641", value: emoji.id, inline: true }
-    ],
-    thumbnail: emoji.imageURL({ size: 64 }) ?? void 0,
-    color: import_discord117.Colors.Green,
-    timestamp: true
-  });
-  await sendLog(guildId2, "emoji", embed);
+  try {
+    const guildId2 = emoji.guild.id;
+    const embed = createEmbed(guildId2, {
+      title: "\u{1F600} \u0625\u064A\u0645\u0648\u062C\u064A \u062C\u062F\u064A\u062F \u0623\u064F\u0636\u064A\u0641",
+      fields: [
+        { name: "\u0627\u0644\u0627\u0633\u0645", value: emoji.name ?? "?", inline: true },
+        { name: "\u0627\u0644\u0645\u0639\u0631\u0641", value: emoji.id, inline: true }
+      ],
+      thumbnail: emoji.imageURL({ size: 64 }) ?? void 0,
+      color: import_discord117.Colors.Green,
+      timestamp: true
+    });
+    await sendLog(guildId2, "emoji", embed);
+  } catch (err) {
+    logger.error({ err }, "GuildEmojiCreate log error");
+  }
 });
 client.on(import_discord117.Events.GuildEmojiDelete, async (emoji) => {
-  const guildId2 = emoji.guild.id;
-  const embed = createEmbed(guildId2, {
-    title: "\u274C \u0625\u064A\u0645\u0648\u062C\u064A \u062D\u064F\u0630\u0641",
-    fields: [
-      { name: "\u0627\u0644\u0627\u0633\u0645", value: emoji.name ?? "?", inline: true },
-      { name: "\u0627\u0644\u0645\u0639\u0631\u0641", value: emoji.id, inline: true }
-    ],
-    color: import_discord117.Colors.Red,
-    timestamp: true
-  });
-  await sendLog(guildId2, "emoji", embed);
+  try {
+    const guildId2 = emoji.guild.id;
+    const embed = createEmbed(guildId2, {
+      title: "\u274C \u0625\u064A\u0645\u0648\u062C\u064A \u062D\u064F\u0630\u0641",
+      fields: [
+        { name: "\u0627\u0644\u0627\u0633\u0645", value: emoji.name ?? "?", inline: true },
+        { name: "\u0627\u0644\u0645\u0639\u0631\u0641", value: emoji.id, inline: true }
+      ],
+      color: import_discord117.Colors.Red,
+      timestamp: true
+    });
+    await sendLog(guildId2, "emoji", embed);
+  } catch (err) {
+    logger.error({ err }, "GuildEmojiDelete log error");
+  }
 });
 client.on(import_discord117.Events.MessageReactionAdd, async (reaction, user) => {
-  if (user.bot) return;
-  if (!reaction.message.guild) return;
-  const guildId2 = reaction.message.guild.id;
-  const embed = createEmbed(guildId2, {
-    title: "\u{1F44D} \u0625\u0636\u0627\u0641\u0629 \u062A\u0641\u0627\u0639\u0644",
-    fields: [
-      { name: "\u0627\u0644\u0639\u0636\u0648", value: `${user.tag ?? user.id}`, inline: true },
-      { name: "\u0627\u0644\u0625\u064A\u0645\u0648\u062C\u064A", value: reaction.emoji.name ?? reaction.emoji.id ?? "?", inline: true },
-      { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${reaction.message.channelId}>`, inline: true }
-    ],
-    color: import_discord117.Colors.Green,
-    timestamp: true
-  });
-  await sendLog(guildId2, "reaction", embed);
+  try {
+    if (user.bot) return;
+    if (!reaction.message.guild) return;
+    const guildId2 = reaction.message.guild.id;
+    const embed = createEmbed(guildId2, {
+      title: "\u{1F44D} \u0625\u0636\u0627\u0641\u0629 \u062A\u0641\u0627\u0639\u0644",
+      fields: [
+        { name: "\u0627\u0644\u0639\u0636\u0648", value: `${user.tag ?? user.id}`, inline: true },
+        { name: "\u0627\u0644\u0625\u064A\u0645\u0648\u062C\u064A", value: reaction.emoji.name ?? reaction.emoji.id ?? "?", inline: true },
+        { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${reaction.message.channelId}>`, inline: true }
+      ],
+      color: import_discord117.Colors.Green,
+      timestamp: true
+    });
+    await sendLog(guildId2, "reaction", embed);
+  } catch (err) {
+    logger.error({ err }, "MessageReactionAdd log error");
+  }
 });
 client.on(import_discord117.Events.MessageReactionRemove, async (reaction, user) => {
-  if (user.bot) return;
-  if (!reaction.message.guild) return;
-  const guildId2 = reaction.message.guild.id;
-  const embed = createEmbed(guildId2, {
-    title: "\u{1F44E} \u0625\u0632\u0627\u0644\u0629 \u062A\u0641\u0627\u0639\u0644",
-    fields: [
-      { name: "\u0627\u0644\u0639\u0636\u0648", value: `${user.tag ?? user.id}`, inline: true },
-      { name: "\u0627\u0644\u0625\u064A\u0645\u0648\u062C\u064A", value: reaction.emoji.name ?? reaction.emoji.id ?? "?", inline: true },
-      { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${reaction.message.channelId}>`, inline: true }
-    ],
-    color: import_discord117.Colors.Red,
-    timestamp: true
-  });
-  await sendLog(guildId2, "reaction", embed);
+  try {
+    if (user.bot) return;
+    if (!reaction.message.guild) return;
+    const guildId2 = reaction.message.guild.id;
+    const embed = createEmbed(guildId2, {
+      title: "\u{1F44E} \u0625\u0632\u0627\u0644\u0629 \u062A\u0641\u0627\u0639\u0644",
+      fields: [
+        { name: "\u0627\u0644\u0639\u0636\u0648", value: `${user.tag ?? user.id}`, inline: true },
+        { name: "\u0627\u0644\u0625\u064A\u0645\u0648\u062C\u064A", value: reaction.emoji.name ?? reaction.emoji.id ?? "?", inline: true },
+        { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${reaction.message.channelId}>`, inline: true }
+      ],
+      color: import_discord117.Colors.Red,
+      timestamp: true
+    });
+    await sendLog(guildId2, "reaction", embed);
+  } catch (err) {
+    logger.error({ err }, "MessageReactionRemove log error");
+  }
 });
 
 // src/app.ts

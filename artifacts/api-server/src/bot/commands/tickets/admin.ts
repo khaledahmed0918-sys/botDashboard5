@@ -5,7 +5,7 @@ import {
   ChannelType,
 } from "discord.js";
 import { commands } from "../../client.js";
-import { getGuildData } from "../../data.js";
+import { getGuildData, updateGuildData } from "../../data.js";
 import { generateId } from "../../utils/helpers.js";
 import { createEmbed, successEmbed, errorEmbed } from "../../utils/embed.js";
 import { logToChannel } from "../../utils/logChannel.js";
@@ -21,6 +21,19 @@ commands.set("admin", async (message) => {
   const guildId = message.guild!.id;
   const gd = getGuildData(guildId);
   const ts = gd.ticketSettings ?? {};
+
+  // One-ticket-per-user check
+  const existingChannelId = ts.openTickets?.[message.author.id];
+  if (existingChannelId) {
+    const existingCh = message.guild!.channels.cache.get(existingChannelId);
+    if (existingCh) {
+      return message.reply({ embeds: [errorEmbed(guildId, `لديك تذكرة مفتوحة بالفعل: <#${existingChannelId}>`)] });
+    }
+    // Stale entry — clean it up
+    const cleanOpen = { ...(ts.openTickets ?? {}) };
+    delete cleanOpen[message.author.id];
+    updateGuildData(guildId, { ticketSettings: { ...ts, openTickets: cleanOpen } });
+  }
 
   if (ts.blockedUsers?.includes(message.author.id)) {
     return message.reply({ embeds: [errorEmbed(guildId, "أنت محظور من إنشاء تذاكر.")] });
@@ -112,6 +125,11 @@ commands.set("admin", async (message) => {
     parent: ts.categoryId ?? undefined,
     permissionOverwrites: perms,
     topic,
+  });
+
+  // Track open ticket for one-per-user enforcement
+  updateGuildData(guildId, {
+    ticketSettings: { ...ts, openTickets: { ...(ts.openTickets ?? {}), [message.author.id]: ticket.id } }
   });
 
   const closeBtn = new ButtonBuilder()

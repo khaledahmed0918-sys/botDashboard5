@@ -1,0 +1,1 @@
+- [pnpm-nix-setup](pnpm-nix-setup.md) — pnpm not in PATH by default; must install nodejs module before workflows start

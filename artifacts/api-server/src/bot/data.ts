@@ -107,6 +107,7 @@ export interface GuildData {
     claimButtonColor?: "Primary" | "Secondary" | "Success" | "Danger";
     closeButtonLabel?: string;
     closeButtonColor?: "Primary" | "Secondary" | "Success" | "Danger";
+    openTickets?: Record<string, string>;
   };
   owners?: string[];
   subscriptionId?: string;
