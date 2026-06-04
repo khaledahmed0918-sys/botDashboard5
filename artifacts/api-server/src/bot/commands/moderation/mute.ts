@@ -2,30 +2,31 @@ import { PermissionFlagsBits, Colors } from "discord.js";
 import { commands } from "../../client.js";
 import { getGuildData, getGuildModLog, saveGuildModLog, addModEntry, getUserData, saveUserData } from "../../data.js";
 import { getMember, canModerate, parseDuration, formatDuration, generateId, fetchRepliedMessage } from "../../utils/helpers.js";
-import { successEmbed, errorEmbed, createEmbed } from "../../utils/embed.js";
+import { createEmbed } from "../../utils/embed.js";
+import { replyError, replySuccess } from "../../utils/reply.js";
 import { logToChannel } from "../../utils/logChannel.js";
 import { muteTimers, releaseMute } from "./_shared.js";
 
 commands.set("mute", async (message, args) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية.")] });
+    return replyError(message, "ليس لديك صلاحية.");
   }
 
   let target = message.mentions.members?.first();
   if (!target) {
     const replied = await fetchRepliedMessage(message);
-    if (replied) target = await getMember(message.guild!, replied.author.id);
+    if (replied) target = await getMember(message.guild, replied.author.id);
   }
-  if (!target && args[0]) target = await getMember(message.guild!, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId, "حدد العضو.")] });
-  if (!canModerate(message.member!, target)) return message.reply({ embeds: [errorEmbed(guildId, "لا تستطيع تنفيذ هذا على هذا العضو.")] });
+  if (!target && args[0]) target = await getMember(message.guild, args[0]);
+  if (!target) return replyError(message, "حدد العضو.");
+  if (!canModerate(message.member!, target)) return replyError(message, "لا تستطيع تنفيذ هذا على هذا العضو.");
 
   const gd = getGuildData(guildId);
-  if (!gd.muteRoleId) return message.reply({ embeds: [errorEmbed(guildId, "لم يتم تحديد رتبة الميوت. استخدم muterole.")] });
+  if (!gd.muteRoleId) return replyError(message, "لم يتم تحديد رتبة الميوت. استخدم muterole.");
 
-  const muteRole = message.guild!.roles.cache.get(gd.muteRoleId);
-  if (!muteRole) return message.reply({ embeds: [errorEmbed(guildId, "رتبة الميوت غير موجودة.")] });
+  const muteRole = message.guild.roles.cache.get(gd.muteRoleId);
+  if (!muteRole) return replyError(message, "رتبة الميوت غير موجودة.");
 
   const argStart = message.mentions.members?.first() ? 1 : args[0] ? 1 : 0;
   const durationStr = args[argStart];
@@ -51,7 +52,6 @@ commands.set("mute", async (message, args) => {
     muteTimers.set(`${guildId}:${target.id}`, timer);
   }
 
-  // Log to muteLogChannelId (old field) and logChannels["mutes"]
   const logEmbed = createEmbed(guildId, {
     title: "🔇 ميوت عضو",
     fields: [
@@ -66,10 +66,10 @@ commands.set("mute", async (message, args) => {
   });
 
   if (gd.muteLogChannelId) {
-    const logCh = message.guild!.channels.cache.get(gd.muteLogChannelId);
+    const logCh = message.guild.channels.cache.get(gd.muteLogChannelId);
     if (logCh?.isTextBased()) await logCh.send({ embeds: [logEmbed] }).catch(() => null);
   }
   logToChannel(guildId, "mutes", logEmbed).catch(() => null);
 
-  await message.reply({ embeds: [successEmbed(guildId, `تم ميوت **${target.user.username}**${durationMs ? ` لمدة ${formatDuration(durationMs)}` : ""}\nالسبب: ${reason}`)] });
+  await replySuccess(message, `تم ميوت **${target.user.username}**${durationMs ? ` لمدة ${formatDuration(durationMs)}` : ""}\nالسبب: ${reason}`);
 });

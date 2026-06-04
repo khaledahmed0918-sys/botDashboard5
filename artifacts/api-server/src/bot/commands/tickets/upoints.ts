@@ -1,10 +1,14 @@
 import { commands } from "../../client.js";
 import { getGuildData } from "../../data.js";
-import { infoEmbed } from "../../utils/embed.js";
+import { getMember } from "../../utils/helpers.js";
+import { replyInfo } from "../../utils/reply.js";
 
-commands.set("upoints", async (message) => {
-  const guildId = message.guild!.id;
+commands.set("upoints", async (message, args) => {
+  const guildId = message.guild.id;
+  const target = message.mentions.members?.first()
+    ?? (args[0] ? await getMember(message.guild, args[0]) : undefined)
+    ?? message.member!;
   const gd = getGuildData(guildId);
-  const points = gd.ticketSettings?.claimPoints?.[message.author.id] ?? 0;
-  await message.reply({ embeds: [infoEmbed(guildId, `نقاطك من التذاكر: **${points}** نقطة.`)] });
+  const pts = (gd.ticketSettings?.claimPoints ?? {})[target.id] ?? 0;
+  await replyInfo(message, `نقاط **${target.user.username}**: **${pts}**`);
 });

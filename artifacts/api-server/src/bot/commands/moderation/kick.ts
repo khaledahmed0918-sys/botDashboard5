@@ -2,25 +2,26 @@ import { PermissionFlagsBits, Colors } from "discord.js";
 import { commands } from "../../client.js";
 import { getGuildModLog, saveGuildModLog, addModEntry } from "../../data.js";
 import { getMember, canModerate, generateId, fetchRepliedMessage } from "../../utils/helpers.js";
-import { successEmbed, errorEmbed, createEmbed } from "../../utils/embed.js";
+import { createEmbed } from "../../utils/embed.js";
+import { replyError, replySuccess } from "../../utils/reply.js";
 import { logToChannel } from "../../utils/logChannel.js";
 
 commands.set("kick", async (message, args) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.KickMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية الطرد.")] });
+    return replyError(message, "ليس لديك صلاحية الطرد.");
   }
 
   let target = message.mentions.members?.first();
   if (!target) {
     const replied = await fetchRepliedMessage(message);
-    if (replied) target = await getMember(message.guild!, replied.author.id);
+    if (replied) target = await getMember(message.guild, replied.author.id);
   }
-  if (!target && args[0]) target = await getMember(message.guild!, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId, "حدد العضو.")] });
+  if (!target && args[0]) target = await getMember(message.guild, args[0]);
+  if (!target) return replyError(message, "حدد العضو.");
 
   if (!canModerate(message.member!, target)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "لا تستطيع طرد هذا العضو — رتبته أعلى.")] });
+    return replyError(message, "لا تستطيع طرد هذا العضو — رتبته أعلى.");
   }
 
   const argStart = message.mentions.members?.first() ? 1 : args[0] ? 1 : 0;
@@ -31,14 +32,9 @@ commands.set("kick", async (message, args) => {
     await target.kick(reason);
     const modLog = getGuildModLog(guildId);
     modLog.kicks.push({
-      userId: target.id,
-      username: target.user.username,
-      moderatorId: message.author.id,
-      moderatorName: message.author.username,
-      reason,
-      timestamp: new Date().toISOString(),
-      guildId,
-      attachments,
+      userId: target.id, username: target.user.username,
+      moderatorId: message.author.id, moderatorName: message.author.username,
+      reason, timestamp: new Date().toISOString(), guildId, attachments,
     });
     saveGuildModLog(guildId, modLog);
     addModEntry(target.id, { id: generateId(), type: "kick", guildId, moderatorId: message.author.id, moderatorName: message.author.username, reason, timestamp: new Date().toISOString(), attachments });
@@ -55,8 +51,8 @@ commands.set("kick", async (message, args) => {
       timestamp: true,
     })).catch(() => null);
 
-    await message.reply({ embeds: [successEmbed(guildId, `تم طرد **${target.user.username}**\nالسبب: ${reason}`)] });
+    await replySuccess(message, `تم طرد **${target.user.username}**\nالسبب: ${reason}`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId, "فشل الطرد.")] });
+    await replyError(message, "فشل الطرد.");
   }
 });

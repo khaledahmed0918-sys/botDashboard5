@@ -1,18 +1,17 @@
 import { commands } from "../../client.js";
-import { createEmbed } from "../../utils/embed.js";
 import { formatDate } from "../../utils/helpers.js";
 import { ChannelType } from "discord.js";
+import { replyCustom } from "../../utils/reply.js";
 
 commands.set("infoserver", async (message) => {
-  const guild = message.guild!;
-  const guildId = guild.id;
+  const guild = message.guild;
 
   const textChannels = guild.channels.cache.filter(c => c.type === ChannelType.GuildText).size;
   const voiceChannels = guild.channels.cache.filter(c => c.type === ChannelType.GuildVoice).size;
   const categories = guild.channels.cache.filter(c => c.type === ChannelType.GuildCategory).size;
   const bots = guild.members.cache.filter(m => m.user.bot).size;
 
-  await message.reply({ embeds: [createEmbed(guildId, {
+  await replyCustom(message, {
     title: `معلومات ${guild.name}`,
     thumbnail: guild.iconURL({ size: 256 }) ?? undefined,
     fields: [
@@ -30,5 +29,5 @@ commands.set("infoserver", async (message) => {
       { name: "✅ التحقق", value: guild.verificationLevel.toString(), inline: true },
     ],
     timestamp: true,
-  })] });
+  });
 });

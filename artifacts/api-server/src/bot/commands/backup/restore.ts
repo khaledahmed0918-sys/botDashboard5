@@ -2,20 +2,21 @@ import { PermissionFlagsBits, ChannelType } from "discord.js";
 import { commands } from "../../client.js";
 import { getBackupData } from "../../data.js";
 import { successEmbed, errorEmbed, infoEmbed, warnEmbed } from "../../utils/embed.js";
+import { replyError } from "../../utils/reply.js";
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType } from "discord.js";
 
 commands.set("restore", async (message, args) => {
-  const guildId = message.guild!.id;
-  if (message.guild!.ownerId !== message.author.id) {
-    return message.reply({ embeds: [errorEmbed(guildId, "هذا الأمر للمالك فقط.")] });
+  const guildId = message.guild.id;
+  if (message.guild.ownerId !== message.author.id) {
+    return replyError(message, "هذا الأمر للمالك فقط.");
   }
 
   const backupId = args[0];
-  if (!backupId) return message.reply({ embeds: [errorEmbed(guildId, "الاستخدام: restore معرف_النسخة")] });
+  if (!backupId) return replyError(message, "الاستخدام: restore معرف_النسخة");
 
   const backups = getBackupData();
   const backup = backups[backupId];
-  if (!backup) return message.reply({ embeds: [errorEmbed(guildId, "لم يتم العثور على النسخة.")] });
+  if (!backup) return replyError(message, "لم يتم العثور على النسخة.");
 
   const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
     new ButtonBuilder().setCustomId("restore_confirm").setLabel("✅ تأكيد الاستعادة").setStyle(ButtonStyle.Danger),
@@ -38,9 +39,9 @@ commands.set("restore", async (message, args) => {
     let restoredRoles = 0, restoredChannels = 0;
     for (const r of backup.roles) {
       try {
-        const existing = message.guild!.roles.cache.get(r.id) ?? message.guild!.roles.cache.find(x => x.name === r.name);
+        const existing = message.guild.roles.cache.get(r.id) ?? message.guild.roles.cache.find(x => x.name === r.name);
         if (!existing) {
-          await message.guild!.roles.create({ name: r.name, color: r.color, hoist: r.hoist, mentionable: r.mentionable });
+          await message.guild.roles.create({ name: r.name, color: r.color, hoist: r.hoist, mentionable: r.mentionable });
           restoredRoles++;
         }
       } catch { /* skip */ }

@@ -1,11 +1,10 @@
 import { commands } from "../../client.js";
 import { getChannel, formatDate } from "../../utils/helpers.js";
-import { createEmbed } from "../../utils/embed.js";
+import { replyCustom } from "../../utils/reply.js";
 import { ChannelType } from "discord.js";
 
 commands.set("inchannel", async (message, args) => {
-  const guildId = message.guild!.id;
-  let ch: any = args[0] ? await getChannel(message.guild!, args[0]) : message.channel;
+  let ch: any = args[0] ? await getChannel(message.guild, args[0]) : message.channel;
   if (!ch) ch = message.channel;
 
   const typeMap: Record<number, string> = {
@@ -17,7 +16,7 @@ commands.set("inchannel", async (message, args) => {
     [ChannelType.GuildStageVoice]: "ستيج",
   };
 
-  await message.reply({ embeds: [createEmbed(guildId, {
+  await replyCustom(message, {
     title: `معلومات #${ch.name}`,
     fields: [
       { name: "🆔 الآيدي", value: ch.id, inline: true },
@@ -27,5 +26,5 @@ commands.set("inchannel", async (message, args) => {
       { name: "👥 الأعضاء", value: `${ch.members?.size ?? 0}`, inline: true },
       { name: "📌 المنشور", value: ch.topic ?? "لا يوجد", inline: false },
     ],
-  })] });
+  });
 });

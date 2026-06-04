@@ -1,15 +1,20 @@
 import { PermissionFlagsBits } from "discord.js";
 import { commands } from "../../client.js";
 import { getMember } from "../../utils/helpers.js";
-import { successEmbed, errorEmbed } from "../../utils/embed.js";
+import { replyError, sendSuccess } from "../../utils/reply.js";
 
 commands.set("remove", async (message, args) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية.")] });
+    return replyError(message, "ليس لديك صلاحية.");
   }
-  const target = message.mentions.members?.first() ?? (args[0] ? await getMember(message.guild!, args[0]) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId, "حدد العضو.")] });
-  await (message.channel as any).permissionOverwrites.edit(target, { ViewChannel: false });
-  await message.channel.send({ embeds: [successEmbed(guildId, `تم إزالة **${target.user.username}** من التذكرة.`)] });
+  const target = message.mentions.members?.first() ?? (args[0] ? await getMember(message.guild, args[0]) : null);
+  if (!target) return replyError(message, "حدد العضو.");
+
+  try {
+    await (message.channel as any).permissionOverwrites.delete(target);
+    await sendSuccess(message, `تم إزالة ${target.user.username} من التيكت.`);
+  } catch {
+    await replyError(message, "فشل إزالة العضو.");
+  }
 });

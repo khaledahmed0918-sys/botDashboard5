@@ -11,7 +11,6 @@ export function createEmbed(guildId: string | null, options: {
   footer?: string;
   timestamp?: boolean;
 }): EmbedBuilder {
-  const useEmbed = guildId ? (getGuildData(guildId).embedMode ?? true) : true;
   const embed = new EmbedBuilder();
 
   if (options.title) embed.setTitle(options.title);

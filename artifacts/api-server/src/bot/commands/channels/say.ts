@@ -1,15 +1,14 @@
 import { PermissionFlagsBits } from "discord.js";
 import { commands } from "../../client.js";
-import { getChannel } from "../../utils/helpers.js";
-import { errorEmbed } from "../../utils/embed.js";
+import { replyError } from "../../utils/reply.js";
 
 commands.set("say", async (message, args) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.ManageMessages)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية.")] });
+    return replyError(message, "ليس لديك صلاحية.");
   }
   const text = args.join(" ");
-  if (!text) return message.reply({ embeds: [errorEmbed(guildId, "اكتب النص.")] });
+  if (!text) return replyError(message, "اكتب النص.");
   await message.delete().catch(() => null);
   await message.channel.send(text);
 });

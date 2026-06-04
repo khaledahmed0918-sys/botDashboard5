@@ -1,20 +1,20 @@
 import { commands } from "../../client.js";
 import { getUserData } from "../../data.js";
 import { getMember } from "../../utils/helpers.js";
-import { createEmbed, infoEmbed } from "../../utils/embed.js";
+import { replyCustom, replyInfo } from "../../utils/reply.js";
 
 commands.set("myprison", async (message, args) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   const userId = message.mentions.users.first()?.id ?? args[0]?.replace(/[<@!>]/g, "") ?? message.author.id;
   const userData = getUserData(userId);
 
   if (!userData.prisonGuildId || userData.prisonGuildId !== guildId) {
-    return message.reply({ embeds: [infoEmbed(guildId, "هذا العضو ليس مسجوناً.")] });
+    return replyInfo(message, "هذا العضو ليس مسجوناً.");
   }
 
-  const target = await getMember(message.guild!, userId);
+  const target = await getMember(message.guild, userId);
   const savedRoleNames = userData.savedRoles
-    ?.map(id => message.guild!.roles.cache.get(id)?.name ?? id)
+    ?.map(id => message.guild.roles.cache.get(id)?.name ?? id)
     .join(", ") || "لا يوجد";
 
   const remaining = userData.prisonUntil
@@ -31,7 +31,7 @@ commands.set("myprison", async (message, args) => {
       })()
     : "حتى الرفع اليدوي";
 
-  await message.reply({ embeds: [createEmbed(guildId, {
+  await replyCustom(message, {
     title: `معلومات سجن ${target?.user.username ?? userId}`,
     thumbnail: target?.user.displayAvatarURL({ size: 128 }),
     fields: [
@@ -40,5 +40,5 @@ commands.set("myprison", async (message, args) => {
       { name: "الرتب المحفوظة", value: savedRoleNames, inline: false },
     ],
     color: 0x808080,
-  })] });
+  });
 });

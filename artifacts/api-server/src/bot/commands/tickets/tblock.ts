@@ -1,25 +1,27 @@
 import { PermissionFlagsBits } from "discord.js";
 import { commands } from "../../client.js";
 import { getGuildData, updateGuildData } from "../../data.js";
-import { successEmbed, errorEmbed } from "../../utils/embed.js";
+import { getMember } from "../../utils/helpers.js";
+import { replyError, sendSuccess } from "../../utils/reply.js";
 
 commands.set("tblock", async (message, args) => {
-  const guildId = message.guild!.id;
-  if (!message.member!.permissions.has(PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية.")] });
+  const guildId = message.guild.id;
+  if (!message.member!.permissions.has(PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "ليس لديك صلاحية.");
   }
-  const target = message.mentions.users.first() ?? (args[0] ? await message.client.users.fetch(args[0]).catch(() => null) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId, "حدد المستخدم.")] });
+  const target = message.mentions.members?.first() ?? (args[0] ? await getMember(message.guild, args[0]) : null);
+  if (!target) return replyError(message, "حدد العضو.");
 
   const gd = getGuildData(guildId);
-  const ts = gd.ticketSettings ?? {};
+  const ts = { ...(gd.ticketSettings ?? {}) };
   const blocked = [...(ts.blockedUsers ?? [])];
   if (blocked.includes(target.id)) {
-    blocked.splice(blocked.indexOf(target.id), 1);
-    updateGuildData(guildId, { ticketSettings: { ...ts, blockedUsers: blocked } });
-    return message.channel.send({ embeds: [successEmbed(guildId, `تم إزالة **${target.username}** من الحظر.`)] });
+    ts.blockedUsers = blocked.filter((id: string) => id !== target.id);
+    updateGuildData(guildId, { ticketSettings: ts });
+    return sendSuccess(message, `تم إلغاء حظر **${target.user.username}** من التيكتات.`);
   }
   blocked.push(target.id);
-  updateGuildData(guildId, { ticketSettings: { ...ts, blockedUsers: blocked } });
-  await message.channel.send({ embeds: [successEmbed(guildId, `تم حظر **${target.username}** من إنشاء التذاكر.`)] });
+  ts.blockedUsers = blocked;
+  updateGuildData(guildId, { ticketSettings: ts });
+  await sendSuccess(message, `تم حظر **${target.user.username}** من إنشاء التيكتات.`);
 });

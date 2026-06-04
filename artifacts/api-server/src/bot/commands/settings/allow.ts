@@ -4,7 +4,8 @@ import {
 } from "discord.js";
 import { commands } from "../../client.js";
 import { getGuildData, updateGuildData } from "../../data.js";
-import { successEmbed, errorEmbed, createEmbed } from "../../utils/embed.js";
+import { successEmbed, createEmbed } from "../../utils/embed.js";
+import { replyError } from "../../utils/reply.js";
 
 const ALL_COMMANDS = [
   "ban", "unban", "unbanall", "kick", "timeout", "untimeout",
@@ -27,20 +28,19 @@ for (let i = 0; i < ALL_COMMANDS.length; i += 25) {
 commands.set("allow", async (message, args) => {
   const guildId = message.guild!.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.Administrator)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية.")] });
+    return replyError(message, "ليس لديك صلاحية.");
   }
 
   const target = message.mentions.members?.first() ?? message.mentions.roles.first();
   if (!target) {
-    return message.reply({ embeds: [errorEmbed(guildId, "الاستخدام: `allow @عضو` أو `allow @رتبة`")] });
+    return replyError(message, "الاستخدام: `allow @عضو` أو `allow @رتبة`");
   }
 
   const isRole = "color" in target;
   const targetId = target.id;
   const targetName = isRole ? (target as any).name : (target as any).user?.username ?? targetId;
 
-  const chunkIndex = 0;
-  const chunk = COMMAND_CHUNKS[chunkIndex] ?? [];
+  const chunk = COMMAND_CHUNKS[0] ?? [];
 
   const selectMenu = new StringSelectMenuBuilder()
     .setCustomId("allow_select_cmds")
@@ -76,9 +76,7 @@ commands.set("allow", async (message, args) => {
     for (const cmdName of selected) {
       const key = isRole ? `_allow_roles_${cmdName}` : `_allow_users_${cmdName}`;
       const current: string[] = Array.isArray(shortcuts[key]) ? [...(shortcuts[key] as string[])] : [];
-      if (!current.includes(targetId)) {
-        current.push(targetId);
-      }
+      if (!current.includes(targetId)) current.push(targetId);
       shortcuts[key] = current as any;
     }
 
@@ -86,10 +84,7 @@ commands.set("allow", async (message, args) => {
 
     const cmdList = selected.map(c => `\`${c}\``).join(", ");
     await interaction.update({
-      embeds: [successEmbed(guildId,
-        `تم منح **${targetName}** صلاحية الأوامر التالية:\n${cmdList}`,
-        `✅ تم منح الصلاحيات`
-      )],
+      embeds: [successEmbed(guildId, `تم منح **${targetName}** صلاحية الأوامر التالية:\n${cmdList}`, `✅ تم منح الصلاحيات`)],
       components: [],
     });
   });

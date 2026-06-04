@@ -1,14 +1,14 @@
 import { commands } from "../../client.js";
 import { getGuildModLog } from "../../data.js";
-import { createEmbed } from "../../utils/embed.js";
+import { replyCustom } from "../../utils/reply.js";
 
 commands.set("allwarnings", async (message) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   const modLog = getGuildModLog(guildId);
   const warns = modLog.warnings;
 
   if (!warns.length) {
-    return message.reply({ embeds: [createEmbed(guildId, { title: "كل التحذيرات", description: "لا توجد تحذيرات." })] });
+    return replyCustom(message, { title: "كل التحذيرات", description: "لا توجد تحذيرات." });
   }
 
   const byUser: Record<string, { username: string; count: number }> = {};
@@ -20,8 +20,8 @@ commands.set("allwarnings", async (message) => {
   const sorted = Object.entries(byUser).sort((a, b) => b[1].count - a[1].count);
   const lines = sorted.map(([id, d]) => `<@${id}> **${d.username}** — ${d.count} تحذير`).join("\n");
 
-  await message.reply({ embeds: [createEmbed(guildId, {
+  await replyCustom(message, {
     title: `كل التحذيرات (${warns.length} إجمالي)`,
     description: lines.slice(0, 4000),
-  })] });
+  });
 });

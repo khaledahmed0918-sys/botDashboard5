@@ -1,11 +1,11 @@
 import { commands } from "../../client.js";
 import { getGuildData } from "../../data.js";
-import { infoEmbed } from "../../utils/embed.js";
+import { sendInfo } from "../../utils/reply.js";
 
 commands.set("tblocked", async (message) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   const gd = getGuildData(guildId);
   const blocked = gd.ticketSettings?.blockedUsers ?? [];
-  const list = blocked.map(id => `<@${id}>`).join(", ") || "لا يوجد";
-  await message.channel.send({ embeds: [infoEmbed(guildId, `المحظورون من التذاكر:\n${list}`)] });
+  const list = blocked.length ? blocked.map((id: string) => `<@${id}>`).join(", ") : "لا يوجد";
+  await sendInfo(message, `المحظورون من التيكتات:\n${list}`);
 });

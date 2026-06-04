@@ -1,12 +1,13 @@
 import { PermissionFlagsBits, ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType, Colors } from "discord.js";
 import { commands } from "../../client.js";
 import { successEmbed, errorEmbed, warnEmbed, createEmbed } from "../../utils/embed.js";
+import { replyError } from "../../utils/reply.js";
 import { logToChannel } from "../../utils/logChannel.js";
 
 commands.set("unbanall", async (message) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.BanMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية.")] });
+    return replyError(message, "ليس لديك صلاحية.");
   }
 
   const row = new ActionRowBuilder<ButtonBuilder>().addComponents(
@@ -24,10 +25,10 @@ commands.set("unbanall", async (message) => {
     }
 
     await interaction.update({ embeds: [warnEmbed(guildId, "⏳ جاري رفع الحظر عن الجميع...")], components: [] });
-    const bans = await message.guild!.bans.fetch();
+    const bans = await message.guild.bans.fetch();
     let count = 0;
     for (const [userId] of bans) {
-      await message.guild!.members.unban(userId).catch(() => null);
+      await message.guild.members.unban(userId).catch(() => null);
       count++;
     }
 

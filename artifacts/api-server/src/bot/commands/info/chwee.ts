@@ -1,23 +1,23 @@
 import { commands } from "../../client.js";
-import { createEmbed, errorEmbed } from "../../utils/embed.js";
+import { replyError, replyCustom, editCustom } from "../../utils/reply.js";
 import { ChannelType } from "discord.js";
 
 commands.set("chwee", async (message, args) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   const dateStr = args[0];
   if (!dateStr || !/^\d{2}\/\d{2}\/\d{2}$/.test(dateStr)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "الاستخدام: chwee YY/MM/DD")] });
+    return replyError(message, "الاستخدام: chwee YY/MM/DD");
   }
   const [yy, mm, dd] = dateStr.split("/").map(Number);
   const targetDate = new Date(2000 + yy, mm - 1, dd);
   const nextDate = new Date(targetDate.getTime() + 86400000);
 
-  if (isNaN(targetDate.getTime())) return message.reply({ embeds: [errorEmbed(guildId, "تاريخ غير صالح.")] });
+  if (isNaN(targetDate.getTime())) return replyError(message, "تاريخ غير صالح.");
 
-  const reply = await message.reply({ embeds: [createEmbed(guildId, { title: "⏳ جاري العد...", description: "قد يستغرق هذا بعض الوقت." })] });
+  const reply = await replyCustom(message, { title: "⏳ جاري العد...", description: "قد يستغرق هذا بعض الوقت." });
 
   let totalCount = 0;
-  const textChannels = message.guild!.channels.cache.filter(c => c.type === ChannelType.GuildText);
+  const textChannels = message.guild.channels.cache.filter(c => c.type === ChannelType.GuildText);
 
   for (const [, ch] of textChannels) {
     try {
@@ -38,8 +38,8 @@ commands.set("chwee", async (message, args) => {
     } catch { /* ignore */ }
   }
 
-  await reply.edit({ embeds: [createEmbed(guildId, {
+  await editCustom(reply, guildId, {
     title: `عدد الرسائل بتاريخ ${dateStr}`,
     description: `**${totalCount.toLocaleString("ar-SA")}** رسالة`,
-  })] });
+  });
 });

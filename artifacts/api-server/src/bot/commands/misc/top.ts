@@ -1,14 +1,14 @@
 import { commands } from "../../client.js";
 import { getGuildData } from "../../data.js";
-import { createEmbed, infoEmbed } from "../../utils/embed.js";
+import { replyCustom, replyInfo } from "../../utils/reply.js";
 
 commands.set("top", async (message) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   const gd = getGuildData(guildId);
   const msgCounts = gd.messageCounts ?? {};
 
   if (!Object.keys(msgCounts).length) {
-    return message.reply({ embeds: [infoEmbed(guildId, "لا توجد بيانات نشاط بعد.\nسيبدأ التتبع تلقائياً من الآن.")] });
+    return replyInfo(message, "لا توجد بيانات نشاط بعد.\nسيبدأ التتبع تلقائياً من الآن.");
   }
 
   const sorted = Object.entries(msgCounts)
@@ -17,8 +17,8 @@ commands.set("top", async (message) => {
 
   const lines = sorted.map(([id, count], i) => `**${i + 1}.** <@${id}> — ${count.toLocaleString("ar-SA")} رسالة`).join("\n");
 
-  await message.reply({ embeds: [createEmbed(guildId, {
+  await replyCustom(message, {
     title: "📊 ليدربورد الأكثر نشاطاً",
     description: lines,
-  })] });
+  });
 });

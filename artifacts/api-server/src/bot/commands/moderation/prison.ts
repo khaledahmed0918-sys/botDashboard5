@@ -2,28 +2,29 @@ import { PermissionFlagsBits, Colors } from "discord.js";
 import { commands } from "../../client.js";
 import { getGuildData, updateGuildData, getGuildModLog, saveGuildModLog, getUserData, saveUserData } from "../../data.js";
 import { getMember, parseDuration, formatDuration, fetchRepliedMessage } from "../../utils/helpers.js";
-import { createEmbed, successEmbed, errorEmbed } from "../../utils/embed.js";
+import { createEmbed } from "../../utils/embed.js";
+import { replyError, sendSuccess } from "../../utils/reply.js";
 import { logToChannel } from "../../utils/logChannel.js";
 import { prisonTimers, releasePrison } from "./_shared.js";
 
 commands.set("prison", async (message, args) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية.")] });
+    return replyError(message, "ليس لديك صلاحية.");
   }
 
   let target = message.mentions.members?.first();
   if (!target) {
     const replied = await fetchRepliedMessage(message);
-    if (replied) target = await getMember(message.guild!, replied.author.id);
+    if (replied) target = await getMember(message.guild, replied.author.id);
   }
-  if (!target && args[0]) target = await getMember(message.guild!, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId, "حدد العضو.")] });
+  if (!target && args[0]) target = await getMember(message.guild, args[0]);
+  if (!target) return replyError(message, "حدد العضو.");
 
   let gd = getGuildData(guildId);
-  let prisonRole = gd.prisonRoleId ? message.guild!.roles.cache.get(gd.prisonRoleId) : null;
+  let prisonRole = gd.prisonRoleId ? message.guild.roles.cache.get(gd.prisonRoleId) : null;
   if (!prisonRole) {
-    prisonRole = await message.guild!.roles.create({ name: "Prisoner", color: 0x808080, permissions: [] });
+    prisonRole = await message.guild.roles.create({ name: "Prisoner", color: 0x808080, permissions: [] });
     gd = updateGuildData(guildId, { prisonRoleId: prisonRole.id });
   }
 
@@ -33,14 +34,14 @@ commands.set("prison", async (message, args) => {
   const reason = args.slice(durationMs ? argStart + 1 : argStart).join(" ") || "لم يتم تحديد سبب";
 
   const userData = getUserData(target.id);
-  userData.savedRoles = target.roles.cache.filter(r => r.id !== message.guild!.id && r.id !== prisonRole!.id).map(r => r.id);
+  userData.savedRoles = target.roles.cache.filter(r => r.id !== message.guild.id && r.id !== prisonRole!.id).map(r => r.id);
   userData.prisonReason = reason;
   userData.prisonGuildId = guildId;
   if (durationMs) userData.prisonUntil = new Date(Date.now() + durationMs).toISOString();
   saveUserData(target.id, userData);
 
   for (const [, role] of target.roles.cache) {
-    if (role.id !== message.guild!.id && role.id !== prisonRole!.id) {
+    if (role.id !== message.guild.id && role.id !== prisonRole!.id) {
       await target.roles.remove(role).catch(() => null);
     }
   }
@@ -63,9 +64,8 @@ commands.set("prison", async (message, args) => {
     timestamp: true,
   });
 
-  // Legacy prisonLogChannelId
   if (gd.prisonLogChannelId) {
-    const logCh = message.guild!.channels.cache.get(gd.prisonLogChannelId);
+    const logCh = message.guild.channels.cache.get(gd.prisonLogChannelId);
     if (logCh?.isTextBased()) await logCh.send({ embeds: [logEmbed] }).catch(() => null);
   }
   logToChannel(guildId, "jail-log", logEmbed).catch(() => null);
@@ -75,5 +75,5 @@ commands.set("prison", async (message, args) => {
     prisonTimers.set(`${guildId}:${target.id}`, timer);
   }
 
-  await message.channel.send({ embeds: [successEmbed(guildId, `تم سجن **${target.user.username}** — ${reason}${durationMs ? ` لمدة ${formatDuration(durationMs)}` : " حتى الرفع اليدوي"}`)] });
+  await sendSuccess(message, `تم سجن **${target.user.username}** — ${reason}${durationMs ? ` لمدة ${formatDuration(durationMs)}` : " حتى الرفع اليدوي"}`);
 });

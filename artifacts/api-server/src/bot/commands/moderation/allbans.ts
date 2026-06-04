@@ -1,12 +1,12 @@
 import { commands } from "../../client.js";
 import { getGuildModLog } from "../../data.js";
-import { createEmbed, errorEmbed } from "../../utils/embed.js";
+import { replyError, sendCustom } from "../../utils/reply.js";
 
 commands.set("allbans", async (message) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   try {
-    const bans = await message.guild!.bans.fetch();
-    if (!bans.size) return message.reply({ embeds: [createEmbed(guildId, { title: "قائمة البانات", description: "لا يوجد محظورون." })] });
+    const bans = await message.guild.bans.fetch();
+    if (!bans.size) return sendCustom(message, { title: "قائمة البانات", description: "لا يوجد محظورون." });
 
     const modLog = getGuildModLog(guildId);
     const lines = [...bans.values()].map(ban => {
@@ -19,12 +19,12 @@ commands.set("allbans", async (message) => {
     const chunkSize = 20;
     for (let i = 0; i < lines.length; i += chunkSize) {
       const chunk = lines.slice(i, i + chunkSize);
-      await message.channel.send({ embeds: [createEmbed(guildId, {
+      await sendCustom(message, {
         title: i === 0 ? `قائمة البانات (${bans.size})` : "تابع...",
         description: chunk.join("\n"),
-      })] });
+      });
     }
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId, "فشل جلب البانات.")] });
+    await replyError(message, "فشل جلب البانات.");
   }
 });

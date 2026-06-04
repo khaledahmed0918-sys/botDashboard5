@@ -1,16 +1,15 @@
 import { commands } from "../../client.js";
 import { getRole, formatDate, colorToHex } from "../../utils/helpers.js";
-import { createEmbed, errorEmbed } from "../../utils/embed.js";
+import { replyError, replyCustom } from "../../utils/reply.js";
 
 commands.set("inrole", async (message, args) => {
-  const guildId = message.guild!.id;
-  const target = message.mentions.roles.first() ?? (args[0] ? await getRole(message.guild!, args.join(" ")) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId, "لم يتم العثور على الرتبة.")] });
+  const target = message.mentions.roles.first() ?? (args[0] ? await getRole(message.guild, args.join(" ")) : null);
+  if (!target) return replyError(message, "لم يتم العثور على الرتبة.");
 
   const members = target.members.map(m => m.user.username).slice(0, 20).join(", ") || "لا يوجد";
   const iconUrl = target.iconURL();
 
-  await message.reply({ embeds: [createEmbed(guildId, {
+  await replyCustom(message, {
     title: `معلومات رتبة ${target.name}`,
     thumbnail: iconUrl ?? undefined,
     fields: [
@@ -24,5 +23,5 @@ commands.set("inrole", async (message, args) => {
       { name: "🤖 مدار", value: target.managed ? "نعم" : "لا", inline: true },
       { name: `👥 أعضاء (أول 20)`, value: members, inline: false },
     ],
-  })] });
+  });
 });

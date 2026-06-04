@@ -1,24 +1,24 @@
 import { PermissionFlagsBits, Colors } from "discord.js";
 import { commands } from "../../client.js";
-import { getGuildData } from "../../data.js";
 import { getMember, fetchRepliedMessage } from "../../utils/helpers.js";
-import { successEmbed, errorEmbed, createEmbed } from "../../utils/embed.js";
+import { createEmbed } from "../../utils/embed.js";
+import { replyError, sendSuccess } from "../../utils/reply.js";
 import { logToChannel } from "../../utils/logChannel.js";
 import { releasePrison } from "./_shared.js";
 
 commands.set("unprison", async (message, args) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية.")] });
+    return replyError(message, "ليس لديك صلاحية.");
   }
 
   let target = message.mentions.members?.first();
   if (!target) {
     const replied = await fetchRepliedMessage(message);
-    if (replied) target = await getMember(message.guild!, replied.author.id);
+    if (replied) target = await getMember(message.guild, replied.author.id);
   }
-  if (!target && args[0]) target = await getMember(message.guild!, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId, "حدد العضو.")] });
+  if (!target && args[0]) target = await getMember(message.guild, args[0]);
+  if (!target) return replyError(message, "حدد العضو.");
 
   await releasePrison(guildId, target.id);
 
@@ -33,5 +33,5 @@ commands.set("unprison", async (message, args) => {
     timestamp: true,
   })).catch(() => null);
 
-  await message.channel.send({ embeds: [successEmbed(guildId, `تم إخلاء سراح **${target.user.username}**.`)] });
+  await sendSuccess(message, `تم إخلاء سراح **${target.user.username}**.`);
 });

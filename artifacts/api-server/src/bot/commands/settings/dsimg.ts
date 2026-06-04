@@ -1,13 +1,13 @@
 import { PermissionFlagsBits } from "discord.js";
 import { commands } from "../../client.js";
 import { updateGuildData } from "../../data.js";
-import { successEmbed, errorEmbed } from "../../utils/embed.js";
+import { replyError, replySuccess } from "../../utils/reply.js";
 
 commands.set("dsimg", async (message) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية.")] });
+    return replyError(message, "ليس لديك صلاحية.");
   }
   updateGuildData(guildId, { autoLines: {} });
-  await message.reply({ embeds: [successEmbed(guildId, "تم حذف جميع الصور التلقائية من كل القنوات ✅")] });
+  await replySuccess(message, "تم حذف جميع الصور التلقائية من كل القنوات ✅");
 });

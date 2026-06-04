@@ -1,20 +1,20 @@
 import { PermissionFlagsBits } from "discord.js";
 import { commands } from "../../client.js";
 import { getChannel } from "../../utils/helpers.js";
-import { successEmbed, errorEmbed } from "../../utils/embed.js";
+import { replyError, replySuccess } from "../../utils/reply.js";
 
 commands.set("show", async (message, args) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية.")] });
+    return replyError(message, "ليس لديك صلاحية.");
   }
-  const ch = args[0] ? await getChannel(message.guild!, args[0]) : message.channel;
-  if (!ch) return message.reply({ embeds: [errorEmbed(guildId, "القناة غير موجودة.")] });
+  const ch = args[0] ? await getChannel(message.guild, args[0]) : message.channel;
+  if (!ch) return replyError(message, "القناة غير موجودة.");
 
   try {
-    await (ch as any).permissionOverwrites.edit(message.guild!.roles.everyone, { ViewChannel: null });
-    await message.reply({ embeds: [successEmbed(guildId, `👁️ تم إظهار <#${ch.id}>.`)] });
+    await (ch as any).permissionOverwrites.edit(message.guild.roles.everyone, { ViewChannel: null });
+    await replySuccess(message, `👁️ تم إظهار <#${ch.id}>.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId, "فشل إظهار القناة.")] });
+    await replyError(message, "فشل إظهار القناة.");
   }
 });

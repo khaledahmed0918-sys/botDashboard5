@@ -1,15 +1,20 @@
 import { PermissionFlagsBits } from "discord.js";
 import { commands } from "../../client.js";
 import { getMember } from "../../utils/helpers.js";
-import { successEmbed, errorEmbed } from "../../utils/embed.js";
+import { replyError, sendSuccess } from "../../utils/reply.js";
 
 commands.set("add", async (message, args) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية.")] });
+    return replyError(message, "ليس لديك صلاحية.");
   }
-  const target = message.mentions.members?.first() ?? (args[0] ? await getMember(message.guild!, args[0]) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId, "حدد العضو.")] });
-  await (message.channel as any).permissionOverwrites.edit(target, { ViewChannel: true, SendMessages: true });
-  await message.channel.send({ embeds: [successEmbed(guildId, `تم إضافة **${target.user.username}** للتذكرة.`)] });
+  const target = message.mentions.members?.first() ?? (args[0] ? await getMember(message.guild, args[0]) : null);
+  if (!target) return replyError(message, "حدد العضو.");
+
+  try {
+    await (message.channel as any).permissionOverwrites.edit(target, { ViewChannel: true, SendMessages: true });
+    await sendSuccess(message, `تم إضافة ${target.user.username} للتيكت.`);
+  } catch {
+    await replyError(message, "فشل إضافة العضو.");
+  }
 });

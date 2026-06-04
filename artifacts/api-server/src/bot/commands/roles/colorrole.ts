@@ -1,24 +1,24 @@
 import { PermissionFlagsBits } from "discord.js";
 import { commands } from "../../client.js";
 import { getRole, parseColor } from "../../utils/helpers.js";
-import { successEmbed, errorEmbed } from "../../utils/embed.js";
+import { replyError, replySuccess } from "../../utils/reply.js";
 
 commands.set("colorrole", async (message, args) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية.")] });
+    return replyError(message, "ليس لديك صلاحية.");
   }
   const roleArg = args[0];
   const colorArg = args[1];
-  if (!roleArg || !colorArg) return message.reply({ embeds: [errorEmbed(guildId, "الاستخدام: colorrole رتبة #لون")] });
+  if (!roleArg || !colorArg) return replyError(message, "الاستخدام: colorrole رتبة #لون");
 
-  const role = message.mentions.roles.first() ?? await getRole(message.guild!, roleArg);
-  if (!role) return message.reply({ embeds: [errorEmbed(guildId, "الرتبة غير موجودة.")] });
+  const role = message.mentions.roles.first() ?? await getRole(message.guild, roleArg);
+  if (!role) return replyError(message, "الرتبة غير موجودة.");
 
   try {
     await role.setColor(parseColor(colorArg));
-    await message.reply({ embeds: [successEmbed(guildId, `تم تغيير لون **${role.name}** إلى ${colorArg}.`)] });
+    await replySuccess(message, `تم تغيير لون **${role.name}** إلى ${colorArg}.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId, "فشل تغيير اللون.")] });
+    await replyError(message, "فشل تغيير اللون.");
   }
 });

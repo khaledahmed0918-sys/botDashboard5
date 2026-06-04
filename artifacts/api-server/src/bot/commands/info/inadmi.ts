@@ -1,10 +1,9 @@
 import { commands } from "../../client.js";
-import { createEmbed } from "../../utils/embed.js";
+import { replyCustom } from "../../utils/reply.js";
 import { PermissionFlagsBits } from "discord.js";
 
 commands.set("inadmi", async (message) => {
-  const guildId = message.guild!.id;
-  const admins = message.guild!.members.cache.filter(m =>
+  const admins = message.guild.members.cache.filter(m =>
     !m.user.bot && (m.permissions.has(PermissionFlagsBits.Administrator) || m.permissions.has(PermissionFlagsBits.ModerateMembers))
   );
 
@@ -16,12 +15,12 @@ commands.set("inadmi", async (message) => {
   const inVoiceCount = admins.filter(m => !!m.voice.channel).size;
   const outCount = admins.size - inVoiceCount;
 
-  await message.reply({ embeds: [createEmbed(guildId, {
+  await replyCustom(message, {
     title: `المشرفون والأدمن (${admins.size})`,
     description: lines.slice(0, 4000),
     fields: [
       { name: "🟢 في صوتي", value: `${inVoiceCount}`, inline: true },
       { name: "🔴 خارج", value: `${outCount}`, inline: true },
     ],
-  })] });
+  });
 });

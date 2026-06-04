@@ -1,24 +1,25 @@
 import { PermissionFlagsBits, Colors } from "discord.js";
 import { commands } from "../../client.js";
 import { getMember, fetchRepliedMessage } from "../../utils/helpers.js";
-import { successEmbed, errorEmbed, createEmbed } from "../../utils/embed.js";
+import { createEmbed } from "../../utils/embed.js";
+import { replyError, replySuccess } from "../../utils/reply.js";
 import { logToChannel } from "../../utils/logChannel.js";
 
 commands.set("vmute", async (message, args) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.MuteMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية.")] });
+    return replyError(message, "ليس لديك صلاحية.");
   }
 
   let target = message.mentions.members?.first();
   if (!target) {
     const replied = await fetchRepliedMessage(message);
-    if (replied) target = await getMember(message.guild!, replied.author.id);
+    if (replied) target = await getMember(message.guild, replied.author.id);
   }
-  if (!target && args[0]) target = await getMember(message.guild!, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId, "حدد العضو.")] });
+  if (!target && args[0]) target = await getMember(message.guild, args[0]);
+  if (!target) return replyError(message, "حدد العضو.");
 
-  if (!target.voice.channel) return message.reply({ embeds: [errorEmbed(guildId, "العضو ليس في روم صوتي.")] });
+  if (!target.voice.channel) return replyError(message, "العضو ليس في روم صوتي.");
 
   await target.voice.setMute(true, "vmute");
 
@@ -33,5 +34,5 @@ commands.set("vmute", async (message, args) => {
     timestamp: true,
   })).catch(() => null);
 
-  await message.reply({ embeds: [successEmbed(guildId, `تم كتم **${target.user.username}** صوتياً.`)] });
+  await replySuccess(message, `تم كتم **${target.user.username}** صوتياً.`);
 });

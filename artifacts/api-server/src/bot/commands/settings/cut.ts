@@ -1,20 +1,18 @@
 import { PermissionFlagsBits } from "discord.js";
 import { commands } from "../../client.js";
 import { getGuildData, updateGuildData } from "../../data.js";
-import { successEmbed, errorEmbed } from "../../utils/embed.js";
+import { replyError, replySuccess } from "../../utils/reply.js";
 
 commands.set("cut", async (message, args) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية.")] });
+    return replyError(message, "ليس لديك صلاحية.");
   }
-
   const shortcut = args[0];
   const aliases = args.slice(1);
   if (!shortcut || !aliases.length) {
-    return message.reply({ embeds: [errorEmbed(guildId, "الاستخدام: cut اسم_الأمر اسم_مختصر1 اسم_مختصر2...")] });
+    return replyError(message, "الاستخدام: cut اسم_الأمر اسم_مختصر1 اسم_مختصر2...");
   }
-
   const gd = getGuildData(guildId);
   const shortcuts = { ...(gd.shortcuts ?? {}) };
   const existing: string[] = Array.isArray(shortcuts[shortcut]) ? [...(shortcuts[shortcut] as string[])] : [];
@@ -23,5 +21,5 @@ commands.set("cut", async (message, args) => {
   }
   shortcuts[shortcut] = existing;
   updateGuildData(guildId, { shortcuts });
-  await message.reply({ embeds: [successEmbed(guildId, `تم إضافة الاختصارات لـ \`${shortcut}\`: ${existing.map(a => `\`${a}\``).join(", ")}.`)] });
+  await replySuccess(message, `تم إضافة الاختصارات لـ \`${shortcut}\`: ${existing.map(a => `\`${a}\``).join(", ")}.`);
 });

@@ -1,25 +1,27 @@
+import { PermissionFlagsBits } from "discord.js";
 import { commands } from "../../client.js";
-import { getGuildData } from "../../data.js";
-import { errorEmbed } from "../../utils/embed.js";
-import { closeTicket } from "../../events/guildEvents.js";
-import { TextChannel } from "discord.js";
+import { getGuildData, updateGuildData } from "../../data.js";
+import { replyError } from "../../utils/reply.js";
 
 commands.set("close", async (message) => {
-  const guildId = message.guild!.id;
-  if (!message.channel.name?.startsWith("ticket-")) {
-    return message.reply({ embeds: [errorEmbed(guildId, "هذه القناة ليست تذكرة.")] });
+  const guildId = message.guild.id;
+  if (!message.member!.permissions.has(PermissionFlagsBits.ManageChannels)) {
+    return replyError(message, "ليس لديك صلاحية.");
   }
 
   const gd = getGuildData(guildId);
-  const ts = gd.ticketSettings ?? {};
-  const canClose =
-    (ts.staffRoleId && message.member!.roles.cache.has(ts.staffRoleId)) ||
-    message.member!.permissions.has(8n) ||
-    gd.owners?.includes(message.author.id);
-
-  if (!canClose) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية إغلاق هذه التذكرة.")] });
+  const openTickets = { ...(gd.ticketSettings?.openTickets ?? {}) };
+  // Check if current channel is a tracked open ticket
+  const ticketChannelId = message.channel.id;
+  if (!openTickets[ticketChannelId]) {
+    return replyError(message, "هذه القناة ليست تيكتاً.");
   }
 
-  await closeTicket(message.channel as TextChannel, message.author.tag, guildId);
+  try {
+    delete openTickets[ticketChannelId];
+    updateGuildData(guildId, { ticketSettings: { ...(gd.ticketSettings ?? {}), openTickets } });
+    await message.channel.delete(`إغلاق التيكت بواسطة ${message.author.username}`);
+  } catch {
+    await replyError(message, "فشل إغلاق التيكت.");
+  }
 });

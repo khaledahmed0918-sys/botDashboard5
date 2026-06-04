@@ -2,11 +2,12 @@ import { PermissionFlagsBits, ActionRowBuilder, ButtonBuilder, ButtonStyle, Comp
 import { commands } from "../../client.js";
 import { updateGuildData } from "../../data.js";
 import { successEmbed, errorEmbed, warnEmbed } from "../../utils/embed.js";
+import { replyError } from "../../utils/reply.js";
 
 commands.set("removeAllShortcuts", async (message) => {
   const guildId = message.guild!.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية.")] });
+    return replyError(message, "ليس لديك صلاحية.");
   }
 
   const row = new ActionRowBuilder<ButtonBuilder>().addComponents(

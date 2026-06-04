@@ -1,9 +1,10 @@
 import { commands } from "../../client.js";
 import { fetchRepliedMessage } from "../../utils/helpers.js";
-import { createEmbed, infoEmbed } from "../../utils/embed.js";
+import { createEmbed } from "../../utils/embed.js";
+import { replyInfo } from "../../utils/reply.js";
 
 commands.set("banner", async (message, args) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   let userId = message.mentions.users.first()?.id;
   if (!userId && args[0]) userId = args[0].replace(/[<@!>]/g, "");
   if (!userId) {
@@ -16,7 +17,7 @@ commands.set("banner", async (message, args) => {
     const user = await message.client.users.fetch(userId, { force: true });
     const bannerUrl = user.bannerURL({ size: 1024 });
     if (!bannerUrl) {
-      return message.reply({ embeds: [infoEmbed(guildId, "هذا المستخدم ليس لديه بانر.")] });
+      return replyInfo(message, "هذا المستخدم ليس لديه بانر.");
     }
     await message.reply({ embeds: [createEmbed(guildId, {
       title: `بانر ${user.username}`,
@@ -24,6 +25,6 @@ commands.set("banner", async (message, args) => {
       description: `[رابط مباشر](${bannerUrl})`,
     })] });
   } catch {
-    await message.reply({ embeds: [infoEmbed(guildId, "تعذر جلب بانر هذا المستخدم.")] });
+    await replyInfo(message, "تعذر جلب بانر هذا المستخدم.");
   }
 });

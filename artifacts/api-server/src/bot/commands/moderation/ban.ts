@@ -2,13 +2,14 @@ import { PermissionFlagsBits, Colors } from "discord.js";
 import { commands } from "../../client.js";
 import { getGuildModLog, saveGuildModLog, addModEntry } from "../../data.js";
 import { getMember, canModerate, generateId, fetchRepliedMessage } from "../../utils/helpers.js";
-import { successEmbed, errorEmbed, createEmbed } from "../../utils/embed.js";
+import { createEmbed } from "../../utils/embed.js";
+import { replyError, replySuccess } from "../../utils/reply.js";
 import { logToChannel } from "../../utils/logChannel.js";
 
 commands.set("ban", async (message, args) => {
-  const guildId = message.guild!.id;
+  const guildId = message.guild.id;
   if (!message.member!.permissions.has(PermissionFlagsBits.BanMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "ليس لديك صلاحية البان.")] });
+    return replyError(message, "ليس لديك صلاحية البان.");
   }
 
   let userId = message.mentions.users.first()?.id;
@@ -17,12 +18,12 @@ commands.set("ban", async (message, args) => {
     if (replied) userId = replied.author.id;
   }
   if (!userId && args[0]) userId = args[0].replace(/[<@!>]/g, "");
-  if (!userId) return message.reply({ embeds: [errorEmbed(guildId, "حدد العضو.")] });
+  if (!userId) return replyError(message, "حدد العضو.");
 
-  const member = await getMember(message.guild!, userId);
+  const member = await getMember(message.guild, userId);
   if (member) {
     if (!canModerate(message.member!, member)) {
-      return message.reply({ embeds: [errorEmbed(guildId, "لا تستطيع حظر هذا العضو — رتبته أعلى.")] });
+      return replyError(message, "لا تستطيع حظر هذا العضو — رتبته أعلى.");
     }
   }
 
@@ -32,7 +33,7 @@ commands.set("ban", async (message, args) => {
 
   try {
     const user = await message.client.users.fetch(userId);
-    await message.guild!.members.ban(userId, { reason });
+    await message.guild.members.ban(userId, { reason });
 
     const modLog = getGuildModLog(guildId);
     modLog.bans.push({
@@ -60,8 +61,8 @@ commands.set("ban", async (message, args) => {
       timestamp: true,
     })).catch(() => null);
 
-    await message.reply({ embeds: [successEmbed(guildId, `تم حظر **${user.username}**\nالسبب: ${reason}`)] });
+    await replySuccess(message, `تم حظر **${user.username}**\nالسبب: ${reason}`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId, "فشل تنفيذ الحظر.")] });
+    await replyError(message, "فشل تنفيذ الحظر.");
   }
 });

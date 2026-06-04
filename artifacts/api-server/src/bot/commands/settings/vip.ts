@@ -5,7 +5,8 @@ import {
 import { commands } from "../../client.js";
 import { client } from "../../client.js";
 import { getGuildData, updateGuildData, getSubscriptionByGuild } from "../../data.js";
-import { errorEmbed, successEmbed, createEmbed } from "../../utils/embed.js";
+import { createEmbed, successEmbed, errorEmbed } from "../../utils/embed.js";
+import { replyError } from "../../utils/reply.js";
 
 function buildVipEmbed(guildId: string) {
   const gd = getGuildData(guildId);
@@ -56,7 +57,7 @@ function buildVipRows() {
 commands.set("vip", async (message) => {
   const guildId = message.guild!.id;
   if (message.guild!.ownerId !== message.author.id && !message.member!.permissions.has(PermissionFlagsBits.Administrator)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "هذا الأمر للمالك والمشرفين فقط.")] });
+    return replyError(message, "هذا الأمر للمالك والمشرفين فقط.");
   }
 
   const { embed } = buildVipEmbed(guildId);
@@ -118,7 +119,7 @@ commands.set("vip", async (message) => {
       const modal = new ModalBuilder().setCustomId("vip_modal_stats").setTitle("Set Stats");
       modal.addComponents(
         new ActionRowBuilder<TextInputBuilder>().addComponents(
-          new TextInputBuilder().setCustomId("stats_text").setLabel("معلومات الإحصائيات (اكتب ما تريد عرضه)").setStyle(TextInputStyle.Paragraph).setRequired(true).setPlaceholder("الأعضاء: {members}\nالقنوات: {channels}"),
+          new TextInputBuilder().setCustomId("stats_text").setLabel("معلومات الإحصائيات").setStyle(TextInputStyle.Paragraph).setRequired(true).setPlaceholder("الأعضاء: {members}\nالقنوات: {channels}"),
         ),
       );
       await interaction.showModal(modal);

@@ -1,16 +1,16 @@
 import { PermissionFlagsBits, ChannelType } from "discord.js";
 import { commands } from "../../client.js";
 import { getBackupData, saveBackupData, generateBackupId } from "../../data.js";
-import { successEmbed, errorEmbed, infoEmbed } from "../../utils/embed.js";
+import { replyError, replyInfo, editSuccess, editError } from "../../utils/reply.js";
 
 commands.set("backup", async (message) => {
-  const guildId = message.guild!.id;
-  if (message.guild!.ownerId !== message.author.id && !message.member!.permissions.has(PermissionFlagsBits.Administrator)) {
-    return message.reply({ embeds: [errorEmbed(guildId, "هذا الأمر للمالك فقط.")] });
+  const guildId = message.guild.id;
+  if (message.guild.ownerId !== message.author.id && !message.member!.permissions.has(PermissionFlagsBits.Administrator)) {
+    return replyError(message, "هذا الأمر للمالك فقط.");
   }
 
-  const msg = await message.reply({ embeds: [infoEmbed(guildId, "⏳ جاري إنشاء النسخة الاحتياطية...")] });
-  const guild = message.guild!;
+  const msg = await replyInfo(message, "⏳ جاري إنشاء النسخة الاحتياطية...");
+  const guild = message.guild;
 
   try {
     const backup = {
@@ -39,8 +39,8 @@ commands.set("backup", async (message) => {
     backups[backup.id] = backup;
     saveBackupData(backups);
 
-    await msg.edit({ embeds: [successEmbed(guildId, `✅ تم إنشاء النسخة الاحتياطية!\n**ID:** \`${backup.id}\`\n**الرتب:** ${backup.roles.length}\n**القنوات:** ${backup.channels.length}`)] });
-  } catch (err) {
-    await msg.edit({ embeds: [errorEmbed(guildId, "فشل إنشاء النسخة الاحتياطية.")] });
+    await editSuccess(msg, guildId, `✅ تم إنشاء النسخة الاحتياطية!\n**ID:** \`${backup.id}\`\n**الرتب:** ${backup.roles.length}\n**القنوات:** ${backup.channels.length}`);
+  } catch {
+    await editError(msg, guildId, "فشل إنشاء النسخة الاحتياطية.");
   }
 });
