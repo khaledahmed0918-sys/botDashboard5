@@ -84,6 +84,7 @@ import "./backup/restore.js";
 
 // Ticket commands
 import "./tickets/admin.js";
+import "./tickets/tsend.js";
 import "./tickets/tsettings.js";
 import "./tickets/add.js";
 import "./tickets/remove.js";

@@ -87,7 +87,26 @@ export interface GuildData {
   actionLimits?: Record<string, { limit: number; current: number; resetAt: string | null }>;
   setlimits?: Record<string, { limit: number; current: number; timer?: number }>;
   ticketSettings?: {
-    categories?: Array<{ id: string; name: string; emoji?: string }>;
+    categories?: Array<{
+      id: string;
+      name: string;
+      emoji?: string;
+      categoryId?: string;
+      staffRoleIds?: string[];
+      channelNameFormat?: string;
+      pingUser?: boolean;
+      pingRoleIds?: string[];
+      userPermissions?: string[];
+      staffPermissions?: string[];
+      claimButtonLabel?: string;
+      claimButtonColor?: string;
+      closeButtonLabel?: string;
+      closeButtonColor?: string;
+      openedEmbedTitle?: string;
+      openedEmbedDescription?: string;
+      logChannelId?: string;
+      topic?: string;
+    }>;
     ticketCategories?: string[];
     staffRoleId?: string;
     logChannelId?: string;

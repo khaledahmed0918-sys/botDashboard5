@@ -489,6 +489,53 @@ const BTN_STYLE_MAP: Record<string, ButtonStyle> = {
   Danger: ButtonStyle.Danger,
 };
 
+const PERM_FLAGS: Record<string, bigint> = {
+  ViewChannel: PermissionFlagsBits.ViewChannel,
+  SendMessages: PermissionFlagsBits.SendMessages,
+  ReadMessageHistory: PermissionFlagsBits.ReadMessageHistory,
+  AttachFiles: PermissionFlagsBits.AttachFiles,
+  AddReactions: PermissionFlagsBits.AddReactions,
+  UseExternalEmojis: PermissionFlagsBits.UseExternalEmojis,
+  EmbedLinks: PermissionFlagsBits.EmbedLinks,
+  ManageMessages: PermissionFlagsBits.ManageMessages,
+};
+
+function resolvePerms(names: string[] | undefined, defaults: bigint[]): bigint[] {
+  if (!names || !names.length) return defaults;
+  return names.map(n => PERM_FLAGS[n]).filter(Boolean) as bigint[];
+}
+
+function formatChannelName(
+  format: string | undefined,
+  member: GuildMember,
+  category: { name: string },
+): string {
+  const safe = (s: string) =>
+    s.toLowerCase().replace(/\s+/g, "-").replace(/[^\w-]/g, "").replace(/-+/g, "-").slice(0, 30);
+  if (!format) {
+    const catSafe = safe(category.name.slice(0, 12));
+    return `ticket-${catSafe}-${Math.random().toString(36).slice(2, 6)}`;
+  }
+  const expanded = format
+    .replace(/\{username\}/gi, member.user.username)
+    .replace(/\{displayName\}/gi, member.displayName)
+    .replace(/\{tag\}/gi, member.user.username)
+    .replace(/\{id\}/gi, member.id)
+    .replace(/\{category\}/gi, category.name);
+  return safe(expanded) || `ticket-${Math.random().toString(36).slice(2, 6)}`;
+}
+
+type TicketSettings = NonNullable<ReturnType<typeof getGuildData>["ticketSettings"]>;
+
+function getAllStaffRoleIds(ts: TicketSettings): string[] {
+  const ids = new Set<string>();
+  if (ts.staffRoleId) ids.add(ts.staffRoleId);
+  for (const cat of ts.categories ?? []) {
+    for (const id of cat.staffRoleIds ?? []) ids.add(id);
+  }
+  return [...ids];
+}
+
 /** Generate a Discord-styled HTML transcript from a list of messages */
 function generateTranscript(msgs: Message[], channelName: string, guildName: string): Buffer {
   const esc = (s: string) =>
@@ -611,56 +658,97 @@ ${rows}
 async function createTicketChannel(
   guild: import("discord.js").Guild,
   member: GuildMember,
-  category: { id: string; name: string; emoji?: string },
+  category: NonNullable<TicketSettings["categories"]>[number],
   guildId: string,
-  ts: NonNullable<ReturnType<typeof getGuildData>["ticketSettings"]>,
+  ts: TicketSettings,
   botClient: DjsClient,
 ): Promise<TextChannel | null> {
+  // Per-category overrides with global fallback
+  const catCategoryId = category.categoryId ?? ts.categoryId;
+  const catStaffRoleIds = (category.staffRoleIds && category.staffRoleIds.length > 0)
+    ? category.staffRoleIds
+    : ts.staffRoleId ? [ts.staffRoleId] : [];
+  const catLogChannelId = category.logChannelId ?? ts.logChannelId;
+  const catClaimLabel = category.claimButtonLabel ?? ts.claimButtonLabel ?? "✋ استلام";
+  const catClaimColor = category.claimButtonColor ?? ts.claimButtonColor ?? "Primary";
+  const catCloseLabel = category.closeButtonLabel ?? ts.closeButtonLabel ?? "🔒 إغلاق";
+  const catCloseColor = category.closeButtonColor ?? ts.closeButtonColor ?? "Danger";
+  const catOpenTitle = category.openedEmbedTitle ?? ts.openedEmbedTitle
+    ?? `تذكرة — ${category.emoji ?? "🎫"} ${category.name}`;
+  const catOpenDesc = category.openedEmbedDescription ?? ts.openedEmbedDescription
+    ?? "مرحباً! اشرح مشكلتك وسيتواصل معك فريق الدعم قريباً.";
+
+  const defaultUserPerms: bigint[] = [
+    PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages,
+    PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.AttachFiles,
+    PermissionFlagsBits.EmbedLinks,
+  ];
+  const defaultStaffPerms: bigint[] = [
+    PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages,
+    PermissionFlagsBits.ReadMessageHistory, PermissionFlagsBits.AttachFiles,
+    PermissionFlagsBits.EmbedLinks, PermissionFlagsBits.ManageMessages,
+  ];
+
+  const userPerms = resolvePerms(category.userPermissions, defaultUserPerms);
+  const staffPerms = resolvePerms(category.staffPermissions, defaultStaffPerms);
+
   const perms: import("discord.js").OverwriteResolvable[] = [
     { id: guild.roles.everyone.id, deny: [PermissionFlagsBits.ViewChannel] },
-    { id: member.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory] },
-    { id: botClient.user!.id, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ManageChannels] },
+    { id: member.id, allow: userPerms },
+    {
+      id: botClient.user!.id,
+      allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages,
+              PermissionFlagsBits.ManageChannels, PermissionFlagsBits.ReadMessageHistory],
+    },
   ];
-  if (ts.staffRoleId) {
-    perms.push({ id: ts.staffRoleId, allow: [PermissionFlagsBits.ViewChannel, PermissionFlagsBits.SendMessages, PermissionFlagsBits.ReadMessageHistory] });
+  for (const roleId of catStaffRoleIds) {
+    if (guild.roles.cache.has(roleId)) {
+      perms.push({ id: roleId, allow: staffPerms });
+    }
   }
 
-  const safeName = category.name.slice(0, 12).toLowerCase().replace(/\s+/g, "-").replace(/[^\w-]/g, "").replace(/-+/g, "-");
-  const ticketName = `ticket-${safeName}-${Math.random().toString(36).slice(2, 6)}`;
-  const topic = ts.categoryTopics?.[category.name] ?? `تذكرة [${category.name}] لـ ${member.user.tag}`;
+  const ticketName = formatChannelName(category.channelNameFormat, member, category);
+  const topic = category.topic
+    ?? ts.categoryTopics?.[category.name]
+    ?? `تذكرة [${category.name}] لـ ${member.user.tag}`;
 
   const ticket = await guild.channels.create({
     name: ticketName,
     type: ChannelType.GuildText,
-    parent: ts.categoryId ?? undefined,
+    parent: catCategoryId ?? undefined,
     permissionOverwrites: perms,
     topic,
   }) as TextChannel;
 
   const closeBtn = new ButtonBuilder()
     .setCustomId(`ticket_close:${guildId}:${ticket.id}`)
-    .setLabel(ts.closeButtonLabel ?? "🔒 إغلاق")
-    .setStyle(BTN_STYLE_MAP[ts.closeButtonColor ?? "Danger"] ?? ButtonStyle.Danger);
+    .setLabel(catCloseLabel)
+    .setStyle(BTN_STYLE_MAP[catCloseColor] ?? ButtonStyle.Danger);
 
   const claimBtn = new ButtonBuilder()
     .setCustomId(`ticket_claim:${guildId}:${ticket.id}`)
-    .setLabel(ts.claimButtonLabel ?? "✋ استلام")
-    .setStyle(BTN_STYLE_MAP[ts.claimButtonColor ?? "Primary"] ?? ButtonStyle.Primary);
+    .setLabel(catClaimLabel)
+    .setStyle(BTN_STYLE_MAP[catClaimColor] ?? ButtonStyle.Primary);
 
   const btnRow = new ActionRowBuilder<ButtonBuilder>().addComponents(claimBtn, closeBtn);
 
-  const openTitle = ts.openedEmbedTitle ?? `تذكرة — ${category.emoji ?? "🎫"} ${category.name}`;
-  const openDesc = ts.openedEmbedDescription ?? "مرحباً! اشرح مشكلتك وسيتواصل معك فريق الدعم قريباً.";
-  const ping = `${member}${ts.staffRoleId ? ` <@&${ts.staffRoleId}>` : ""}`;
+  // Build ping content
+  const shouldPingUser = category.pingUser !== false;
+  const pingRoleIds = (category.pingRoleIds && category.pingRoleIds.length > 0)
+    ? category.pingRoleIds : catStaffRoleIds;
+  const pingParts: string[] = [];
+  if (shouldPingUser) pingParts.push(`${member}`);
+  for (const rId of pingRoleIds) pingParts.push(`<@&${rId}>`);
+  const ping = pingParts.join(" ");
 
   if (ts.messageStyle === "plain") {
-    await ticket.send({ content: `${ping}\n**${openTitle}**\n${openDesc}`, components: [btnRow] });
+    await ticket.send({ content: `${ping}\n**${catOpenTitle}**\n${catOpenDesc}`, components: [btnRow] });
   } else {
     await ticket.send({
-      content: ping,
+      content: ping || undefined,
       embeds: [createEmbed(guildId, {
-        title: openTitle,
-        description: openDesc,
+        title: catOpenTitle,
+        description: catOpenDesc,
         fields: [
           { name: "العضو", value: `<@${member.id}>`, inline: true },
           { name: "الفئة", value: `${category.emoji ?? "🎫"} ${category.name}`, inline: true },
@@ -672,8 +760,8 @@ async function createTicketChannel(
   }
 
   // Log creation
-  if (ts.logChannelId) {
-    const logCh = guild.channels.cache.get(ts.logChannelId);
+  if (catLogChannelId) {
+    const logCh = guild.channels.cache.get(catLogChannelId);
     if (logCh?.isTextBased()) {
       await (logCh as TextChannel).send({ embeds: [createEmbed(guildId, {
         title: "🎫 تذكرة جديدة أُنشئت",
@@ -688,7 +776,7 @@ async function createTicketChannel(
     }
   }
 
-  // Track open ticket for one-per-user enforcement
+  // Track open ticket
   try {
     const currentGd = getGuildData(guildId);
     const currentTs = currentGd.ticketSettings ?? {};
@@ -698,7 +786,7 @@ async function createTicketChannel(
         openTickets: { ...(currentTs.openTickets ?? {}), [member.id]: ticket.id }
       }
     });
-  } catch { /* ignore — tracking failure should not block ticket creation */ }
+  } catch { /* ignore */ }
 
   return ticket;
 }
@@ -937,10 +1025,21 @@ export function ensureTicketInteractionHandler(botClient: DjsClient): void {
       const ts = gd.ticketSettings ?? {};
       const member = await interaction.guild.members.fetch(interaction.user.id).catch(() => null);
       if (!member) return;
+
+      // Ticket opener can also close their own ticket
+      const openTickets = ts.openTickets ?? {};
+      const isOpener = Object.keys(openTickets).find(
+        uid => openTickets[uid] === interaction.channel?.id
+      ) === interaction.user.id;
+
+      const staffRoleIds = getAllStaffRoleIds(ts);
       const canClose =
-        (ts.staffRoleId && member.roles.cache.has(ts.staffRoleId)) ||
+        isOpener ||
+        staffRoleIds.some(id => member.roles.cache.has(id)) ||
         member.permissions.has(PermissionFlagsBits.Administrator) ||
+        interaction.guild.ownerId === interaction.user.id ||
         gd.owners?.includes(interaction.user.id);
+
       if (!canClose) {
         await interaction.reply({ content: "❌ ليس لديك صلاحية إغلاق التذكرة.", ephemeral: true }); return;
       }
@@ -955,10 +1054,14 @@ export function ensureTicketInteractionHandler(botClient: DjsClient): void {
       const ts = gd.ticketSettings ?? {};
       const member = await interaction.guild.members.fetch(interaction.user.id).catch(() => null);
       if (!member) return;
+
+      const staffRoleIds = getAllStaffRoleIds(ts);
       const canClaim =
-        (ts.staffRoleId && member.roles.cache.has(ts.staffRoleId)) ||
+        staffRoleIds.some(id => member.roles.cache.has(id)) ||
         member.permissions.has(PermissionFlagsBits.Administrator) ||
+        interaction.guild.ownerId === interaction.user.id ||
         gd.owners?.includes(interaction.user.id);
+
       if (!canClaim) {
         await interaction.reply({ content: "❌ ليس لديك صلاحية استلام التذكرة.", ephemeral: true }); return;
       }

@@ -54023,11 +54023,11 @@ var require_channel = __commonJS({
       VideoQualityMode2[VideoQualityMode2["Auto"] = 1] = "Auto";
       VideoQualityMode2[VideoQualityMode2["Full"] = 2] = "Full";
     })(VideoQualityMode || (exports2.VideoQualityMode = VideoQualityMode = {}));
-    var OverwriteType2;
-    (function(OverwriteType3) {
-      OverwriteType3[OverwriteType3["Role"] = 0] = "Role";
-      OverwriteType3[OverwriteType3["Member"] = 1] = "Member";
-    })(OverwriteType2 || (exports2.OverwriteType = OverwriteType2 = {}));
+    var OverwriteType;
+    (function(OverwriteType2) {
+      OverwriteType2[OverwriteType2["Role"] = 0] = "Role";
+      OverwriteType2[OverwriteType2["Member"] = 1] = "Member";
+    })(OverwriteType || (exports2.OverwriteType = OverwriteType = {}));
     var ThreadAutoArchiveDuration;
     (function(ThreadAutoArchiveDuration2) {
       ThreadAutoArchiveDuration2[ThreadAutoArchiveDuration2["OneHour"] = 60] = "OneHour";
@@ -54663,11 +54663,11 @@ var require_message = __commonJS({
       ButtonStyle9[ButtonStyle9["Link"] = 5] = "Link";
       ButtonStyle9[ButtonStyle9["Premium"] = 6] = "Premium";
     })(ButtonStyle8 || (exports2.ButtonStyle = ButtonStyle8 = {}));
-    var TextInputStyle3;
-    (function(TextInputStyle4) {
-      TextInputStyle4[TextInputStyle4["Short"] = 1] = "Short";
-      TextInputStyle4[TextInputStyle4["Paragraph"] = 2] = "Paragraph";
-    })(TextInputStyle3 || (exports2.TextInputStyle = TextInputStyle3 = {}));
+    var TextInputStyle4;
+    (function(TextInputStyle5) {
+      TextInputStyle5[TextInputStyle5["Short"] = 1] = "Short";
+      TextInputStyle5[TextInputStyle5["Paragraph"] = 2] = "Paragraph";
+    })(TextInputStyle4 || (exports2.TextInputStyle = TextInputStyle4 = {}));
     var SelectMenuDefaultValueType;
     (function(SelectMenuDefaultValueType2) {
       SelectMenuDefaultValueType2["Channel"] = "channel";
@@ -65998,7 +65998,7 @@ var require_CachedManager = __commonJS({
 var require_PermissionsBitField = __commonJS({
   "../../node_modules/.pnpm/discord.js@14.26.4/node_modules/discord.js/src/util/PermissionsBitField.js"(exports2, module2) {
     "use strict";
-    var { PermissionFlagsBits: PermissionFlagsBits107 } = require_v106();
+    var { PermissionFlagsBits: PermissionFlagsBits109 } = require_v106();
     var BitField = require_BitField();
     var PermissionsBitField2 = class extends BitField {
       /**
@@ -66007,13 +66007,13 @@ var require_PermissionsBitField = __commonJS({
        * @memberof PermissionsBitField
        * @see {@link https://discord.com/developers/docs/topics/permissions#permissions-bitwise-permission-flags}
        */
-      static Flags = PermissionFlagsBits107;
+      static Flags = PermissionFlagsBits109;
       /**
        * Bitfield representing every permission combined
        * @type {bigint}
        * @memberof PermissionsBitField
        */
-      static All = Object.values(PermissionFlagsBits107).reduce((all, p) => all | p, 0n);
+      static All = Object.values(PermissionFlagsBits109).reduce((all, p) => all | p, 0n);
       /**
        * Bitfield representing the default permissions for users
        * @type {bigint}
@@ -66025,7 +66025,7 @@ var require_PermissionsBitField = __commonJS({
        * @type {bigint}
        * @memberof PermissionsBitField
        */
-      static StageModerator = PermissionFlagsBits107.ManageChannels | PermissionFlagsBits107.MuteMembers | PermissionFlagsBits107.MoveMembers;
+      static StageModerator = PermissionFlagsBits109.ManageChannels | PermissionFlagsBits109.MuteMembers | PermissionFlagsBits109.MoveMembers;
       /**
        * @type {bigint}
        * @memberof PermissionsBitField
@@ -66052,7 +66052,7 @@ var require_PermissionsBitField = __commonJS({
        * @returns {string[]}
        */
       missing(bits, checkAdmin = true) {
-        return checkAdmin && this.has(PermissionFlagsBits107.Administrator) ? [] : super.missing(bits);
+        return checkAdmin && this.has(PermissionFlagsBits109.Administrator) ? [] : super.missing(bits);
       }
       /**
        * Checks whether the bitfield has a permission, or any of multiple permissions.
@@ -66061,7 +66061,7 @@ var require_PermissionsBitField = __commonJS({
        * @returns {boolean}
        */
       any(permission, checkAdmin = true) {
-        return checkAdmin && super.has(PermissionFlagsBits107.Administrator) || super.any(permission);
+        return checkAdmin && super.has(PermissionFlagsBits109.Administrator) || super.any(permission);
       }
       /**
        * Checks whether the bitfield has a permission, or multiple permissions.
@@ -66070,7 +66070,7 @@ var require_PermissionsBitField = __commonJS({
        * @returns {boolean}
        */
       has(permission, checkAdmin = true) {
-        return checkAdmin && super.has(PermissionFlagsBits107.Administrator) || super.has(permission);
+        return checkAdmin && super.has(PermissionFlagsBits109.Administrator) || super.has(permission);
       }
       /**
        * Gets an {@link Array} of bitfield names based on the permissions available.
@@ -66108,7 +66108,7 @@ var require_Role = __commonJS({
     "use strict";
     var { roleMention } = require_dist8();
     var { DiscordSnowflake } = require_cjs3();
-    var { PermissionFlagsBits: PermissionFlagsBits107 } = require_v106();
+    var { PermissionFlagsBits: PermissionFlagsBits109 } = require_v106();
     var Base = require_Base();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var PermissionsBitField2 = require_PermissionsBitField();
@@ -66220,7 +66220,7 @@ var require_Role = __commonJS({
       get editable() {
         if (this.managed) return false;
         const clientMember = this.guild.members.resolve(this.client.user);
-        if (!clientMember.permissions.has(PermissionFlagsBits107.ManageRoles)) return false;
+        if (!clientMember.permissions.has(PermissionFlagsBits109.ManageRoles)) return false;
         return clientMember.roles.highest.comparePositionTo(this) > 0;
       }
       /**
@@ -66488,7 +66488,7 @@ var require_Role = __commonJS({
 var require_PermissionOverwrites = __commonJS({
   "../../node_modules/.pnpm/discord.js@14.26.4/node_modules/discord.js/src/structures/PermissionOverwrites.js"(exports2, module2) {
     "use strict";
-    var { OverwriteType: OverwriteType2 } = require_v106();
+    var { OverwriteType } = require_v106();
     var Base = require_Base();
     var { Role } = require_Role();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
@@ -66614,7 +66614,7 @@ var require_PermissionOverwrites = __commonJS({
        */
       static resolve(overwrite, guild) {
         if (overwrite instanceof this) return overwrite.toJSON();
-        if (typeof overwrite.id === "string" && overwrite.type in OverwriteType2) {
+        if (typeof overwrite.id === "string" && overwrite.type in OverwriteType) {
           return {
             id: overwrite.id,
             type: overwrite.type,
@@ -66626,7 +66626,7 @@ var require_PermissionOverwrites = __commonJS({
         if (!userOrRole) {
           throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "parameter", "cached User or Role");
         }
-        const type = userOrRole instanceof Role ? OverwriteType2.Role : OverwriteType2.Member;
+        const type = userOrRole instanceof Role ? OverwriteType.Role : OverwriteType.Member;
         return {
           id: userOrRole.id,
           type,
@@ -66645,7 +66645,7 @@ var require_PermissionOverwriteManager = __commonJS({
     "use strict";
     var process2 = __require("node:process");
     var { Collection: Collection3 } = require_dist7();
-    var { OverwriteType: OverwriteType2, Routes: Routes2 } = require_v106();
+    var { OverwriteType, Routes: Routes2 } = require_v106();
     var CachedManager = require_CachedManager();
     var { DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var PermissionOverwrites = require_PermissionOverwrites();
@@ -66723,7 +66723,7 @@ var require_PermissionOverwriteManager = __commonJS({
         if (typeof type !== "number") {
           userOrRole = this.channel.guild.roles.resolve(userOrRole) ?? this.client.users.resolve(userOrRole);
           if (!userOrRole) throw new DiscordjsTypeError2(ErrorCodes2.InvalidType, "parameter", "User nor a Role");
-          type = userOrRole instanceof Role ? OverwriteType2.Role : OverwriteType2.Member;
+          type = userOrRole instanceof Role ? OverwriteType.Role : OverwriteType.Member;
         }
         const { allow, deny } = PermissionOverwrites.resolveOverwriteOptions(options, existing);
         await this.client.rest.put(Routes2.channelPermission(this.channel.id, userOrRoleId), {
@@ -66791,7 +66791,7 @@ var require_GuildChannel = __commonJS({
   "../../node_modules/.pnpm/discord.js@14.26.4/node_modules/discord.js/src/structures/GuildChannel.js"(exports2, module2) {
     "use strict";
     var { Snowflake } = require_cjs3();
-    var { PermissionFlagsBits: PermissionFlagsBits107, ChannelType: ChannelType11 } = require_v106();
+    var { PermissionFlagsBits: PermissionFlagsBits109, ChannelType: ChannelType11 } = require_v106();
     var { BaseChannel } = require_BaseChannel();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var PermissionOverwriteManager = require_PermissionOverwriteManager();
@@ -66931,7 +66931,7 @@ var require_GuildChannel = __commonJS({
         }
         const roles = member.roles.cache;
         const permissions = new PermissionsBitField2(roles.map((role) => role.permissions));
-        if (checkAdmin && permissions.has(PermissionFlagsBits107.Administrator)) {
+        if (checkAdmin && permissions.has(PermissionFlagsBits109.Administrator)) {
           return new PermissionsBitField2(PermissionsBitField2.All).freeze();
         }
         const overwrites = this.overwritesFor(member, true, roles);
@@ -66946,7 +66946,7 @@ var require_GuildChannel = __commonJS({
        * @private
        */
       rolePermissions(role, checkAdmin) {
-        if (checkAdmin && role.permissions.has(PermissionFlagsBits107.Administrator)) {
+        if (checkAdmin && role.permissions.has(PermissionFlagsBits109.Administrator)) {
           return new PermissionsBitField2(PermissionsBitField2.All).freeze();
         }
         const basePermissions = new PermissionsBitField2([role.permissions, role.guild.roles.everyone.permissions]);
@@ -66972,7 +66972,7 @@ var require_GuildChannel = __commonJS({
        */
       get members() {
         return this.guild.members.cache.filter(
-          (member) => this.permissionsFor(member).has(PermissionFlagsBits107.ViewChannel, false)
+          (member) => this.permissionsFor(member).has(PermissionFlagsBits109.ViewChannel, false)
         );
       }
       /**
@@ -67106,9 +67106,9 @@ var require_GuildChannel = __commonJS({
         if (this.client.user.id === this.guild.ownerId) return true;
         const permissions = this.permissionsFor(this.client.user);
         if (!permissions) return false;
-        if (permissions.has(PermissionFlagsBits107.Administrator, false)) return true;
+        if (permissions.has(PermissionFlagsBits109.Administrator, false)) return true;
         if (this.guild.members.me.communicationDisabledUntilTimestamp > Date.now()) return false;
-        const bitfield = VoiceBasedChannelTypes.includes(this.type) ? PermissionFlagsBits107.ManageChannels | PermissionFlagsBits107.Connect : PermissionFlagsBits107.ViewChannel | PermissionFlagsBits107.ManageChannels;
+        const bitfield = VoiceBasedChannelTypes.includes(this.type) ? PermissionFlagsBits109.ManageChannels | PermissionFlagsBits109.Connect : PermissionFlagsBits109.ViewChannel | PermissionFlagsBits109.ManageChannels;
         return permissions.has(bitfield, false);
       }
       /**
@@ -67120,7 +67120,7 @@ var require_GuildChannel = __commonJS({
         if (this.client.user.id === this.guild.ownerId) return true;
         const permissions = this.permissionsFor(this.client.user);
         if (!permissions) return false;
-        return permissions.has(PermissionFlagsBits107.ViewChannel, false);
+        return permissions.has(PermissionFlagsBits109.ViewChannel, false);
       }
       /**
        * Deletes this channel.
@@ -67189,7 +67189,7 @@ var require_Util = __commonJS({
     var { Collection: Collection3 } = require_dist7();
     var { ChannelType: ChannelType11, RouteBases, Routes: Routes2 } = require_v106();
     var { fetch: fetch2 } = require_undici();
-    var Colors19 = require_Colors();
+    var Colors20 = require_Colors();
     var { DiscordjsError: DiscordjsError2, DiscordjsRangeError: DiscordjsRangeError2, DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var isObject = (d) => typeof d === "object" && d !== null;
     var deprecationEmittedForUserFetchFlags = false;
@@ -67299,7 +67299,7 @@ var require_Util = __commonJS({
         if (color === "Random") return Math.floor(Math.random() * (16777215 + 1));
         if (color === "Default") return 0;
         if (/^#?[\da-f]{6}$/i.test(color)) return parseInt(color.replace("#", ""), 16);
-        resolvedColor = Colors19[color];
+        resolvedColor = Colors20[color];
       } else if (Array.isArray(color)) {
         resolvedColor = (color[0] << 16) + (color[1] << 8) + color[2];
       } else {
@@ -69427,7 +69427,7 @@ var require_InviteGuild = __commonJS({
 var require_Invite = __commonJS({
   "../../node_modules/.pnpm/discord.js@14.26.4/node_modules/discord.js/src/structures/Invite.js"(exports2, module2) {
     "use strict";
-    var { RouteBases, Routes: Routes2, PermissionFlagsBits: PermissionFlagsBits107 } = require_v106();
+    var { RouteBases, Routes: Routes2, PermissionFlagsBits: PermissionFlagsBits109 } = require_v106();
     var Base = require_Base();
     var { GuildScheduledEvent } = require_GuildScheduledEvent();
     var IntegrationApplication = require_IntegrationApplication();
@@ -69561,7 +69561,7 @@ var require_Invite = __commonJS({
         if (!guild || !this.client.guilds.cache.has(guild.id)) return false;
         if (!guild.members.me) throw new DiscordjsError2(ErrorCodes2.GuildUncachedMe);
         return Boolean(
-          this.channel?.permissionsFor(this.client.user).has(PermissionFlagsBits107.ManageChannels, false) || guild.members.me.permissions.has(PermissionFlagsBits107.ManageGuild)
+          this.channel?.permissionsFor(this.client.user).has(PermissionFlagsBits109.ManageChannels, false) || guild.members.me.permissions.has(PermissionFlagsBits109.ManageGuild)
         );
       }
       /**
@@ -76881,13 +76881,13 @@ var require_dist9 = __commonJS({
       MediaGalleryItemBuilder: () => MediaGalleryItemBuilder,
       MentionableSelectMenuBuilder: () => MentionableSelectMenuBuilder,
       ModalAssertions: () => Assertions_exports9,
-      ModalBuilder: () => ModalBuilder3,
+      ModalBuilder: () => ModalBuilder4,
       RadioGroupBuilder: () => RadioGroupBuilder,
       RadioGroupOptionBuilder: () => RadioGroupOptionBuilder,
       RoleSelectMenuBuilder: () => RoleSelectMenuBuilder,
       SectionBuilder: () => SectionBuilder,
       SelectMenuAssertions: () => Assertions_exports6,
-      SelectMenuBuilder: () => StringSelectMenuBuilder4,
+      SelectMenuBuilder: () => StringSelectMenuBuilder3,
       SelectMenuOptionBuilder: () => StringSelectMenuOptionBuilder2,
       SeparatorBuilder: () => SeparatorBuilder,
       SharedNameAndDescription: () => SharedNameAndDescription,
@@ -76907,11 +76907,11 @@ var require_dist9 = __commonJS({
       SlashCommandSubcommandBuilder: () => SlashCommandSubcommandBuilder,
       SlashCommandSubcommandGroupBuilder: () => SlashCommandSubcommandGroupBuilder,
       SlashCommandUserOption: () => SlashCommandUserOption,
-      StringSelectMenuBuilder: () => StringSelectMenuBuilder4,
+      StringSelectMenuBuilder: () => StringSelectMenuBuilder3,
       StringSelectMenuOptionBuilder: () => StringSelectMenuOptionBuilder2,
       TextDisplayBuilder: () => TextDisplayBuilder,
       TextInputAssertions: () => Assertions_exports5,
-      TextInputBuilder: () => TextInputBuilder3,
+      TextInputBuilder: () => TextInputBuilder4,
       ThumbnailBuilder: () => ThumbnailBuilder,
       UserSelectMenuBuilder: () => UserSelectMenuBuilder,
       createComponentBuilder: () => createComponentBuilder,
@@ -78599,7 +78599,7 @@ var require_dist9 = __commonJS({
       }
       return import_shapeshift6.Result.ok(value);
     }).setValidationEnabled(isValidationEnabled);
-    var StringSelectMenuBuilder4 = class extends BaseSelectMenuBuilder {
+    var StringSelectMenuBuilder3 = class extends BaseSelectMenuBuilder {
       static {
         __name(this, "StringSelectMenuBuilder");
       }
@@ -78783,7 +78783,7 @@ var require_dist9 = __commonJS({
     var import_util4 = require_dist2();
     var import_v1016 = require_v106();
     var import_fast_deep_equal = __toESM2(require_fast_deep_equal());
-    var TextInputBuilder3 = class extends ComponentBuilder {
+    var TextInputBuilder4 = class extends ComponentBuilder {
       static {
         __name(this, "TextInputBuilder");
       }
@@ -78998,7 +78998,7 @@ var require_dist9 = __commonJS({
        * @param input - A function that returns a component builder or an already built builder
        */
       setStringSelectMenuComponent(input) {
-        this.data.component = resolveBuilder(input, StringSelectMenuBuilder4);
+        this.data.component = resolveBuilder(input, StringSelectMenuBuilder3);
         return this;
       }
       /**
@@ -79043,7 +79043,7 @@ var require_dist9 = __commonJS({
        * @param input - A function that returns a component builder or an already built builder
        */
       setTextInputComponent(input) {
-        this.data.component = resolveBuilder(input, TextInputBuilder3);
+        this.data.component = resolveBuilder(input, TextInputBuilder4);
         return this;
       }
       /**
@@ -79849,9 +79849,9 @@ var require_dist9 = __commonJS({
         case import_v1027.ComponentType.Button:
           return new ButtonBuilder8(data);
         case import_v1027.ComponentType.StringSelect:
-          return new StringSelectMenuBuilder4(data);
+          return new StringSelectMenuBuilder3(data);
         case import_v1027.ComponentType.TextInput:
-          return new TextInputBuilder3(data);
+          return new TextInputBuilder4(data);
         case import_v1027.ComponentType.UserSelect:
           return new UserSelectMenuBuilder(data);
         case import_v1027.ComponentType.RoleSelect:
@@ -79993,7 +79993,7 @@ var require_dist9 = __commonJS({
       componentsValidator.parse(components);
     }
     __name(validateRequiredParameters2, "validateRequiredParameters");
-    var ModalBuilder3 = class {
+    var ModalBuilder4 = class {
       static {
         __name(this, "ModalBuilder");
       }
@@ -80044,7 +80044,7 @@ var require_dist9 = __commonJS({
             if (component instanceof ActionRowBuilder9 || component instanceof LabelBuilder || component instanceof TextDisplayBuilder) {
               return component;
             }
-            if (component instanceof TextInputBuilder3) {
+            if (component instanceof TextInputBuilder4) {
               return new ActionRowBuilder9().addComponents(component);
             }
             if ("type" in component) {
@@ -80059,7 +80059,7 @@ var require_dist9 = __commonJS({
               }
               if (component.type === import_v1029.ComponentType.TextInput) {
                 return new ActionRowBuilder9().addComponents(
-                  new TextInputBuilder3(component)
+                  new TextInputBuilder4(component)
                 );
               }
             }
@@ -82276,7 +82276,7 @@ var require_GuildEmojiRoleManager = __commonJS({
 var require_GuildEmoji = __commonJS({
   "../../node_modules/.pnpm/discord.js@14.26.4/node_modules/discord.js/src/structures/GuildEmoji.js"(exports2, module2) {
     "use strict";
-    var { PermissionFlagsBits: PermissionFlagsBits107 } = require_v106();
+    var { PermissionFlagsBits: PermissionFlagsBits109 } = require_v106();
     var BaseGuildEmoji = require_BaseGuildEmoji();
     var { DiscordjsError: DiscordjsError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var GuildEmojiRoleManager = require_GuildEmojiRoleManager();
@@ -82309,7 +82309,7 @@ var require_GuildEmoji = __commonJS({
        */
       get deletable() {
         if (!this.guild.members.me) throw new DiscordjsError2(ErrorCodes2.GuildUncachedMe);
-        return !this.managed && this.guild.members.me.permissions.has(PermissionFlagsBits107.ManageGuildExpressions);
+        return !this.managed && this.guild.members.me.permissions.has(PermissionFlagsBits109.ManageGuildExpressions);
       }
       /**
        * A manager for roles this emoji is active for.
@@ -83309,7 +83309,7 @@ var require_StringSelectMenuBuilder = __commonJS({
     var { isJSONEncodable } = require_dist2();
     var { toSnakeCase } = require_Transformers();
     var { resolvePartialEmoji } = require_Util();
-    var StringSelectMenuBuilder4 = class _StringSelectMenuBuilder extends BuildersSelectMenu {
+    var StringSelectMenuBuilder3 = class _StringSelectMenuBuilder extends BuildersSelectMenu {
       constructor({ options, ...data } = {}) {
         super(
           toSnakeCase({
@@ -83365,7 +83365,7 @@ var require_StringSelectMenuBuilder = __commonJS({
         return new this(other);
       }
     };
-    module2.exports = StringSelectMenuBuilder4;
+    module2.exports = StringSelectMenuBuilder3;
   }
 });
 
@@ -83414,7 +83414,7 @@ var require_TextInputBuilder = __commonJS({
     var { TextInputBuilder: BuildersTextInput } = require_dist9();
     var { isJSONEncodable } = require_dist2();
     var { toSnakeCase } = require_Transformers();
-    var TextInputBuilder3 = class extends BuildersTextInput {
+    var TextInputBuilder4 = class extends BuildersTextInput {
       constructor(data) {
         super(toSnakeCase(data));
       }
@@ -83427,7 +83427,7 @@ var require_TextInputBuilder = __commonJS({
         return new this(isJSONEncodable(other) ? other.toJSON() : other);
       }
     };
-    module2.exports = TextInputBuilder3;
+    module2.exports = TextInputBuilder4;
   }
 });
 
@@ -83577,10 +83577,10 @@ var require_Components = __commonJS({
     var RoleSelectMenuComponent = require_RoleSelectMenuComponent();
     var SectionComponent = require_SectionComponent();
     var SeparatorComponent = require_SeparatorComponent();
-    var StringSelectMenuBuilder4 = require_StringSelectMenuBuilder();
+    var StringSelectMenuBuilder3 = require_StringSelectMenuBuilder();
     var StringSelectMenuComponent = require_StringSelectMenuComponent();
     var TextDisplayComponent = require_TextDisplayComponent();
-    var TextInputBuilder3 = require_TextInputBuilder();
+    var TextInputBuilder4 = require_TextInputBuilder();
     var TextInputComponent = require_TextInputComponent();
     var ThumbnailComponent = require_ThumbnailComponent();
     var UserSelectMenuBuilder = require_UserSelectMenuBuilder();
@@ -83606,8 +83606,8 @@ var require_Components = __commonJS({
     var ComponentTypeToBuilder = {
       [ComponentType8.ActionRow]: ActionRowBuilder9,
       [ComponentType8.Button]: ButtonBuilder8,
-      [ComponentType8.StringSelect]: StringSelectMenuBuilder4,
-      [ComponentType8.TextInput]: TextInputBuilder3,
+      [ComponentType8.StringSelect]: StringSelectMenuBuilder3,
+      [ComponentType8.TextInput]: TextInputBuilder4,
       [ComponentType8.UserSelect]: UserSelectMenuBuilder,
       [ComponentType8.RoleSelect]: RoleSelectMenuBuilder,
       [ComponentType8.MentionableSelect]: MentionableSelectMenuBuilder,
@@ -83628,7 +83628,7 @@ var require_Message = __commonJS({
       ChannelType: ChannelType11,
       MessageType,
       MessageFlags,
-      PermissionFlagsBits: PermissionFlagsBits107,
+      PermissionFlagsBits: PermissionFlagsBits109,
       MessageReferenceType
     } = require_v106();
     var Attachment = require_Attachment();
@@ -84072,7 +84072,7 @@ var require_Message = __commonJS({
           if (this.channel.archived) return false;
           if (this.channel.locked) {
             const permissions = this.channel.permissionsFor(this.client.user);
-            if (!permissions?.has(PermissionFlagsBits107.ManageThreads, true)) return false;
+            if (!permissions?.has(PermissionFlagsBits109.ManageThreads, true)) return false;
           }
         }
         return precheck;
@@ -84092,8 +84092,8 @@ var require_Message = __commonJS({
         }
         const permissions = this.channel?.permissionsFor(this.client.user);
         if (!permissions) return false;
-        if (permissions.has(PermissionFlagsBits107.Administrator, false)) return true;
-        return this.type !== MessageType.AutoModerationAction && this.author.id === this.client.user.id || permissions.has(PermissionFlagsBits107.ManageMessages, false) && !this.guild.members.me.isCommunicationDisabled();
+        if (permissions.has(PermissionFlagsBits109.Administrator, false)) return true;
+        return this.type !== MessageType.AutoModerationAction && this.author.id === this.client.user.id || permissions.has(PermissionFlagsBits109.ManageMessages, false) && !this.guild.members.me.isCommunicationDisabled();
       }
       /**
        * Whether the message is bulk deletable by the client user
@@ -84104,7 +84104,7 @@ var require_Message = __commonJS({
        * channel.bulkDelete(messages.filter(message => message.bulkDeletable));
        */
       get bulkDeletable() {
-        return (this.inGuild() && Date.now() - this.createdTimestamp < MaxBulkDeletableMessageAge && this.deletable && this.channel?.permissionsFor(this.client.user).has(PermissionFlagsBits107.ManageMessages, false)) ?? false;
+        return (this.inGuild() && Date.now() - this.createdTimestamp < MaxBulkDeletableMessageAge && this.deletable && this.channel?.permissionsFor(this.client.user).has(PermissionFlagsBits109.ManageMessages, false)) ?? false;
       }
       /**
        * Whether the message is pinnable by the client user
@@ -84118,7 +84118,7 @@ var require_Message = __commonJS({
         if (!channel || channel.isVoiceBased() || !channel.viewable) return false;
         const permissions = channel?.permissionsFor(this.client.user);
         if (!permissions) return false;
-        return permissions.has(PermissionFlagsBits107.ReadMessageHistory | PermissionFlagsBits107.PinMessages);
+        return permissions.has(PermissionFlagsBits109.ReadMessageHistory | PermissionFlagsBits109.PinMessages);
       }
       /**
        * Fetches the Message this crosspost/reply/pin-add references, if available to the client
@@ -84139,7 +84139,7 @@ var require_Message = __commonJS({
        * @readonly
        */
       get crosspostable() {
-        const bitfield = PermissionFlagsBits107.SendMessages | (this.author.id === this.client.user.id ? PermissionsBitField2.DefaultBit : PermissionFlagsBits107.ManageMessages);
+        const bitfield = PermissionFlagsBits109.SendMessages | (this.author.id === this.client.user.id ? PermissionsBitField2.DefaultBit : PermissionFlagsBits109.ManageMessages);
         const { channel } = this;
         return Boolean(
           channel?.type === ChannelType11.GuildAnnouncement && !this.flags.has(MessageFlags.Crossposted) && this.reference?.type !== MessageReferenceType.Forward && this.type === MessageType.Default && !this.poll && channel.viewable && channel.permissionsFor(this.client.user)?.has(bitfield, false)
@@ -85332,7 +85332,7 @@ var require_GuildMemberFlagsBitField = __commonJS({
 var require_GuildMember = __commonJS({
   "../../node_modules/.pnpm/discord.js@14.26.4/node_modules/discord.js/src/structures/GuildMember.js"(exports2) {
     "use strict";
-    var { PermissionFlagsBits: PermissionFlagsBits107 } = require_v106();
+    var { PermissionFlagsBits: PermissionFlagsBits109 } = require_v106();
     var Base = require_Base();
     var VoiceState = require_VoiceState();
     var TextBasedChannel = require_TextBasedChannel();
@@ -85578,7 +85578,7 @@ var require_GuildMember = __commonJS({
        */
       get kickable() {
         if (!this.guild.members.me) throw new DiscordjsError2(ErrorCodes2.GuildUncachedMe);
-        return this.manageable && this.guild.members.me.permissions.has(PermissionFlagsBits107.KickMembers);
+        return this.manageable && this.guild.members.me.permissions.has(PermissionFlagsBits109.KickMembers);
       }
       /**
        * Whether this member is bannable by the client user
@@ -85587,7 +85587,7 @@ var require_GuildMember = __commonJS({
        */
       get bannable() {
         if (!this.guild.members.me) throw new DiscordjsError2(ErrorCodes2.GuildUncachedMe);
-        return this.manageable && this.guild.members.me.permissions.has(PermissionFlagsBits107.BanMembers);
+        return this.manageable && this.guild.members.me.permissions.has(PermissionFlagsBits109.BanMembers);
       }
       /**
        * Whether this member is moderatable by the client user
@@ -85595,7 +85595,7 @@ var require_GuildMember = __commonJS({
        * @readonly
        */
       get moderatable() {
-        return !this.permissions.has(PermissionFlagsBits107.Administrator) && this.manageable && (this.guild.members.me?.permissions.has(PermissionFlagsBits107.ModerateMembers) ?? false);
+        return !this.permissions.has(PermissionFlagsBits109.Administrator) && this.manageable && (this.guild.members.me?.permissions.has(PermissionFlagsBits109.ModerateMembers) ?? false);
       }
       /**
        * Whether this member is currently timed out
@@ -88458,7 +88458,7 @@ var require_ThreadChannel = __commonJS({
     "use strict";
     var { DiscordAPIError } = require_dist6();
     var { lazy } = require_dist2();
-    var { RESTJSONErrorCodes, ChannelFlags, ChannelType: ChannelType11, PermissionFlagsBits: PermissionFlagsBits107, Routes: Routes2 } = require_v106();
+    var { RESTJSONErrorCodes, ChannelFlags, ChannelType: ChannelType11, PermissionFlagsBits: PermissionFlagsBits109, Routes: Routes2 } = require_v106();
     var { BaseChannel } = require_BaseChannel();
     var getThreadOnlyChannel = lazy(() => require_ThreadOnlyChannel());
     var TextBasedChannel = require_TextBasedChannel();
@@ -88818,7 +88818,7 @@ var require_ThreadChannel = __commonJS({
        */
       get joinable() {
         return !this.archived && !this.joined && this.permissionsFor(this.client.user)?.has(
-          this.type === ChannelType11.PrivateThread ? PermissionFlagsBits107.ManageThreads : PermissionFlagsBits107.ViewChannel,
+          this.type === ChannelType11.PrivateThread ? PermissionFlagsBits109.ManageThreads : PermissionFlagsBits109.ViewChannel,
           false
         );
       }
@@ -88830,8 +88830,8 @@ var require_ThreadChannel = __commonJS({
       get manageable() {
         const permissions = this.permissionsFor(this.client.user);
         if (!permissions) return false;
-        if (permissions.has(PermissionFlagsBits107.Administrator, false)) return true;
-        return this.guild.members.me.communicationDisabledUntilTimestamp < Date.now() && permissions.has(PermissionFlagsBits107.ManageThreads, false);
+        if (permissions.has(PermissionFlagsBits109.Administrator, false)) return true;
+        return this.guild.members.me.communicationDisabledUntilTimestamp < Date.now() && permissions.has(PermissionFlagsBits109.ManageThreads, false);
       }
       /**
        * Whether the thread is viewable by the client user
@@ -88842,7 +88842,7 @@ var require_ThreadChannel = __commonJS({
         if (this.client.user.id === this.guild.ownerId) return true;
         const permissions = this.permissionsFor(this.client.user);
         if (!permissions) return false;
-        return permissions.has(PermissionFlagsBits107.ViewChannel, false);
+        return permissions.has(PermissionFlagsBits109.ViewChannel, false);
       }
       /**
        * Whether the client user can send messages in this thread
@@ -88852,8 +88852,8 @@ var require_ThreadChannel = __commonJS({
       get sendable() {
         const permissions = this.permissionsFor(this.client.user);
         if (!permissions) return false;
-        if (permissions.has(PermissionFlagsBits107.Administrator, false)) return true;
-        return !(this.archived && this.locked && !this.manageable) && (this.type !== ChannelType11.PrivateThread || this.joined || this.manageable) && permissions.has(PermissionFlagsBits107.SendMessagesInThreads, false) && this.guild.members.me.communicationDisabledUntilTimestamp < Date.now();
+        if (permissions.has(PermissionFlagsBits109.Administrator, false)) return true;
+        return !(this.archived && this.locked && !this.manageable) && (this.type !== ChannelType11.PrivateThread || this.joined || this.manageable) && permissions.has(PermissionFlagsBits109.SendMessagesInThreads, false) && this.guild.members.me.communicationDisabledUntilTimestamp < Date.now();
       }
       /**
        * Whether the thread is unarchivable by the client user
@@ -89347,7 +89347,7 @@ var require_BaseGuildVoiceChannel = __commonJS({
   "../../node_modules/.pnpm/discord.js@14.26.4/node_modules/discord.js/src/structures/BaseGuildVoiceChannel.js"(exports2, module2) {
     "use strict";
     var { Collection: Collection3 } = require_dist7();
-    var { PermissionFlagsBits: PermissionFlagsBits107 } = require_v106();
+    var { PermissionFlagsBits: PermissionFlagsBits109 } = require_v106();
     var GuildChannel = require_GuildChannel();
     var TextBasedChannel = require_TextBasedChannel();
     var GuildMessageManager = require_GuildMessageManager();
@@ -89418,8 +89418,8 @@ var require_BaseGuildVoiceChannel = __commonJS({
         if (!this.viewable) return false;
         const permissions = this.permissionsFor(this.client.user);
         if (!permissions) return false;
-        if (permissions.has(PermissionFlagsBits107.Administrator, false)) return true;
-        return this.guild.members.me.communicationDisabledUntilTimestamp < Date.now() && permissions.has(PermissionFlagsBits107.Connect, false);
+        if (permissions.has(PermissionFlagsBits109.Administrator, false)) return true;
+        return this.guild.members.me.communicationDisabledUntilTimestamp < Date.now() && permissions.has(PermissionFlagsBits109.Connect, false);
       }
       /**
        * Creates an invite to this guild channel.
@@ -89603,7 +89603,7 @@ var require_TextChannel = __commonJS({
 var require_VoiceChannel = __commonJS({
   "../../node_modules/.pnpm/discord.js@14.26.4/node_modules/discord.js/src/structures/VoiceChannel.js"(exports2, module2) {
     "use strict";
-    var { PermissionFlagsBits: PermissionFlagsBits107, Routes: Routes2 } = require_v106();
+    var { PermissionFlagsBits: PermissionFlagsBits109, Routes: Routes2 } = require_v106();
     var BaseGuildVoiceChannel = require_BaseGuildVoiceChannel();
     var VoiceChannel = class extends BaseGuildVoiceChannel {
       /**
@@ -89613,7 +89613,7 @@ var require_VoiceChannel = __commonJS({
        */
       get joinable() {
         if (!super.joinable) return false;
-        if (this.full && !this.permissionsFor(this.client.user).has(PermissionFlagsBits107.MoveMembers, false)) return false;
+        if (this.full && !this.permissionsFor(this.client.user).has(PermissionFlagsBits109.MoveMembers, false)) return false;
         return true;
       }
       /**
@@ -89624,8 +89624,8 @@ var require_VoiceChannel = __commonJS({
       get speakable() {
         const permissions = this.permissionsFor(this.client.user);
         if (!permissions) return false;
-        if (permissions.has(PermissionFlagsBits107.Administrator, false)) return true;
-        return this.guild.members.me.communicationDisabledUntilTimestamp < Date.now() && permissions.has(PermissionFlagsBits107.Speak, false);
+        if (permissions.has(PermissionFlagsBits109.Administrator, false)) return true;
+        return this.guild.members.me.communicationDisabledUntilTimestamp < Date.now() && permissions.has(PermissionFlagsBits109.Speak, false);
       }
       /**
        * @typedef {Object} SendSoundboardSoundOptions
@@ -102702,7 +102702,7 @@ var require_GuildEmojiManager = __commonJS({
   "../../node_modules/.pnpm/discord.js@14.26.4/node_modules/discord.js/src/managers/GuildEmojiManager.js"(exports2, module2) {
     "use strict";
     var { Collection: Collection3 } = require_dist7();
-    var { Routes: Routes2, PermissionFlagsBits: PermissionFlagsBits107 } = require_v106();
+    var { Routes: Routes2, PermissionFlagsBits: PermissionFlagsBits109 } = require_v106();
     var BaseGuildEmojiManager2 = require_BaseGuildEmojiManager();
     var { DiscordjsError: DiscordjsError2, DiscordjsTypeError: DiscordjsTypeError2, ErrorCodes: ErrorCodes2 } = require_errors2();
     var { resolveImage } = require_DataResolver();
@@ -102841,7 +102841,7 @@ var require_GuildEmojiManager = __commonJS({
         }
         const { me } = this.guild.members;
         if (!me) throw new DiscordjsError2(ErrorCodes2.GuildUncachedMe);
-        if (!me.permissions.any(PermissionFlagsBits107.CreateGuildExpressions | PermissionFlagsBits107.ManageGuildExpressions)) {
+        if (!me.permissions.any(PermissionFlagsBits109.CreateGuildExpressions | PermissionFlagsBits109.ManageGuildExpressions)) {
           throw new DiscordjsError2(ErrorCodes2.MissingManageGuildExpressionsPermission, this.guild);
         }
         const data = await this.client.rest.get(Routes2.guildEmoji(this.guild.id, emoji.id));
@@ -108903,7 +108903,7 @@ var require_ModalBuilder = __commonJS({
     var { ModalBuilder: BuildersModal, ComponentBuilder } = require_dist9();
     var { isJSONEncodable } = require_dist2();
     var { toSnakeCase } = require_Transformers();
-    var ModalBuilder3 = class extends BuildersModal {
+    var ModalBuilder4 = class extends BuildersModal {
       constructor({ components, ...data } = {}) {
         super({
           ...toSnakeCase(data),
@@ -108921,7 +108921,7 @@ var require_ModalBuilder = __commonJS({
         return new this(isJSONEncodable(other) ? other.toJSON() : other);
       }
     };
-    module2.exports = ModalBuilder3;
+    module2.exports = ModalBuilder4;
   }
 });
 
@@ -108930,9 +108930,9 @@ var require_SelectMenuBuilder = __commonJS({
   "../../node_modules/.pnpm/discord.js@14.26.4/node_modules/discord.js/src/structures/SelectMenuBuilder.js"(exports2, module2) {
     "use strict";
     var process2 = __require("node:process");
-    var StringSelectMenuBuilder4 = require_StringSelectMenuBuilder();
+    var StringSelectMenuBuilder3 = require_StringSelectMenuBuilder();
     var deprecationEmitted = false;
-    var SelectMenuBuilder2 = class extends StringSelectMenuBuilder4 {
+    var SelectMenuBuilder2 = class extends StringSelectMenuBuilder3 {
       constructor(...params) {
         super(...params);
         if (!deprecationEmitted) {
@@ -115729,7 +115729,6 @@ var import_discord3 = __toESM(require_src2(), 1);
 // src/bot/utils/embed.ts
 var import_discord2 = __toESM(require_src2(), 1);
 function createEmbed(guildId2, options) {
-  const useEmbed = guildId2 ? getGuildData(guildId2).embedMode ?? true : true;
   const embed = new import_discord2.EmbedBuilder();
   if (options.title) embed.setTitle(options.title);
   if (options.description) embed.setDescription(options.description);
@@ -116224,6 +116223,37 @@ var BTN_STYLE_MAP = {
   Success: import_discord3.ButtonStyle.Success,
   Danger: import_discord3.ButtonStyle.Danger
 };
+var PERM_FLAGS = {
+  ViewChannel: import_discord3.PermissionFlagsBits.ViewChannel,
+  SendMessages: import_discord3.PermissionFlagsBits.SendMessages,
+  ReadMessageHistory: import_discord3.PermissionFlagsBits.ReadMessageHistory,
+  AttachFiles: import_discord3.PermissionFlagsBits.AttachFiles,
+  AddReactions: import_discord3.PermissionFlagsBits.AddReactions,
+  UseExternalEmojis: import_discord3.PermissionFlagsBits.UseExternalEmojis,
+  EmbedLinks: import_discord3.PermissionFlagsBits.EmbedLinks,
+  ManageMessages: import_discord3.PermissionFlagsBits.ManageMessages
+};
+function resolvePerms(names, defaults) {
+  if (!names || !names.length) return defaults;
+  return names.map((n) => PERM_FLAGS[n]).filter(Boolean);
+}
+function formatChannelName(format, member, category) {
+  const safe = (s) => s.toLowerCase().replace(/\s+/g, "-").replace(/[^\w-]/g, "").replace(/-+/g, "-").slice(0, 30);
+  if (!format) {
+    const catSafe = safe(category.name.slice(0, 12));
+    return `ticket-${catSafe}-${Math.random().toString(36).slice(2, 6)}`;
+  }
+  const expanded = format.replace(/\{username\}/gi, member.user.username).replace(/\{displayName\}/gi, member.displayName).replace(/\{tag\}/gi, member.user.username).replace(/\{id\}/gi, member.id).replace(/\{category\}/gi, category.name);
+  return safe(expanded) || `ticket-${Math.random().toString(36).slice(2, 6)}`;
+}
+function getAllStaffRoleIds(ts) {
+  const ids = /* @__PURE__ */ new Set();
+  if (ts.staffRoleId) ids.add(ts.staffRoleId);
+  for (const cat of ts.categories ?? []) {
+    for (const id of cat.staffRoleIds ?? []) ids.add(id);
+  }
+  return [...ids];
+}
 function generateTranscript(msgs, channelName, guildName) {
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const fmtTs = (d) => d.toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
@@ -116327,40 +116357,78 @@ ${rows}
   return Buffer.from(html, "utf-8");
 }
 async function createTicketChannel(guild, member, category, guildId2, ts, botClient) {
+  const catCategoryId = category.categoryId ?? ts.categoryId;
+  const catStaffRoleIds = category.staffRoleIds && category.staffRoleIds.length > 0 ? category.staffRoleIds : ts.staffRoleId ? [ts.staffRoleId] : [];
+  const catLogChannelId = category.logChannelId ?? ts.logChannelId;
+  const catClaimLabel = category.claimButtonLabel ?? ts.claimButtonLabel ?? "\u270B \u0627\u0633\u062A\u0644\u0627\u0645";
+  const catClaimColor = category.claimButtonColor ?? ts.claimButtonColor ?? "Primary";
+  const catCloseLabel = category.closeButtonLabel ?? ts.closeButtonLabel ?? "\u{1F512} \u0625\u063A\u0644\u0627\u0642";
+  const catCloseColor = category.closeButtonColor ?? ts.closeButtonColor ?? "Danger";
+  const catOpenTitle = category.openedEmbedTitle ?? ts.openedEmbedTitle ?? `\u062A\u0630\u0643\u0631\u0629 \u2014 ${category.emoji ?? "\u{1F3AB}"} ${category.name}`;
+  const catOpenDesc = category.openedEmbedDescription ?? ts.openedEmbedDescription ?? "\u0645\u0631\u062D\u0628\u0627\u064B! \u0627\u0634\u0631\u062D \u0645\u0634\u0643\u0644\u062A\u0643 \u0648\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0643 \u0641\u0631\u064A\u0642 \u0627\u0644\u062F\u0639\u0645 \u0642\u0631\u064A\u0628\u0627\u064B.";
+  const defaultUserPerms = [
+    import_discord3.PermissionFlagsBits.ViewChannel,
+    import_discord3.PermissionFlagsBits.SendMessages,
+    import_discord3.PermissionFlagsBits.ReadMessageHistory,
+    import_discord3.PermissionFlagsBits.AttachFiles,
+    import_discord3.PermissionFlagsBits.EmbedLinks
+  ];
+  const defaultStaffPerms = [
+    import_discord3.PermissionFlagsBits.ViewChannel,
+    import_discord3.PermissionFlagsBits.SendMessages,
+    import_discord3.PermissionFlagsBits.ReadMessageHistory,
+    import_discord3.PermissionFlagsBits.AttachFiles,
+    import_discord3.PermissionFlagsBits.EmbedLinks,
+    import_discord3.PermissionFlagsBits.ManageMessages
+  ];
+  const userPerms = resolvePerms(category.userPermissions, defaultUserPerms);
+  const staffPerms = resolvePerms(category.staffPermissions, defaultStaffPerms);
   const perms = [
     { id: guild.roles.everyone.id, deny: [import_discord3.PermissionFlagsBits.ViewChannel] },
-    { id: member.id, allow: [import_discord3.PermissionFlagsBits.ViewChannel, import_discord3.PermissionFlagsBits.SendMessages, import_discord3.PermissionFlagsBits.ReadMessageHistory] },
-    { id: botClient.user.id, allow: [import_discord3.PermissionFlagsBits.ViewChannel, import_discord3.PermissionFlagsBits.SendMessages, import_discord3.PermissionFlagsBits.ManageChannels] }
+    { id: member.id, allow: userPerms },
+    {
+      id: botClient.user.id,
+      allow: [
+        import_discord3.PermissionFlagsBits.ViewChannel,
+        import_discord3.PermissionFlagsBits.SendMessages,
+        import_discord3.PermissionFlagsBits.ManageChannels,
+        import_discord3.PermissionFlagsBits.ReadMessageHistory
+      ]
+    }
   ];
-  if (ts.staffRoleId) {
-    perms.push({ id: ts.staffRoleId, allow: [import_discord3.PermissionFlagsBits.ViewChannel, import_discord3.PermissionFlagsBits.SendMessages, import_discord3.PermissionFlagsBits.ReadMessageHistory] });
+  for (const roleId of catStaffRoleIds) {
+    if (guild.roles.cache.has(roleId)) {
+      perms.push({ id: roleId, allow: staffPerms });
+    }
   }
-  const safeName = category.name.slice(0, 12).toLowerCase().replace(/\s+/g, "-").replace(/[^\w-]/g, "").replace(/-+/g, "-");
-  const ticketName = `ticket-${safeName}-${Math.random().toString(36).slice(2, 6)}`;
-  const topic = ts.categoryTopics?.[category.name] ?? `\u062A\u0630\u0643\u0631\u0629 [${category.name}] \u0644\u0640 ${member.user.tag}`;
+  const ticketName = formatChannelName(category.channelNameFormat, member, category);
+  const topic = category.topic ?? ts.categoryTopics?.[category.name] ?? `\u062A\u0630\u0643\u0631\u0629 [${category.name}] \u0644\u0640 ${member.user.tag}`;
   const ticket = await guild.channels.create({
     name: ticketName,
     type: import_discord3.ChannelType.GuildText,
-    parent: ts.categoryId ?? void 0,
+    parent: catCategoryId ?? void 0,
     permissionOverwrites: perms,
     topic
   });
-  const closeBtn = new import_discord3.ButtonBuilder().setCustomId(`ticket_close:${guildId2}:${ticket.id}`).setLabel(ts.closeButtonLabel ?? "\u{1F512} \u0625\u063A\u0644\u0627\u0642").setStyle(BTN_STYLE_MAP[ts.closeButtonColor ?? "Danger"] ?? import_discord3.ButtonStyle.Danger);
-  const claimBtn = new import_discord3.ButtonBuilder().setCustomId(`ticket_claim:${guildId2}:${ticket.id}`).setLabel(ts.claimButtonLabel ?? "\u270B \u0627\u0633\u062A\u0644\u0627\u0645").setStyle(BTN_STYLE_MAP[ts.claimButtonColor ?? "Primary"] ?? import_discord3.ButtonStyle.Primary);
+  const closeBtn = new import_discord3.ButtonBuilder().setCustomId(`ticket_close:${guildId2}:${ticket.id}`).setLabel(catCloseLabel).setStyle(BTN_STYLE_MAP[catCloseColor] ?? import_discord3.ButtonStyle.Danger);
+  const claimBtn = new import_discord3.ButtonBuilder().setCustomId(`ticket_claim:${guildId2}:${ticket.id}`).setLabel(catClaimLabel).setStyle(BTN_STYLE_MAP[catClaimColor] ?? import_discord3.ButtonStyle.Primary);
   const btnRow = new import_discord3.ActionRowBuilder().addComponents(claimBtn, closeBtn);
-  const openTitle = ts.openedEmbedTitle ?? `\u062A\u0630\u0643\u0631\u0629 \u2014 ${category.emoji ?? "\u{1F3AB}"} ${category.name}`;
-  const openDesc = ts.openedEmbedDescription ?? "\u0645\u0631\u062D\u0628\u0627\u064B! \u0627\u0634\u0631\u062D \u0645\u0634\u0643\u0644\u062A\u0643 \u0648\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0643 \u0641\u0631\u064A\u0642 \u0627\u0644\u062F\u0639\u0645 \u0642\u0631\u064A\u0628\u0627\u064B.";
-  const ping = `${member}${ts.staffRoleId ? ` <@&${ts.staffRoleId}>` : ""}`;
+  const shouldPingUser = category.pingUser !== false;
+  const pingRoleIds = category.pingRoleIds && category.pingRoleIds.length > 0 ? category.pingRoleIds : catStaffRoleIds;
+  const pingParts = [];
+  if (shouldPingUser) pingParts.push(`${member}`);
+  for (const rId of pingRoleIds) pingParts.push(`<@&${rId}>`);
+  const ping = pingParts.join(" ");
   if (ts.messageStyle === "plain") {
     await ticket.send({ content: `${ping}
-**${openTitle}**
-${openDesc}`, components: [btnRow] });
+**${catOpenTitle}**
+${catOpenDesc}`, components: [btnRow] });
   } else {
     await ticket.send({
-      content: ping,
+      content: ping || void 0,
       embeds: [createEmbed(guildId2, {
-        title: openTitle,
-        description: openDesc,
+        title: catOpenTitle,
+        description: catOpenDesc,
         fields: [
           { name: "\u0627\u0644\u0639\u0636\u0648", value: `<@${member.id}>`, inline: true },
           { name: "\u0627\u0644\u0641\u0626\u0629", value: `${category.emoji ?? "\u{1F3AB}"} ${category.name}`, inline: true }
@@ -116370,8 +116438,8 @@ ${openDesc}`, components: [btnRow] });
       components: [btnRow]
     });
   }
-  if (ts.logChannelId) {
-    const logCh = guild.channels.cache.get(ts.logChannelId);
+  if (catLogChannelId) {
+    const logCh = guild.channels.cache.get(catLogChannelId);
     if (logCh?.isTextBased()) {
       await logCh.send({ embeds: [createEmbed(guildId2, {
         title: "\u{1F3AB} \u062A\u0630\u0643\u0631\u0629 \u062C\u062F\u064A\u062F\u0629 \u0623\u064F\u0646\u0634\u0626\u062A",
@@ -116616,7 +116684,12 @@ function ensureTicketInteractionHandler(botClient) {
         const ts = gd.ticketSettings ?? {};
         const member = await interaction.guild.members.fetch(interaction.user.id).catch(() => null);
         if (!member) return;
-        const canClose = ts.staffRoleId && member.roles.cache.has(ts.staffRoleId) || member.permissions.has(import_discord3.PermissionFlagsBits.Administrator) || gd.owners?.includes(interaction.user.id);
+        const openTickets = ts.openTickets ?? {};
+        const isOpener = Object.keys(openTickets).find(
+          (uid) => openTickets[uid] === interaction.channel?.id
+        ) === interaction.user.id;
+        const staffRoleIds = getAllStaffRoleIds(ts);
+        const canClose = isOpener || staffRoleIds.some((id) => member.roles.cache.has(id)) || member.permissions.has(import_discord3.PermissionFlagsBits.Administrator) || interaction.guild.ownerId === interaction.user.id || gd.owners?.includes(interaction.user.id);
         if (!canClose) {
           await interaction.reply({ content: "\u274C \u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629 \u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u062A\u0630\u0643\u0631\u0629.", ephemeral: true });
           return;
@@ -116629,7 +116702,8 @@ function ensureTicketInteractionHandler(botClient) {
         const ts = gd.ticketSettings ?? {};
         const member = await interaction.guild.members.fetch(interaction.user.id).catch(() => null);
         if (!member) return;
-        const canClaim = ts.staffRoleId && member.roles.cache.has(ts.staffRoleId) || member.permissions.has(import_discord3.PermissionFlagsBits.Administrator) || gd.owners?.includes(interaction.user.id);
+        const staffRoleIds = getAllStaffRoleIds(ts);
+        const canClaim = staffRoleIds.some((id) => member.roles.cache.has(id)) || member.permissions.has(import_discord3.PermissionFlagsBits.Administrator) || interaction.guild.ownerId === interaction.user.id || gd.owners?.includes(interaction.user.id);
         if (!canClaim) {
           await interaction.reply({ content: "\u274C \u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0633\u062A\u0644\u0627\u0645 \u0627\u0644\u062A\u0630\u0643\u0631\u0629.", ephemeral: true });
           return;
@@ -118088,23 +118162,128 @@ router8.use(guild_config_default);
 router8.use(subscriptions_default);
 var routes_default = router8;
 
+// src/bot/utils/reply.ts
+var import_discord8 = __toESM(require_src2(), 1);
+function isEmbedMode(guildId2) {
+  return getGuildData(guildId2).embedMode ?? false;
+}
+function buildEmbed(options) {
+  const embed = new import_discord8.EmbedBuilder();
+  if (options.title) embed.setTitle(options.title);
+  if (options.description) embed.setDescription(options.description);
+  embed.setColor(options.color ?? import_discord8.Colors.Blurple);
+  if (options.fields?.length) embed.addFields(options.fields);
+  if (options.thumbnail) embed.setThumbnail(options.thumbnail);
+  if (options.image) embed.setImage(options.image);
+  if (options.footer) embed.setFooter({ text: options.footer });
+  if (options.timestamp) embed.setTimestamp();
+  return embed;
+}
+function toPlainText(options) {
+  const parts = [];
+  if (options.title) parts.push(`**${options.title}**`);
+  if (options.description) parts.push(options.description);
+  if (options.image) parts.push(options.image);
+  if (options.fields?.length) {
+    for (const f of options.fields) {
+      parts.push(`**${f.name}:** ${f.value}`);
+    }
+  }
+  if (options.footer) parts.push(`*${options.footer}*`);
+  return parts.join("\n") || "\u200B";
+}
+async function replySuccess(message, description, title) {
+  const guildId2 = message.guild.id;
+  if (isEmbedMode(guildId2)) {
+    return message.reply({ embeds: [buildEmbed({ title: title ?? "\u2705 \u062A\u0645", description, color: import_discord8.Colors.Green })] });
+  }
+  return message.reply({ content: `\u2705 ${description}` });
+}
+async function replyError(message, description, title) {
+  const guildId2 = message.guild.id;
+  if (isEmbedMode(guildId2)) {
+    return message.reply({ embeds: [buildEmbed({ title: title ?? "\u274C \u062E\u0637\u0623", description, color: import_discord8.Colors.Red })] });
+  }
+  return message.reply({ content: `\u274C ${description}` });
+}
+async function replyInfo(message, description, title) {
+  const guildId2 = message.guild.id;
+  if (isEmbedMode(guildId2)) {
+    return message.reply({ embeds: [buildEmbed({ title: title ?? "\u2139\uFE0F \u0645\u0639\u0644\u0648\u0645\u0627\u062A", description, color: import_discord8.Colors.Blurple })] });
+  }
+  return message.reply({ content: `\u2139\uFE0F ${description}` });
+}
+async function replyCustom(message, options) {
+  const guildId2 = message.guild.id;
+  if (isEmbedMode(guildId2)) {
+    return message.reply({ embeds: [buildEmbed(options)] });
+  }
+  return message.reply({ content: toPlainText(options) });
+}
+async function sendSuccess(message, description, title) {
+  const guildId2 = message.guild.id;
+  if (isEmbedMode(guildId2)) {
+    return message.channel.send({ embeds: [buildEmbed({ title: title ?? "\u2705 \u062A\u0645", description, color: import_discord8.Colors.Green })] });
+  }
+  return message.channel.send({ content: `\u2705 ${description}` });
+}
+async function sendError(message, description, title) {
+  const guildId2 = message.guild.id;
+  if (isEmbedMode(guildId2)) {
+    return message.channel.send({ embeds: [buildEmbed({ title: title ?? "\u274C \u062E\u0637\u0623", description, color: import_discord8.Colors.Red })] });
+  }
+  return message.channel.send({ content: `\u274C ${description}` });
+}
+async function sendInfo(message, description, title) {
+  const guildId2 = message.guild.id;
+  if (isEmbedMode(guildId2)) {
+    return message.channel.send({ embeds: [buildEmbed({ title: title ?? "\u2139\uFE0F \u0645\u0639\u0644\u0648\u0645\u0627\u062A", description, color: import_discord8.Colors.Blurple })] });
+  }
+  return message.channel.send({ content: `\u2139\uFE0F ${description}` });
+}
+async function sendCustom(message, options) {
+  const guildId2 = message.guild.id;
+  if (isEmbedMode(guildId2)) {
+    return message.channel.send({ embeds: [buildEmbed(options)] });
+  }
+  return message.channel.send({ content: toPlainText(options) });
+}
+async function editSuccess(sent, guildId2, description, title) {
+  if (isEmbedMode(guildId2)) {
+    return sent.edit({ embeds: [buildEmbed({ title: title ?? "\u2705 \u062A\u0645", description, color: import_discord8.Colors.Green })], content: null });
+  }
+  return sent.edit({ content: `\u2705 ${description}`, embeds: [] });
+}
+async function editError(sent, guildId2, description, title) {
+  if (isEmbedMode(guildId2)) {
+    return sent.edit({ embeds: [buildEmbed({ title: title ?? "\u274C \u062E\u0637\u0623", description, color: import_discord8.Colors.Red })], content: null });
+  }
+  return sent.edit({ content: `\u274C ${description}`, embeds: [] });
+}
+async function editCustom(sent, guildId2, options) {
+  if (isEmbedMode(guildId2)) {
+    return sent.edit({ embeds: [buildEmbed(options)], content: null });
+  }
+  return sent.edit({ content: toPlainText(options), embeds: [] });
+}
+
 // src/bot/commands/info/ping.ts
 commands.set("ping", async (message) => {
   const guildId2 = message.guild.id;
-  const sent = await message.reply({ embeds: [createEmbed(guildId2, { title: "\u{1F3D3} Ping...", description: "\u062C\u0627\u0631\u064A \u0627\u0644\u0642\u064A\u0627\u0633..." })] });
+  const sent = await replyCustom(message, { title: "\u{1F3D3} Ping...", description: "\u062C\u0627\u0631\u064A \u0627\u0644\u0642\u064A\u0627\u0633..." });
   const latency = sent.createdTimestamp - message.createdTimestamp;
   const ws = message.client.ws.ping;
-  await sent.edit({ embeds: [createEmbed(guildId2, {
+  await editCustom(sent, guildId2, {
     title: "\u{1F3D3} Pong!",
     fields: [
       { name: "\u23F1\uFE0F \u0627\u0633\u062A\u062C\u0627\u0628\u0629 \u0627\u0644\u0628\u0648\u062A", value: `${latency}ms`, inline: true },
       { name: "\u{1F493} WebSocket", value: `${ws}ms`, inline: true }
     ]
-  })] });
+  });
 });
 
 // src/bot/utils/helpers.ts
-var import_discord8 = __toESM(require_src2(), 1);
+var import_discord9 = __toESM(require_src2(), 1);
 
 // ../../node_modules/.pnpm/nanoid@5.1.11/node_modules/nanoid/index.js
 import { webcrypto as crypto } from "node:crypto";
@@ -118220,7 +118399,6 @@ function formatDate(date) {
 
 // src/bot/commands/info/user.ts
 commands.set("user", async (message, args) => {
-  const guildId2 = message.guild.id;
   let target = message.mentions.members?.first();
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
   if (!target) {
@@ -118230,7 +118408,7 @@ commands.set("user", async (message, args) => {
   if (!target) target = message.member;
   const user = target.user;
   const roles = target.roles.cache.filter((r) => r.id !== message.guild.id).sort((a, b) => b.position - a.position).map((r) => `<@&${r.id}>`).slice(0, 10).join(", ") || "\u0644\u0627 \u064A\u0648\u062C\u062F";
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: `\u0645\u0639\u0644\u0648\u0645\u0627\u062A ${user.username}`,
     thumbnail: user.displayAvatarURL({ size: 256 }),
     fields: [
@@ -118243,7 +118421,7 @@ commands.set("user", async (message, args) => {
       { name: `\u{1F3AD} \u0627\u0644\u0631\u062A\u0628 (${target.roles.cache.size - 1})`, value: roles, inline: false }
     ],
     timestamp: true
-  })] });
+  });
 });
 
 // src/bot/commands/info/avatar.ts
@@ -118281,7 +118459,7 @@ commands.set("banner", async (message, args) => {
     const user = await message.client.users.fetch(userId, { force: true });
     const bannerUrl = user.bannerURL({ size: 1024 });
     if (!bannerUrl) {
-      return message.reply({ embeds: [infoEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645 \u0644\u064A\u0633 \u0644\u062F\u064A\u0647 \u0628\u0627\u0646\u0631.")] });
+      return replyInfo(message, "\u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645 \u0644\u064A\u0633 \u0644\u062F\u064A\u0647 \u0628\u0627\u0646\u0631.");
     }
     await message.reply({ embeds: [createEmbed(guildId2, {
       title: `\u0628\u0627\u0646\u0631 ${user.username}`,
@@ -118289,20 +118467,19 @@ commands.set("banner", async (message, args) => {
       description: `[\u0631\u0627\u0628\u0637 \u0645\u0628\u0627\u0634\u0631](${bannerUrl})`
     })] });
   } catch {
-    await message.reply({ embeds: [infoEmbed(guildId2, "\u062A\u0639\u0630\u0631 \u062C\u0644\u0628 \u0628\u0627\u0646\u0631 \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.")] });
+    await replyInfo(message, "\u062A\u0639\u0630\u0631 \u062C\u0644\u0628 \u0628\u0627\u0646\u0631 \u0647\u0630\u0627 \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.");
   }
 });
 
 // src/bot/commands/info/infoserver.ts
-var import_discord9 = __toESM(require_src2(), 1);
+var import_discord10 = __toESM(require_src2(), 1);
 commands.set("infoserver", async (message) => {
   const guild = message.guild;
-  const guildId2 = guild.id;
-  const textChannels = guild.channels.cache.filter((c) => c.type === import_discord9.ChannelType.GuildText).size;
-  const voiceChannels = guild.channels.cache.filter((c) => c.type === import_discord9.ChannelType.GuildVoice).size;
-  const categories = guild.channels.cache.filter((c) => c.type === import_discord9.ChannelType.GuildCategory).size;
+  const textChannels = guild.channels.cache.filter((c) => c.type === import_discord10.ChannelType.GuildText).size;
+  const voiceChannels = guild.channels.cache.filter((c) => c.type === import_discord10.ChannelType.GuildVoice).size;
+  const categories = guild.channels.cache.filter((c) => c.type === import_discord10.ChannelType.GuildCategory).size;
   const bots = guild.members.cache.filter((m) => m.user.bot).size;
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: `\u0645\u0639\u0644\u0648\u0645\u0627\u062A ${guild.name}`,
     thumbnail: guild.iconURL({ size: 256 }) ?? void 0,
     fields: [
@@ -118320,7 +118497,7 @@ commands.set("infoserver", async (message) => {
       { name: "\u2705 \u0627\u0644\u062A\u062D\u0642\u0642", value: guild.verificationLevel.toString(), inline: true }
     ],
     timestamp: true
-  })] });
+  });
 });
 
 // src/bot/commands/info/avatarserver.ts
@@ -118328,7 +118505,7 @@ commands.set("avatarserver", async (message) => {
   const guild = message.guild;
   const guildId2 = guild.id;
   const url = guild.iconURL({ size: 1024, extension: "png" });
-  if (!url) return message.reply({ embeds: [infoEmbed(guildId2, "\u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0644\u064A\u0633 \u0644\u062F\u064A\u0647 \u0635\u0648\u0631\u0629.")] });
+  if (!url) return replyInfo(message, "\u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0644\u064A\u0633 \u0644\u062F\u064A\u0647 \u0635\u0648\u0631\u0629.");
   await message.reply({ embeds: [createEmbed(guildId2, {
     title: `\u0635\u0648\u0631\u0629 ${guild.name}`,
     image: url,
@@ -118341,7 +118518,7 @@ commands.set("bannerserver", async (message) => {
   const guild = message.guild;
   const guildId2 = guild.id;
   const url = guild.bannerURL({ size: 1024 });
-  if (!url) return message.reply({ embeds: [infoEmbed(guildId2, "\u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0644\u064A\u0633 \u0644\u062F\u064A\u0647 \u0628\u0627\u0646\u0631.")] });
+  if (!url) return replyInfo(message, "\u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0644\u064A\u0633 \u0644\u062F\u064A\u0647 \u0628\u0627\u0646\u0631.");
   await message.reply({ embeds: [createEmbed(guildId2, {
     title: `\u0628\u0627\u0646\u0631 ${guild.name}`,
     image: url,
@@ -118350,20 +118527,19 @@ commands.set("bannerserver", async (message) => {
 });
 
 // src/bot/commands/info/inchannel.ts
-var import_discord10 = __toESM(require_src2(), 1);
+var import_discord11 = __toESM(require_src2(), 1);
 commands.set("inchannel", async (message, args) => {
-  const guildId2 = message.guild.id;
   let ch = args[0] ? await getChannel(message.guild, args[0]) : message.channel;
   if (!ch) ch = message.channel;
   const typeMap = {
-    [import_discord10.ChannelType.GuildText]: "\u0646\u0635\u064A",
-    [import_discord10.ChannelType.GuildVoice]: "\u0635\u0648\u062A\u064A",
-    [import_discord10.ChannelType.GuildCategory]: "\u0643\u0627\u062A\u064A\u0642\u0648\u0631\u064A",
-    [import_discord10.ChannelType.GuildAnnouncement]: "\u0625\u0639\u0644\u0627\u0646\u0627\u062A",
-    [import_discord10.ChannelType.GuildForum]: "\u0641\u0648\u0631\u0648\u0645",
-    [import_discord10.ChannelType.GuildStageVoice]: "\u0633\u062A\u064A\u062C"
+    [import_discord11.ChannelType.GuildText]: "\u0646\u0635\u064A",
+    [import_discord11.ChannelType.GuildVoice]: "\u0635\u0648\u062A\u064A",
+    [import_discord11.ChannelType.GuildCategory]: "\u0643\u0627\u062A\u064A\u0642\u0648\u0631\u064A",
+    [import_discord11.ChannelType.GuildAnnouncement]: "\u0625\u0639\u0644\u0627\u0646\u0627\u062A",
+    [import_discord11.ChannelType.GuildForum]: "\u0641\u0648\u0631\u0648\u0645",
+    [import_discord11.ChannelType.GuildStageVoice]: "\u0633\u062A\u064A\u062C"
   };
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: `\u0645\u0639\u0644\u0648\u0645\u0627\u062A #${ch.name}`,
     fields: [
       { name: "\u{1F194} \u0627\u0644\u0622\u064A\u062F\u064A", value: ch.id, inline: true },
@@ -118373,17 +118549,16 @@ commands.set("inchannel", async (message, args) => {
       { name: "\u{1F465} \u0627\u0644\u0623\u0639\u0636\u0627\u0621", value: `${ch.members?.size ?? 0}`, inline: true },
       { name: "\u{1F4CC} \u0627\u0644\u0645\u0646\u0634\u0648\u0631", value: ch.topic ?? "\u0644\u0627 \u064A\u0648\u062C\u062F", inline: false }
     ]
-  })] });
+  });
 });
 
 // src/bot/commands/info/inrole.ts
 commands.set("inrole", async (message, args) => {
-  const guildId2 = message.guild.id;
   const target = message.mentions.roles.first() ?? (args[0] ? await getRole(message.guild, args.join(" ")) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0644\u0631\u062A\u0628\u0629.")] });
+  if (!target) return replyError(message, "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0644\u0631\u062A\u0628\u0629.");
   const members = target.members.map((m) => m.user.username).slice(0, 20).join(", ") || "\u0644\u0627 \u064A\u0648\u062C\u062F";
   const iconUrl = target.iconURL();
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: `\u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0631\u062A\u0628\u0629 ${target.name}`,
     thumbnail: iconUrl ?? void 0,
     fields: [
@@ -118397,15 +118572,14 @@ commands.set("inrole", async (message, args) => {
       { name: "\u{1F916} \u0645\u062F\u0627\u0631", value: target.managed ? "\u0646\u0639\u0645" : "\u0644\u0627", inline: true },
       { name: `\u{1F465} \u0623\u0639\u0636\u0627\u0621 (\u0623\u0648\u0644 20)`, value: members, inline: false }
     ]
-  })] });
+  });
 });
 
 // src/bot/commands/info/inadmi.ts
-var import_discord11 = __toESM(require_src2(), 1);
+var import_discord12 = __toESM(require_src2(), 1);
 commands.set("inadmi", async (message) => {
-  const guildId2 = message.guild.id;
   const admins = message.guild.members.cache.filter(
-    (m) => !m.user.bot && (m.permissions.has(import_discord11.PermissionFlagsBits.Administrator) || m.permissions.has(import_discord11.PermissionFlagsBits.ModerateMembers))
+    (m) => !m.user.bot && (m.permissions.has(import_discord12.PermissionFlagsBits.Administrator) || m.permissions.has(import_discord12.PermissionFlagsBits.ModerateMembers))
   );
   const lines = admins.map((m) => {
     const inVoice = m.voice.channel ? `\u{1F7E2} \`${m.voice.channel.name}\`` : "\u{1F534} \u062E\u0627\u0631\u062C";
@@ -118413,26 +118587,25 @@ commands.set("inadmi", async (message) => {
   }).join("\n") || "\u0644\u0627 \u064A\u0648\u062C\u062F";
   const inVoiceCount = admins.filter((m) => !!m.voice.channel).size;
   const outCount = admins.size - inVoiceCount;
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: `\u0627\u0644\u0645\u0634\u0631\u0641\u0648\u0646 \u0648\u0627\u0644\u0623\u062F\u0645\u0646 (${admins.size})`,
     description: lines.slice(0, 4e3),
     fields: [
       { name: "\u{1F7E2} \u0641\u064A \u0635\u0648\u062A\u064A", value: `${inVoiceCount}`, inline: true },
       { name: "\u{1F534} \u062E\u0627\u0631\u062C", value: `${outCount}`, inline: true }
     ]
-  })] });
+  });
 });
 
 // src/bot/commands/info/first.ts
 commands.set("first", async (message, args) => {
-  const guildId2 = message.guild.id;
   const ch = args[0] ? await getChannel(message.guild, args[0]) : message.channel;
-  if (!ch) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!ch) return replyError(message, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   try {
     const msgs = await ch.messages.fetch({ limit: 1, after: "0" });
     const first = msgs.first();
-    if (!first) return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0627 \u062A\u0648\u062C\u062F \u0631\u0633\u0627\u0626\u0644 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0642\u0646\u0627\u0629.")] });
-    await message.reply({ embeds: [createEmbed(guildId2, {
+    if (!first) return replyError(message, "\u0644\u0627 \u062A\u0648\u062C\u062F \u0631\u0633\u0627\u0626\u0644 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0642\u0646\u0627\u0629.");
+    await replyCustom(message, {
       title: `\u0623\u0648\u0644 \u0631\u0633\u0627\u0644\u0629 \u0641\u064A #${ch.name}`,
       description: `[\u0627\u0646\u062A\u0642\u0644 \u0644\u0644\u0631\u0633\u0627\u0644\u0629](${first.url})
 
@@ -118441,27 +118614,27 @@ ${first.content?.slice(0, 500) || "*\u0644\u0627 \u064A\u0648\u062C\u062F \u0646
         { name: "\u270D\uFE0F \u0627\u0644\u0645\u0631\u0633\u0644", value: first.author.username, inline: true },
         { name: "\u{1F4C5} \u0627\u0644\u062A\u0627\u0631\u064A\u062E", value: new Date(first.createdTimestamp).toLocaleString("ar-SA"), inline: true }
       ]
-    })] });
+    });
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u062C\u0644\u0628 \u0627\u0644\u0631\u0633\u0627\u0626\u0644.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u062C\u0644\u0628 \u0627\u0644\u0631\u0633\u0627\u0626\u0644.");
   }
 });
 
 // src/bot/commands/info/chwee.ts
-var import_discord12 = __toESM(require_src2(), 1);
+var import_discord13 = __toESM(require_src2(), 1);
 commands.set("chwee", async (message, args) => {
   const guildId2 = message.guild.id;
   const dateStr = args[0];
   if (!dateStr || !/^\d{2}\/\d{2}\/\d{2}$/.test(dateStr)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: chwee YY/MM/DD")] });
+    return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: chwee YY/MM/DD");
   }
   const [yy, mm, dd] = dateStr.split("/").map(Number);
   const targetDate = new Date(2e3 + yy, mm - 1, dd);
   const nextDate = new Date(targetDate.getTime() + 864e5);
-  if (isNaN(targetDate.getTime())) return message.reply({ embeds: [errorEmbed(guildId2, "\u062A\u0627\u0631\u064A\u062E \u063A\u064A\u0631 \u0635\u0627\u0644\u062D.")] });
-  const reply = await message.reply({ embeds: [createEmbed(guildId2, { title: "\u23F3 \u062C\u0627\u0631\u064A \u0627\u0644\u0639\u062F...", description: "\u0642\u062F \u064A\u0633\u062A\u063A\u0631\u0642 \u0647\u0630\u0627 \u0628\u0639\u0636 \u0627\u0644\u0648\u0642\u062A." })] });
+  if (isNaN(targetDate.getTime())) return replyError(message, "\u062A\u0627\u0631\u064A\u062E \u063A\u064A\u0631 \u0635\u0627\u0644\u062D.");
+  const reply = await replyCustom(message, { title: "\u23F3 \u062C\u0627\u0631\u064A \u0627\u0644\u0639\u062F...", description: "\u0642\u062F \u064A\u0633\u062A\u063A\u0631\u0642 \u0647\u0630\u0627 \u0628\u0639\u0636 \u0627\u0644\u0648\u0642\u062A." });
   let totalCount = 0;
-  const textChannels = message.guild.channels.cache.filter((c) => c.type === import_discord12.ChannelType.GuildText);
+  const textChannels = message.guild.channels.cache.filter((c) => c.type === import_discord13.ChannelType.GuildText);
   for (const [, ch] of textChannels) {
     try {
       if (!ch.isTextBased()) continue;
@@ -118484,18 +118657,18 @@ commands.set("chwee", async (message, args) => {
     } catch {
     }
   }
-  await reply.edit({ embeds: [createEmbed(guildId2, {
+  await editCustom(reply, guildId2, {
     title: `\u0639\u062F\u062F \u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u0628\u062A\u0627\u0631\u064A\u062E ${dateStr}`,
     description: `**${totalCount.toLocaleString("ar-SA")}** \u0631\u0633\u0627\u0644\u0629`
-  })] });
+  });
 });
 
 // src/bot/commands/moderation/ban.ts
-var import_discord13 = __toESM(require_src2(), 1);
+var import_discord14 = __toESM(require_src2(), 1);
 commands.set("ban", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord13.PermissionFlagsBits.BanMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u0628\u0627\u0646.")] });
+  if (!message.member.permissions.has(import_discord14.PermissionFlagsBits.BanMembers)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u0628\u0627\u0646.");
   }
   let userId = message.mentions.users.first()?.id;
   if (!userId) {
@@ -118503,11 +118676,11 @@ commands.set("ban", async (message, args) => {
     if (replied) userId = replied.author.id;
   }
   if (!userId && args[0]) userId = args[0].replace(/[<@!>]/g, "");
-  if (!userId) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!userId) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   const member = await getMember(message.guild, userId);
   if (member) {
     if (!canModerate(message.member, member)) {
-      return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0627 \u062A\u0633\u062A\u0637\u064A\u0639 \u062D\u0638\u0631 \u0647\u0630\u0627 \u0627\u0644\u0639\u0636\u0648 \u2014 \u0631\u062A\u0628\u062A\u0647 \u0623\u0639\u0644\u0649.")] });
+      return replyError(message, "\u0644\u0627 \u062A\u0633\u062A\u0637\u064A\u0639 \u062D\u0638\u0631 \u0647\u0630\u0627 \u0627\u0644\u0639\u0636\u0648 \u2014 \u0631\u062A\u0628\u062A\u0647 \u0623\u0639\u0644\u0649.");
     }
   }
   const argStart = message.mentions.users.first() ? 1 : args[0] ? 1 : 0;
@@ -118537,22 +118710,22 @@ commands.set("ban", async (message, args) => {
         { name: "\u0627\u0644\u0633\u0628\u0628", value: reason, inline: false }
       ],
       thumbnail: user.displayAvatarURL({ size: 64 }),
-      color: import_discord13.Colors.DarkRed,
+      color: import_discord14.Colors.DarkRed,
       timestamp: true
     })).catch(() => null);
-    await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062D\u0638\u0631 **${user.username}**
-\u0627\u0644\u0633\u0628\u0628: ${reason}`)] });
+    await replySuccess(message, `\u062A\u0645 \u062D\u0638\u0631 **${user.username}**
+\u0627\u0644\u0633\u0628\u0628: ${reason}`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u062A\u0646\u0641\u064A\u0630 \u0627\u0644\u062D\u0638\u0631.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u062A\u0646\u0641\u064A\u0630 \u0627\u0644\u062D\u0638\u0631.");
   }
 });
 
 // src/bot/commands/moderation/unban.ts
-var import_discord14 = __toESM(require_src2(), 1);
+var import_discord15 = __toESM(require_src2(), 1);
 commands.set("unban", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord14.PermissionFlagsBits.BanMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord15.PermissionFlagsBits.BanMembers)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let userId = message.mentions.users.first()?.id;
   if (!userId) {
@@ -118560,7 +118733,7 @@ commands.set("unban", async (message, args) => {
     if (replied) userId = replied.author.id;
   }
   if (!userId && args[0]) userId = args[0].replace(/[<@!>]/g, "");
-  if (!userId) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.")] });
+  if (!userId) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.");
   try {
     const user = await message.client.users.fetch(userId).catch(() => null);
     await message.guild.members.unban(userId);
@@ -118570,29 +118743,29 @@ commands.set("unban", async (message, args) => {
         { name: "\u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645", value: user ? `${user.tag} (${userId})` : userId, inline: true },
         { name: "\u0627\u0644\u0645\u0634\u0631\u0641", value: `${message.author.tag}`, inline: true }
       ],
-      color: import_discord14.Colors.Green,
+      color: import_discord15.Colors.Green,
       timestamp: true
     })).catch(() => null);
-    await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0631\u0641\u0639 \u0627\u0644\u062D\u0638\u0631 \u0639\u0646 <@${userId}>.`)] });
+    await replySuccess(message, `\u062A\u0645 \u0631\u0641\u0639 \u0627\u0644\u062D\u0638\u0631 \u0639\u0646 <@${userId}>.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0631\u0641\u0639 \u0627\u0644\u062D\u0638\u0631 \u2014 \u0642\u062F \u0644\u0627 \u064A\u0643\u0648\u0646 \u0645\u062D\u0638\u0648\u0631\u0627\u064B.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u0631\u0641\u0639 \u0627\u0644\u062D\u0638\u0631 \u2014 \u0642\u062F \u0644\u0627 \u064A\u0643\u0648\u0646 \u0645\u062D\u0638\u0648\u0631\u0627\u064B.");
   }
 });
 
 // src/bot/commands/moderation/unbanall.ts
-var import_discord15 = __toESM(require_src2(), 1);
+var import_discord16 = __toESM(require_src2(), 1);
 commands.set("unbanall", async (message) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord15.PermissionFlagsBits.BanMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord16.PermissionFlagsBits.BanMembers)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
-  const row = new import_discord15.ActionRowBuilder().addComponents(
-    new import_discord15.ButtonBuilder().setCustomId("unbanall_confirm").setLabel("\u2705 \u062A\u0623\u0643\u064A\u062F").setStyle(import_discord15.ButtonStyle.Danger),
-    new import_discord15.ButtonBuilder().setCustomId("unbanall_cancel").setLabel("\u274C \u0625\u0644\u063A\u0627\u0621").setStyle(import_discord15.ButtonStyle.Secondary)
+  const row = new import_discord16.ActionRowBuilder().addComponents(
+    new import_discord16.ButtonBuilder().setCustomId("unbanall_confirm").setLabel("\u2705 \u062A\u0623\u0643\u064A\u062F").setStyle(import_discord16.ButtonStyle.Danger),
+    new import_discord16.ButtonBuilder().setCustomId("unbanall_cancel").setLabel("\u274C \u0625\u0644\u063A\u0627\u0621").setStyle(import_discord16.ButtonStyle.Secondary)
   );
   const msg = await message.reply({ embeds: [warnEmbed(guildId2, "\u0647\u0644 \u0623\u0646\u062A \u0645\u062A\u0623\u0643\u062F \u0623\u0646\u0643 \u062A\u0631\u064A\u062F \u0631\u0641\u0639 \u0627\u0644\u062D\u0638\u0631 \u0639\u0646 **\u062C\u0645\u064A\u0639** \u0627\u0644\u0645\u062D\u0638\u0648\u0631\u064A\u0646\u061F")], components: [row] });
   try {
-    const interaction = await msg.awaitMessageComponent({ componentType: import_discord15.ComponentType.Button, time: 3e4, filter: (i) => i.user.id === message.author.id });
+    const interaction = await msg.awaitMessageComponent({ componentType: import_discord16.ComponentType.Button, time: 3e4, filter: (i) => i.user.id === message.author.id });
     if (interaction.customId === "unbanall_cancel") {
       await interaction.update({ embeds: [errorEmbed(guildId2, "\u062A\u0645 \u0627\u0644\u0625\u0644\u063A\u0627\u0621.")], components: [] });
       return;
@@ -118610,7 +118783,7 @@ commands.set("unbanall", async (message) => {
         { name: "\u0627\u0644\u0645\u0634\u0631\u0641", value: `${message.author.tag}`, inline: true },
         { name: "\u0639\u062F\u062F \u0627\u0644\u0645\u0641\u0643\u0648\u0643 \u062D\u0638\u0631\u0647\u0645", value: `${count}`, inline: true }
       ],
-      color: import_discord15.Colors.Green,
+      color: import_discord16.Colors.Green,
       timestamp: true
     })).catch(() => null);
     await msg.edit({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0631\u0641\u0639 \u0627\u0644\u062D\u0638\u0631 \u0639\u0646 **${count}** \u0634\u062E\u0635.`)] });
@@ -118624,7 +118797,7 @@ commands.set("allbans", async (message) => {
   const guildId2 = message.guild.id;
   try {
     const bans = await message.guild.bans.fetch();
-    if (!bans.size) return message.reply({ embeds: [createEmbed(guildId2, { title: "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0628\u0627\u0646\u0627\u062A", description: "\u0644\u0627 \u064A\u0648\u062C\u062F \u0645\u062D\u0638\u0648\u0631\u0648\u0646." })] });
+    if (!bans.size) return sendCustom(message, { title: "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0628\u0627\u0646\u0627\u062A", description: "\u0644\u0627 \u064A\u0648\u062C\u062F \u0645\u062D\u0638\u0648\u0631\u0648\u0646." });
     const modLog = getGuildModLog(guildId2);
     const lines = [...bans.values()].map((ban) => {
       const record = modLog.bans.find((b) => b.userId === ban.user.id);
@@ -118635,22 +118808,22 @@ commands.set("allbans", async (message) => {
     const chunkSize = 20;
     for (let i = 0; i < lines.length; i += chunkSize) {
       const chunk = lines.slice(i, i + chunkSize);
-      await message.channel.send({ embeds: [createEmbed(guildId2, {
+      await sendCustom(message, {
         title: i === 0 ? `\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0628\u0627\u0646\u0627\u062A (${bans.size})` : "\u062A\u0627\u0628\u0639...",
         description: chunk.join("\n")
-      })] });
+      });
     }
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u062C\u0644\u0628 \u0627\u0644\u0628\u0627\u0646\u0627\u062A.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u062C\u0644\u0628 \u0627\u0644\u0628\u0627\u0646\u0627\u062A.");
   }
 });
 
 // src/bot/commands/moderation/kick.ts
-var import_discord16 = __toESM(require_src2(), 1);
+var import_discord17 = __toESM(require_src2(), 1);
 commands.set("kick", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord16.PermissionFlagsBits.KickMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u0637\u0631\u062F.")] });
+  if (!message.member.permissions.has(import_discord17.PermissionFlagsBits.KickMembers)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u0637\u0631\u062F.");
   }
   let target = message.mentions.members?.first();
   if (!target) {
@@ -118658,9 +118831,9 @@ commands.set("kick", async (message, args) => {
     if (replied) target = await getMember(message.guild, replied.author.id);
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   if (!canModerate(message.member, target)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0627 \u062A\u0633\u062A\u0637\u064A\u0639 \u0637\u0631\u062F \u0647\u0630\u0627 \u0627\u0644\u0639\u0636\u0648 \u2014 \u0631\u062A\u0628\u062A\u0647 \u0623\u0639\u0644\u0649.")] });
+    return replyError(message, "\u0644\u0627 \u062A\u0633\u062A\u0637\u064A\u0639 \u0637\u0631\u062F \u0647\u0630\u0627 \u0627\u0644\u0639\u0636\u0648 \u2014 \u0631\u062A\u0628\u062A\u0647 \u0623\u0639\u0644\u0649.");
   }
   const argStart = message.mentions.members?.first() ? 1 : args[0] ? 1 : 0;
   const reason = args.slice(argStart).join(" ") || "\u0644\u0645 \u064A\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0633\u0628\u0628";
@@ -118688,22 +118861,22 @@ commands.set("kick", async (message, args) => {
         { name: "\u0627\u0644\u0633\u0628\u0628", value: reason, inline: false }
       ],
       thumbnail: target.user.displayAvatarURL({ size: 64 }),
-      color: import_discord16.Colors.Orange,
+      color: import_discord17.Colors.Orange,
       timestamp: true
     })).catch(() => null);
-    await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0637\u0631\u062F **${target.user.username}**
-\u0627\u0644\u0633\u0628\u0628: ${reason}`)] });
+    await replySuccess(message, `\u062A\u0645 \u0637\u0631\u062F **${target.user.username}**
+\u0627\u0644\u0633\u0628\u0628: ${reason}`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0627\u0644\u0637\u0631\u062F.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u0627\u0644\u0637\u0631\u062F.");
   }
 });
 
 // src/bot/commands/moderation/timeout.ts
-var import_discord17 = __toESM(require_src2(), 1);
+var import_discord18 = __toESM(require_src2(), 1);
 commands.set("timeout", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord17.PermissionFlagsBits.ModerateMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord18.PermissionFlagsBits.ModerateMembers)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let target = message.mentions.members?.first();
   if (!target) {
@@ -118711,15 +118884,15 @@ commands.set("timeout", async (message, args) => {
     if (replied) target = await getMember(message.guild, replied.author.id);
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   if (!canModerate(message.member, target)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0627 \u062A\u0633\u062A\u0637\u064A\u0639 \u062A\u0646\u0641\u064A\u0630 \u0647\u0630\u0627 \u0627\u0644\u0625\u062C\u0631\u0627\u0621.")] });
+    return replyError(message, "\u0644\u0627 \u062A\u0633\u062A\u0637\u064A\u0639 \u062A\u0646\u0641\u064A\u0630 \u0647\u0630\u0627 \u0627\u0644\u0625\u062C\u0631\u0627\u0621.");
   }
   const argStart = message.mentions.members?.first() ? 1 : args[0] ? 1 : 0;
   const durationStr = args[argStart];
-  if (!durationStr) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0645\u062F\u0629 (\u0645\u062B\u0627\u0644: 10m\u060C 1h\u060C 1d).")] });
+  if (!durationStr) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0645\u062F\u0629 (\u0645\u062B\u0627\u0644: 10m\u060C 1h\u060C 1d).");
   const durationMs = parseDuration(durationStr);
-  if (!durationMs) return message.reply({ embeds: [errorEmbed(guildId2, "\u0645\u062F\u0629 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D\u0629.")] });
+  if (!durationMs) return replyError(message, "\u0645\u062F\u0629 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D\u0629.");
   const reason = args.slice(argStart + 1).join(" ") || "\u0644\u0645 \u064A\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0633\u0628\u0628";
   const attachments = [...message.attachments.values()].map((a) => a.url);
   try {
@@ -118738,22 +118911,22 @@ commands.set("timeout", async (message, args) => {
         { name: "\u0627\u0644\u0633\u0628\u0628", value: reason, inline: false }
       ],
       thumbnail: target.user.displayAvatarURL({ size: 64 }),
-      color: import_discord17.Colors.Yellow,
+      color: import_discord18.Colors.Yellow,
       timestamp: true
     })).catch(() => null);
-    await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0639\u0637\u0627\u0621 **${target.user.username}** \u062A\u0627\u064A\u0645 \u0627\u0648\u062A \u0644\u0645\u062F\u0629 **${formatDuration(durationMs)}**
-\u0627\u0644\u0633\u0628\u0628: ${reason}`)] });
+    await replySuccess(message, `\u062A\u0645 \u0625\u0639\u0637\u0627\u0621 **${target.user.username}** \u062A\u0627\u064A\u0645 \u0627\u0648\u062A \u0644\u0645\u062F\u0629 **${formatDuration(durationMs)}**
+\u0627\u0644\u0633\u0628\u0628: ${reason}`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0627\u0644\u062A\u0646\u0641\u064A\u0630.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u0627\u0644\u062A\u0646\u0641\u064A\u0630.");
   }
 });
 
 // src/bot/commands/moderation/untimeout.ts
-var import_discord18 = __toESM(require_src2(), 1);
+var import_discord19 = __toESM(require_src2(), 1);
 commands.set("untimeout", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord18.PermissionFlagsBits.ModerateMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord19.PermissionFlagsBits.ModerateMembers)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let target = message.mentions.members?.first();
   if (!target) {
@@ -118761,7 +118934,7 @@ commands.set("untimeout", async (message, args) => {
     if (replied) target = await getMember(message.guild, replied.author.id);
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   try {
     await target.timeout(null);
     logToChannel(guildId2, "time-out", createEmbed(guildId2, {
@@ -118771,17 +118944,17 @@ commands.set("untimeout", async (message, args) => {
         { name: "\u0627\u0644\u0645\u0634\u0631\u0641", value: `${message.author.tag}`, inline: true }
       ],
       thumbnail: target.user.displayAvatarURL({ size: 64 }),
-      color: import_discord18.Colors.Green,
+      color: import_discord19.Colors.Green,
       timestamp: true
     })).catch(() => null);
-    await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0631\u0641\u0639 \u0627\u0644\u062A\u0627\u064A\u0645 \u0627\u0648\u062A \u0639\u0646 **${target.user.username}**.`)] });
+    await replySuccess(message, `\u062A\u0645 \u0631\u0641\u0639 \u0627\u0644\u062A\u0627\u064A\u0645 \u0627\u0648\u062A \u0639\u0646 **${target.user.username}**.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0631\u0641\u0639 \u0627\u0644\u062A\u0627\u064A\u0645 \u0627\u0648\u062A.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u0631\u0641\u0639 \u0627\u0644\u062A\u0627\u064A\u0645 \u0627\u0648\u062A.");
   }
 });
 
 // src/bot/commands/moderation/mute.ts
-var import_discord19 = __toESM(require_src2(), 1);
+var import_discord20 = __toESM(require_src2(), 1);
 
 // src/bot/commands/moderation/_shared.ts
 var muteTimers = /* @__PURE__ */ new Map();
@@ -118855,8 +119028,8 @@ async function setupMuteTimers() {
 // src/bot/commands/moderation/mute.ts
 commands.set("mute", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord19.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord20.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let target = message.mentions.members?.first();
   if (!target) {
@@ -118864,12 +119037,12 @@ commands.set("mute", async (message, args) => {
     if (replied) target = await getMember(message.guild, replied.author.id);
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
-  if (!canModerate(message.member, target)) return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0627 \u062A\u0633\u062A\u0637\u064A\u0639 \u062A\u0646\u0641\u064A\u0630 \u0647\u0630\u0627 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
+  if (!canModerate(message.member, target)) return replyError(message, "\u0644\u0627 \u062A\u0633\u062A\u0637\u064A\u0639 \u062A\u0646\u0641\u064A\u0630 \u0647\u0630\u0627 \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0639\u0636\u0648.");
   const gd = getGuildData(guildId2);
-  if (!gd.muteRoleId) return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0645 \u064A\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u0645\u064A\u0648\u062A. \u0627\u0633\u062A\u062E\u062F\u0645 muterole.")] });
+  if (!gd.muteRoleId) return replyError(message, "\u0644\u0645 \u064A\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u0645\u064A\u0648\u062A. \u0627\u0633\u062A\u062E\u062F\u0645 muterole.");
   const muteRole = message.guild.roles.cache.get(gd.muteRoleId);
-  if (!muteRole) return message.reply({ embeds: [errorEmbed(guildId2, "\u0631\u062A\u0628\u0629 \u0627\u0644\u0645\u064A\u0648\u062A \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!muteRole) return replyError(message, "\u0631\u062A\u0628\u0629 \u0627\u0644\u0645\u064A\u0648\u062A \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   const argStart = message.mentions.members?.first() ? 1 : args[0] ? 1 : 0;
   const durationStr = args[argStart];
   const durationMs = durationStr ? parseDuration(durationStr) : null;
@@ -118899,7 +119072,7 @@ commands.set("mute", async (message, args) => {
       { name: "\u0627\u0644\u0633\u0628\u0628", value: reason, inline: false }
     ],
     thumbnail: target.user.displayAvatarURL({ size: 64 }),
-    color: import_discord19.Colors.Grey,
+    color: import_discord20.Colors.Grey,
     timestamp: true
   });
   if (gd.muteLogChannelId) {
@@ -118907,16 +119080,16 @@ commands.set("mute", async (message, args) => {
     if (logCh?.isTextBased()) await logCh.send({ embeds: [logEmbed] }).catch(() => null);
   }
   logToChannel(guildId2, "mutes", logEmbed).catch(() => null);
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0645\u064A\u0648\u062A **${target.user.username}**${durationMs ? ` \u0644\u0645\u062F\u0629 ${formatDuration(durationMs)}` : ""}
-\u0627\u0644\u0633\u0628\u0628: ${reason}`)] });
+  await replySuccess(message, `\u062A\u0645 \u0645\u064A\u0648\u062A **${target.user.username}**${durationMs ? ` \u0644\u0645\u062F\u0629 ${formatDuration(durationMs)}` : ""}
+\u0627\u0644\u0633\u0628\u0628: ${reason}`);
 });
 
 // src/bot/commands/moderation/unmute.ts
-var import_discord20 = __toESM(require_src2(), 1);
+var import_discord21 = __toESM(require_src2(), 1);
 commands.set("unmute", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord20.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord21.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let target = message.mentions.members?.first();
   if (!target) {
@@ -118924,11 +119097,11 @@ commands.set("unmute", async (message, args) => {
     if (replied) target = await getMember(message.guild, replied.author.id);
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   const gd = getGuildData(guildId2);
-  if (!gd.muteRoleId) return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0645 \u064A\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u0645\u064A\u0648\u062A.")] });
+  if (!gd.muteRoleId) return replyError(message, "\u0644\u0645 \u064A\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u0645\u064A\u0648\u062A.");
   const muteRole = message.guild.roles.cache.get(gd.muteRoleId);
-  if (!muteRole) return message.reply({ embeds: [errorEmbed(guildId2, "\u0631\u062A\u0628\u0629 \u0627\u0644\u0645\u064A\u0648\u062A \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!muteRole) return replyError(message, "\u0631\u062A\u0628\u0629 \u0627\u0644\u0645\u064A\u0648\u062A \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   await target.roles.remove(muteRole);
   const timer = muteTimers.get(`${guildId2}:${target.id}`);
   if (timer) {
@@ -118946,18 +119119,18 @@ commands.set("unmute", async (message, args) => {
       { name: "\u0627\u0644\u0645\u0634\u0631\u0641", value: `${message.author.tag}`, inline: true }
     ],
     thumbnail: target.user.displayAvatarURL({ size: 64 }),
-    color: import_discord20.Colors.Green,
+    color: import_discord21.Colors.Green,
     timestamp: true
   })).catch(() => null);
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0631\u0641\u0639 \u0627\u0644\u0645\u064A\u0648\u062A \u0639\u0646 **${target.user.username}**.`)] });
+  await replySuccess(message, `\u062A\u0645 \u0631\u0641\u0639 \u0627\u0644\u0645\u064A\u0648\u062A \u0639\u0646 **${target.user.username}**.`);
 });
 
 // src/bot/commands/moderation/vmute.ts
-var import_discord21 = __toESM(require_src2(), 1);
+var import_discord22 = __toESM(require_src2(), 1);
 commands.set("vmute", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord21.PermissionFlagsBits.MuteMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord22.PermissionFlagsBits.MuteMembers)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let target = message.mentions.members?.first();
   if (!target) {
@@ -118965,8 +119138,8 @@ commands.set("vmute", async (message, args) => {
     if (replied) target = await getMember(message.guild, replied.author.id);
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
-  if (!target.voice.channel) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0639\u0636\u0648 \u0644\u064A\u0633 \u0641\u064A \u0631\u0648\u0645 \u0635\u0648\u062A\u064A.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
+  if (!target.voice.channel) return replyError(message, "\u0627\u0644\u0639\u0636\u0648 \u0644\u064A\u0633 \u0641\u064A \u0631\u0648\u0645 \u0635\u0648\u062A\u064A.");
   await target.voice.setMute(true, "vmute");
   logToChannel(guildId2, "voice", createEmbed(guildId2, {
     title: "\u{1F507} \u0645\u064A\u0648\u062A \u0635\u0648\u062A\u064A",
@@ -118975,18 +119148,18 @@ commands.set("vmute", async (message, args) => {
       { name: "\u0627\u0644\u0645\u0634\u0631\u0641", value: `${message.author.tag}`, inline: true },
       { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${target.voice.channel.id}>`, inline: true }
     ],
-    color: import_discord21.Colors.Grey,
+    color: import_discord22.Colors.Grey,
     timestamp: true
   })).catch(() => null);
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0643\u062A\u0645 **${target.user.username}** \u0635\u0648\u062A\u064A\u0627\u064B.`)] });
+  await replySuccess(message, `\u062A\u0645 \u0643\u062A\u0645 **${target.user.username}** \u0635\u0648\u062A\u064A\u0627\u064B.`);
 });
 
 // src/bot/commands/moderation/vunmute.ts
-var import_discord22 = __toESM(require_src2(), 1);
+var import_discord23 = __toESM(require_src2(), 1);
 commands.set("vunmute", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord22.PermissionFlagsBits.MuteMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord23.PermissionFlagsBits.MuteMembers)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let target = message.mentions.members?.first();
   if (!target) {
@@ -118994,8 +119167,8 @@ commands.set("vunmute", async (message, args) => {
     if (replied) target = await getMember(message.guild, replied.author.id);
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
-  if (!target.voice.channel) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0639\u0636\u0648 \u0644\u064A\u0633 \u0641\u064A \u0631\u0648\u0645 \u0635\u0648\u062A\u064A.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
+  if (!target.voice.channel) return replyError(message, "\u0627\u0644\u0639\u0636\u0648 \u0644\u064A\u0633 \u0641\u064A \u0631\u0648\u0645 \u0635\u0648\u062A\u064A.");
   await target.voice.setMute(false);
   logToChannel(guildId2, "voice", createEmbed(guildId2, {
     title: "\u{1F50A} \u0641\u0643 \u0627\u0644\u0645\u064A\u0648\u062A \u0627\u0644\u0635\u0648\u062A\u064A",
@@ -119004,18 +119177,18 @@ commands.set("vunmute", async (message, args) => {
       { name: "\u0627\u0644\u0645\u0634\u0631\u0641", value: `${message.author.tag}`, inline: true },
       { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${target.voice.channel.id}>`, inline: true }
     ],
-    color: import_discord22.Colors.Green,
+    color: import_discord23.Colors.Green,
     timestamp: true
   })).catch(() => null);
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0641\u0643 \u0643\u062A\u0645 **${target.user.username}** \u0635\u0648\u062A\u064A\u0627\u064B.`)] });
+  await replySuccess(message, `\u062A\u0645 \u0641\u0643 \u0643\u062A\u0645 **${target.user.username}** \u0635\u0648\u062A\u064A\u0627\u064B.`);
 });
 
 // src/bot/commands/moderation/warn.ts
-var import_discord23 = __toESM(require_src2(), 1);
+var import_discord24 = __toESM(require_src2(), 1);
 commands.set("warn", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord23.PermissionFlagsBits.ModerateMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord24.PermissionFlagsBits.ModerateMembers)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let target = message.mentions.members?.first();
   if (!target) {
@@ -119023,7 +119196,7 @@ commands.set("warn", async (message, args) => {
     if (replied) target = await getMember(message.guild, replied.author.id);
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   const argStart = message.mentions.members?.first() ? 1 : args[0] ? 1 : 0;
   const reason = args.slice(argStart).join(" ") || "\u0644\u0645 \u064A\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0633\u0628\u0628";
   const attachments = [...message.attachments.values()].map((a) => a.url);
@@ -119042,34 +119215,33 @@ commands.set("warn", async (message, args) => {
       { name: "\u0627\u0644\u0633\u0628\u0628", value: reason, inline: false }
     ],
     thumbnail: target.user.displayAvatarURL({ size: 64 }),
-    color: import_discord23.Colors.Yellow,
+    color: import_discord24.Colors.Yellow,
     timestamp: true
   })).catch(() => null);
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u0630\u064A\u0631 **${target.user.username}** (\u062A\u062D\u0630\u064A\u0631 \u0631\u0642\u0645 ${warnCount})
-\u0627\u0644\u0633\u0628\u0628: ${reason}`)] });
+  await replySuccess(message, `\u062A\u0645 \u062A\u062D\u0630\u064A\u0631 **${target.user.username}** (\u062A\u062D\u0630\u064A\u0631 \u0631\u0642\u0645 ${warnCount})
+\u0627\u0644\u0633\u0628\u0628: ${reason}`);
 });
 
 // src/bot/commands/moderation/removewarn.ts
-var import_discord24 = __toESM(require_src2(), 1);
+var import_discord25 = __toESM(require_src2(), 1);
 commands.set("removewarn", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord24.PermissionFlagsBits.ModerateMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord25.PermissionFlagsBits.ModerateMembers)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const warnId = args[0];
-  if (!warnId) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0645\u0639\u0631\u0641 \u0627\u0644\u062A\u062D\u0630\u064A\u0631.")] });
+  if (!warnId) return replyError(message, "\u062D\u062F\u062F \u0645\u0639\u0631\u0641 \u0627\u0644\u062A\u062D\u0630\u064A\u0631.");
   const modLog = getGuildModLog(guildId2);
   const idx = modLog.warnings.findIndex((w) => w.id === warnId);
-  if (idx === -1) return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0644\u062A\u062D\u0630\u064A\u0631.")] });
+  if (idx === -1) return replyError(message, "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0644\u062A\u062D\u0630\u064A\u0631.");
   const warn = modLog.warnings[idx];
   modLog.warnings.splice(idx, 1);
   saveGuildModLog(guildId2, modLog);
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062D\u0630\u0641 \u062A\u062D\u0630\u064A\u0631 **${warn.username}** (${warnId}).`)] });
+  await replySuccess(message, `\u062A\u0645 \u062D\u0630\u0641 \u062A\u062D\u0630\u064A\u0631 **${warn.username}** (${warnId}).`);
 });
 
 // src/bot/commands/moderation/warn-list.ts
 commands.set("warn-list", async (message, args) => {
-  const guildId2 = message.guild.id;
   let target = message.mentions.members?.first();
   if (!target) {
     const replied = await fetchRepliedMessage(message);
@@ -119077,18 +119249,19 @@ commands.set("warn-list", async (message, args) => {
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
   if (!target) target = message.member;
+  const guildId2 = message.guild.id;
   const modLog = getGuildModLog(guildId2);
   const warns = modLog.warnings.filter((w) => w.userId === target.id);
   if (!warns.length) {
-    return message.reply({ embeds: [createEmbed(guildId2, { title: `\u062A\u062D\u0630\u064A\u0631\u0627\u062A ${target.user.username}`, description: "\u0644\u0627 \u062A\u0648\u062C\u062F \u062A\u062D\u0630\u064A\u0631\u0627\u062A." })] });
+    return replyCustom(message, { title: `\u062A\u062D\u0630\u064A\u0631\u0627\u062A ${target.user.username}`, description: "\u0644\u0627 \u062A\u0648\u062C\u062F \u062A\u062D\u0630\u064A\u0631\u0627\u062A." });
   }
   const lines = warns.map((w, i) => `**${i + 1}.** \`${w.id}\` \u2014 ${w.reason}
    \u2514 \u0628\u0648\u0627\u0633\u0637\u0629: ${w.moderatorName} | ${new Date(w.timestamp).toLocaleDateString("ar-SA")}`).join("\n\n");
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: `\u062A\u062D\u0630\u064A\u0631\u0627\u062A ${target.user.username} (${warns.length})`,
     description: lines.slice(0, 4e3),
     thumbnail: target.user.displayAvatarURL({ size: 128 })
-  })] });
+  });
 });
 
 // src/bot/commands/moderation/allwarnings.ts
@@ -119097,7 +119270,7 @@ commands.set("allwarnings", async (message) => {
   const modLog = getGuildModLog(guildId2);
   const warns = modLog.warnings;
   if (!warns.length) {
-    return message.reply({ embeds: [createEmbed(guildId2, { title: "\u0643\u0644 \u0627\u0644\u062A\u062D\u0630\u064A\u0631\u0627\u062A", description: "\u0644\u0627 \u062A\u0648\u062C\u062F \u062A\u062D\u0630\u064A\u0631\u0627\u062A." })] });
+    return replyCustom(message, { title: "\u0643\u0644 \u0627\u0644\u062A\u062D\u0630\u064A\u0631\u0627\u062A", description: "\u0644\u0627 \u062A\u0648\u062C\u062F \u062A\u062D\u0630\u064A\u0631\u0627\u062A." });
   }
   const byUser = {};
   for (const w of warns) {
@@ -119106,24 +119279,24 @@ commands.set("allwarnings", async (message) => {
   }
   const sorted = Object.entries(byUser).sort((a, b) => b[1].count - a[1].count);
   const lines = sorted.map(([id, d]) => `<@${id}> **${d.username}** \u2014 ${d.count} \u062A\u062D\u0630\u064A\u0631`).join("\n");
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: `\u0643\u0644 \u0627\u0644\u062A\u062D\u0630\u064A\u0631\u0627\u062A (${warns.length} \u0625\u062C\u0645\u0627\u0644\u064A)`,
     description: lines.slice(0, 4e3)
-  })] });
+  });
 });
 
 // src/bot/commands/moderation/clear.ts
-var import_discord25 = __toESM(require_src2(), 1);
+var import_discord26 = __toESM(require_src2(), 1);
 commands.set("clear", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord25.PermissionFlagsBits.ManageMessages)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord26.PermissionFlagsBits.ManageMessages)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const targetMember = message.mentions.members?.first();
   const numArg = targetMember ? args[1] : args[0];
   const amount = parseInt(numArg ?? "10");
   if (isNaN(amount) || amount < 1 || amount > 100) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0643\u062A\u0628 \u0639\u062F\u062F\u0627\u064B \u0628\u064A\u0646 1 \u0648 100.")] });
+    return replyError(message, "\u0627\u0643\u062A\u0628 \u0639\u062F\u062F\u0627\u064B \u0628\u064A\u0646 1 \u0648 100.");
   }
   try {
     await message.delete().catch(() => null);
@@ -119133,14 +119306,14 @@ commands.set("clear", async (message, args) => {
       const toDelete = msgs.filter((m) => m.author.id === targetMember.id && Date.now() - m.createdTimestamp < 14 * 24 * 60 * 60 * 1e3).first(amount);
       const deleted = await message.channel.bulkDelete(toDelete, true);
       deletedCount = deleted.size;
-      const notice = await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062D\u0630\u0641 **${deletedCount}** \u0631\u0633\u0627\u0644\u0629 \u0644\u0640 **${targetMember.user.username}**.`)] });
+      const notice = await sendSuccess(message, `\u062A\u0645 \u062D\u0630\u0641 **${deletedCount}** \u0631\u0633\u0627\u0644\u0629 \u0644\u0640 **${targetMember.user.username}**.`);
       setTimeout(() => notice.delete().catch(() => null), 5e3);
     } else {
       const msgs = await message.channel.messages.fetch({ limit: amount });
       const filtered = msgs.filter((m) => Date.now() - m.createdTimestamp < 14 * 24 * 60 * 60 * 1e3);
       const deleted = await message.channel.bulkDelete(filtered, true);
       deletedCount = deleted.size;
-      const notice = await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062D\u0630\u0641 **${deletedCount}** \u0631\u0633\u0627\u0644\u0629.`)] });
+      const notice = await sendSuccess(message, `\u062A\u0645 \u062D\u0630\u0641 **${deletedCount}** \u0631\u0633\u0627\u0644\u0629.`);
       setTimeout(() => notice.delete().catch(() => null), 5e3);
     }
     logToChannel(guildId2, "clear", createEmbed(guildId2, {
@@ -119151,20 +119324,20 @@ commands.set("clear", async (message, args) => {
         { name: "\u0639\u062F\u062F \u0627\u0644\u0645\u062D\u0630\u0648\u0641\u0627\u062A", value: `${deletedCount}`, inline: true },
         ...targetMember ? [{ name: "\u062E\u0627\u0635 \u0628\u0640", value: `${targetMember.user.tag}`, inline: true }] : []
       ],
-      color: import_discord25.Colors.Blurple,
+      color: import_discord26.Colors.Blurple,
       timestamp: true
     })).catch(() => null);
   } catch {
-    await message.channel.send({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u062D\u0630\u0641 \u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u2014 \u0642\u062F \u062A\u0643\u0648\u0646 \u0623\u0642\u062F\u0645 \u0645\u0646 14 \u064A\u0648\u0645.")] });
+    await sendError(message, "\u0641\u0634\u0644 \u062D\u0630\u0641 \u0627\u0644\u0631\u0633\u0627\u0626\u0644 \u2014 \u0642\u062F \u062A\u0643\u0648\u0646 \u0623\u0642\u062F\u0645 \u0645\u0646 14 \u064A\u0648\u0645.");
   }
 });
 
 // src/bot/commands/moderation/prison.ts
-var import_discord26 = __toESM(require_src2(), 1);
+var import_discord27 = __toESM(require_src2(), 1);
 commands.set("prison", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord26.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord27.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let target = message.mentions.members?.first();
   if (!target) {
@@ -119172,7 +119345,7 @@ commands.set("prison", async (message, args) => {
     if (replied) target = await getMember(message.guild, replied.author.id);
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   let gd = getGuildData(guildId2);
   let prisonRole = gd.prisonRoleId ? message.guild.roles.cache.get(gd.prisonRoleId) : null;
   if (!prisonRole) {
@@ -119207,7 +119380,7 @@ commands.set("prison", async (message, args) => {
       { name: "\u0627\u0644\u0633\u0628\u0628", value: reason, inline: false }
     ],
     thumbnail: target.user.displayAvatarURL({ size: 64 }),
-    color: import_discord26.Colors.Grey,
+    color: import_discord27.Colors.Grey,
     timestamp: true
   });
   if (gd.prisonLogChannelId) {
@@ -119219,15 +119392,15 @@ commands.set("prison", async (message, args) => {
     const timer = setTimeout(() => releasePrison(guildId2, target.id).catch(() => null), durationMs);
     prisonTimers.set(`${guildId2}:${target.id}`, timer);
   }
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0633\u062C\u0646 **${target.user.username}** \u2014 ${reason}${durationMs ? ` \u0644\u0645\u062F\u0629 ${formatDuration(durationMs)}` : " \u062D\u062A\u0649 \u0627\u0644\u0631\u0641\u0639 \u0627\u0644\u064A\u062F\u0648\u064A"}`)] });
+  await sendSuccess(message, `\u062A\u0645 \u0633\u062C\u0646 **${target.user.username}** \u2014 ${reason}${durationMs ? ` \u0644\u0645\u062F\u0629 ${formatDuration(durationMs)}` : " \u062D\u062A\u0649 \u0627\u0644\u0631\u0641\u0639 \u0627\u0644\u064A\u062F\u0648\u064A"}`);
 });
 
 // src/bot/commands/moderation/unprison.ts
-var import_discord27 = __toESM(require_src2(), 1);
+var import_discord28 = __toESM(require_src2(), 1);
 commands.set("unprison", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord27.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord28.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let target = message.mentions.members?.first();
   if (!target) {
@@ -119235,7 +119408,7 @@ commands.set("unprison", async (message, args) => {
     if (replied) target = await getMember(message.guild, replied.author.id);
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   await releasePrison(guildId2, target.id);
   logToChannel(guildId2, "jail-log", createEmbed(guildId2, {
     title: "\u{1F513} \u0625\u062E\u0644\u0627\u0621 \u0633\u0631\u0627\u062D \u0639\u0636\u0648",
@@ -119244,10 +119417,10 @@ commands.set("unprison", async (message, args) => {
       { name: "\u0627\u0644\u0645\u0634\u0631\u0641", value: `${message.author.tag}`, inline: true }
     ],
     thumbnail: target.user.displayAvatarURL({ size: 64 }),
-    color: import_discord27.Colors.Green,
+    color: import_discord28.Colors.Green,
     timestamp: true
   })).catch(() => null);
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u062E\u0644\u0627\u0621 \u0633\u0631\u0627\u062D **${target.user.username}**.`)] });
+  await sendSuccess(message, `\u062A\u0645 \u0625\u062E\u0644\u0627\u0621 \u0633\u0631\u0627\u062D **${target.user.username}**.`);
 });
 
 // src/bot/commands/moderation/myprison.ts
@@ -119256,7 +119429,7 @@ commands.set("myprison", async (message, args) => {
   const userId = message.mentions.users.first()?.id ?? args[0]?.replace(/[<@!>]/g, "") ?? message.author.id;
   const userData = getUserData(userId);
   if (!userData.prisonGuildId || userData.prisonGuildId !== guildId2) {
-    return message.reply({ embeds: [infoEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0639\u0636\u0648 \u0644\u064A\u0633 \u0645\u0633\u062C\u0648\u0646\u0627\u064B.")] });
+    return replyInfo(message, "\u0647\u0630\u0627 \u0627\u0644\u0639\u0636\u0648 \u0644\u064A\u0633 \u0645\u0633\u062C\u0648\u0646\u0627\u064B.");
   }
   const target = await getMember(message.guild, userId);
   const savedRoleNames = userData.savedRoles?.map((id) => message.guild.roles.cache.get(id)?.name ?? id).join(", ") || "\u0644\u0627 \u064A\u0648\u062C\u062F";
@@ -119271,7 +119444,7 @@ commands.set("myprison", async (message, args) => {
     if (h < 24) return `${h} \u0633\u0627\u0639\u0629`;
     return `${Math.floor(h / 24)} \u064A\u0648\u0645`;
   })() : "\u062D\u062A\u0649 \u0627\u0644\u0631\u0641\u0639 \u0627\u0644\u064A\u062F\u0648\u064A";
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: `\u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0633\u062C\u0646 ${target?.user.username ?? userId}`,
     thumbnail: target?.user.displayAvatarURL({ size: 128 }),
     fields: [
@@ -119280,44 +119453,44 @@ commands.set("myprison", async (message, args) => {
       { name: "\u0627\u0644\u0631\u062A\u0628 \u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0629", value: savedRoleNames, inline: false }
     ],
     color: 8421504
-  })] });
+  });
 });
 
 // src/bot/commands/channels/say.ts
-var import_discord28 = __toESM(require_src2(), 1);
+var import_discord29 = __toESM(require_src2(), 1);
 commands.set("say", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord28.PermissionFlagsBits.ManageMessages)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord29.PermissionFlagsBits.ManageMessages)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const text = args.join(" ");
-  if (!text) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0643\u062A\u0628 \u0627\u0644\u0646\u0635.")] });
+  if (!text) return replyError(message, "\u0627\u0643\u062A\u0628 \u0627\u0644\u0646\u0635.");
   await message.delete().catch(() => null);
   await message.channel.send(text);
 });
 
 // src/bot/commands/channels/send.ts
-var import_discord29 = __toESM(require_src2(), 1);
+var import_discord30 = __toESM(require_src2(), 1);
 commands.set("send", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord29.PermissionFlagsBits.ManageMessages)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord30.PermissionFlagsBits.ManageMessages)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const channelArg = args[0];
   const text = args.slice(1).join(" ");
-  if (!channelArg || !text) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: send #\u0642\u0646\u0627\u0629 \u0627\u0644\u0646\u0635")] });
+  if (!channelArg || !text) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: send #\u0642\u0646\u0627\u0629 \u0627\u0644\u0646\u0635");
   const ch = await getChannel(message.guild, channelArg);
-  if (!ch) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!ch) return replyError(message, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   await ch.send(text);
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0625\u0644\u0649 <#${ch.id}>.`)] });
+  await replySuccess(message, `\u062A\u0645 \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0625\u0644\u0649 <#${ch.id}>.`);
 });
 
 // src/bot/commands/channels/setnick.ts
-var import_discord30 = __toESM(require_src2(), 1);
+var import_discord31 = __toESM(require_src2(), 1);
 commands.set("setnick", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord30.PermissionFlagsBits.ManageNicknames)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord31.PermissionFlagsBits.ManageNicknames)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let target = message.mentions.members?.first();
   if (!target) {
@@ -119325,23 +119498,23 @@ commands.set("setnick", async (message, args) => {
     if (replied) target = await getMember(message.guild, replied.author.id);
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   const argStart = message.mentions.members?.first() ? 1 : args[0] ? 1 : 0;
   const nick = args.slice(argStart).join(" ") || null;
   try {
     await target.setNickname(nick);
-    await message.reply({ embeds: [successEmbed(guildId2, nick ? `\u062A\u0645 \u062A\u063A\u064A\u064A\u0631 \u0646\u064A\u0643 **${target.user.username}** \u0625\u0644\u0649 **${nick}**.` : `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0646\u064A\u0643 **${target.user.username}**.`)] });
+    await replySuccess(message, nick ? `\u062A\u0645 \u062A\u063A\u064A\u064A\u0631 \u0646\u064A\u0643 **${target.user.username}** \u0625\u0644\u0649 **${nick}**.` : `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0646\u064A\u0643 **${target.user.username}**.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0646\u064A\u0643.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0646\u064A\u0643.");
   }
 });
 
 // src/bot/commands/channels/move.ts
-var import_discord31 = __toESM(require_src2(), 1);
+var import_discord32 = __toESM(require_src2(), 1);
 commands.set("move", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord31.PermissionFlagsBits.MoveMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord32.PermissionFlagsBits.MoveMembers)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let target = message.mentions.members?.first();
   if (!target) {
@@ -119350,50 +119523,50 @@ commands.set("move", async (message, args) => {
   }
   const argStart = message.mentions.members?.first() ? 1 : 0;
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
-  if (!target.voice.channel) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0639\u0636\u0648 \u0644\u064A\u0633 \u0641\u064A \u0631\u0648\u0645 \u0635\u0648\u062A\u064A.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
+  if (!target.voice.channel) return replyError(message, "\u0627\u0644\u0639\u0636\u0648 \u0644\u064A\u0633 \u0641\u064A \u0631\u0648\u0645 \u0635\u0648\u062A\u064A.");
   const channelArg = args[argStart] || args[1];
-  if (!channelArg) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0631\u0648\u0645 \u0627\u0644\u0635\u0648\u062A\u064A.")] });
+  if (!channelArg) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0631\u0648\u0645 \u0627\u0644\u0635\u0648\u062A\u064A.");
   const cleaned = channelArg.replace(/[<#>]/g, "");
-  const vc = message.guild.channels.cache.get(cleaned) ?? message.guild.channels.cache.find((c) => c.name.toLowerCase() === channelArg.toLowerCase() && c.type === import_discord31.ChannelType.GuildVoice);
-  if (!vc || vc.type !== import_discord31.ChannelType.GuildVoice && vc.type !== import_discord31.ChannelType.GuildStageVoice) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0631\u0648\u0645 \u0627\u0644\u0635\u0648\u062A\u064A \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.")] });
+  const vc = message.guild.channels.cache.get(cleaned) ?? message.guild.channels.cache.find((c) => c.name.toLowerCase() === channelArg.toLowerCase() && c.type === import_discord32.ChannelType.GuildVoice);
+  if (!vc || vc.type !== import_discord32.ChannelType.GuildVoice && vc.type !== import_discord32.ChannelType.GuildStageVoice) {
+    return replyError(message, "\u0627\u0644\u0631\u0648\u0645 \u0627\u0644\u0635\u0648\u062A\u064A \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
   }
   try {
     await target.voice.setChannel(vc);
-    await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0646\u0642\u0644 **${target.user.username}** \u0625\u0644\u0649 **${vc.name}**.`)] });
+    await replySuccess(message, `\u062A\u0645 \u0646\u0642\u0644 **${target.user.username}** \u0625\u0644\u0649 **${vc.name}**.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0627\u0644\u0646\u0642\u0644.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u0627\u0644\u0646\u0642\u0644.");
   }
 });
 
 // src/bot/commands/channels/moveme.ts
-var import_discord32 = __toESM(require_src2(), 1);
+var import_discord33 = __toESM(require_src2(), 1);
 commands.set("moveme", async (message, args) => {
   const guildId2 = message.guild.id;
   if (!message.member.voice.channel) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0623\u0646\u062A \u0644\u0633\u062A \u0641\u064A \u0631\u0648\u0645 \u0635\u0648\u062A\u064A.")] });
+    return replyError(message, "\u0623\u0646\u062A \u0644\u0633\u062A \u0641\u064A \u0631\u0648\u0645 \u0635\u0648\u062A\u064A.");
   }
-  if (!args[0]) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0631\u0648\u0645 \u0627\u0644\u0645\u0631\u0627\u062F \u0627\u0644\u0627\u0646\u062A\u0642\u0627\u0644 \u0625\u0644\u064A\u0647.")] });
+  if (!args[0]) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0631\u0648\u0645 \u0627\u0644\u0645\u0631\u0627\u062F \u0627\u0644\u0627\u0646\u062A\u0642\u0627\u0644 \u0625\u0644\u064A\u0647.");
   const cleaned = args[0].replace(/[<#>]/g, "");
-  const vc = message.guild.channels.cache.get(cleaned) ?? message.guild.channels.cache.find((c) => c.name.toLowerCase() === args[0].toLowerCase() && c.type === import_discord32.ChannelType.GuildVoice);
-  if (!vc || vc.type !== import_discord32.ChannelType.GuildVoice && vc.type !== import_discord32.ChannelType.GuildStageVoice) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0631\u0648\u0645 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.")] });
+  const vc = message.guild.channels.cache.get(cleaned) ?? message.guild.channels.cache.find((c) => c.name.toLowerCase() === args[0].toLowerCase() && c.type === import_discord33.ChannelType.GuildVoice);
+  if (!vc || vc.type !== import_discord33.ChannelType.GuildVoice && vc.type !== import_discord33.ChannelType.GuildStageVoice) {
+    return replyError(message, "\u0627\u0644\u0631\u0648\u0645 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
   }
   try {
     await message.member.voice.setChannel(vc);
-    await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0646\u0642\u0644\u0643 \u0625\u0644\u0649 **${vc.name}**.`)] });
+    await replySuccess(message, `\u062A\u0645 \u0646\u0642\u0644\u0643 \u0625\u0644\u0649 **${vc.name}**.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0627\u0644\u0646\u0642\u0644.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u0627\u0644\u0646\u0642\u0644.");
   }
 });
 
 // src/bot/commands/channels/vkick.ts
-var import_discord33 = __toESM(require_src2(), 1);
+var import_discord34 = __toESM(require_src2(), 1);
 commands.set("vkick", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord33.PermissionFlagsBits.MoveMembers)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord34.PermissionFlagsBits.MoveMembers)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let target = message.mentions.members?.first();
   if (!target) {
@@ -119401,198 +119574,198 @@ commands.set("vkick", async (message, args) => {
     if (replied) target = await getMember(message.guild, replied.author.id);
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
-  if (!target.voice.channel) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0639\u0636\u0648 \u0644\u064A\u0633 \u0641\u064A \u0631\u0648\u0645 \u0635\u0648\u062A\u064A.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
+  if (!target.voice.channel) return replyError(message, "\u0627\u0644\u0639\u0636\u0648 \u0644\u064A\u0633 \u0641\u064A \u0631\u0648\u0645 \u0635\u0648\u062A\u064A.");
   await target.voice.setChannel(null);
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0637\u0631\u062F **${target.user.username}** \u0645\u0646 \u0627\u0644\u0631\u0648\u0645 \u0627\u0644\u0635\u0648\u062A\u064A.`)] });
+  await replySuccess(message, `\u062A\u0645 \u0637\u0631\u062F **${target.user.username}** \u0645\u0646 \u0627\u0644\u0631\u0648\u0645 \u0627\u0644\u0635\u0648\u062A\u064A.`);
 });
 
 // src/bot/commands/channels/lock.ts
-var import_discord34 = __toESM(require_src2(), 1);
+var import_discord35 = __toESM(require_src2(), 1);
 commands.set("lock", async (message) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord34.PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord35.PermissionFlagsBits.ManageChannels)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   try {
     await message.channel.permissionOverwrites.edit(message.guild.roles.everyone, { SendMessages: false });
-    await message.channel.send({ embeds: [successEmbed(guildId2, `\u{1F512} \u062A\u0645 \u0625\u063A\u0644\u0627\u0642 <#${message.channel.id}>.`)] });
+    await sendSuccess(message, `\u{1F512} \u062A\u0645 \u0625\u063A\u0644\u0627\u0642 <#${message.channel.id}>.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u0642\u0646\u0627\u0629.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u0642\u0646\u0627\u0629.");
   }
 });
 
 // src/bot/commands/channels/unlock.ts
-var import_discord35 = __toESM(require_src2(), 1);
+var import_discord36 = __toESM(require_src2(), 1);
 commands.set("unlock", async (message) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord35.PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord36.PermissionFlagsBits.ManageChannels)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   try {
     await message.channel.permissionOverwrites.edit(message.guild.roles.everyone, { SendMessages: null });
-    await message.channel.send({ embeds: [successEmbed(guildId2, `\u{1F513} \u062A\u0645 \u0641\u062A\u062D <#${message.channel.id}>.`)] });
+    await sendSuccess(message, `\u{1F513} \u062A\u0645 \u0641\u062A\u062D <#${message.channel.id}>.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0641\u062A\u062D \u0627\u0644\u0642\u0646\u0627\u0629.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u0641\u062A\u062D \u0627\u0644\u0642\u0646\u0627\u0629.");
   }
 });
 
 // src/bot/commands/channels/show.ts
-var import_discord36 = __toESM(require_src2(), 1);
+var import_discord37 = __toESM(require_src2(), 1);
 commands.set("show", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord36.PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord37.PermissionFlagsBits.ManageChannels)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const ch = args[0] ? await getChannel(message.guild, args[0]) : message.channel;
-  if (!ch) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!ch) return replyError(message, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   try {
     await ch.permissionOverwrites.edit(message.guild.roles.everyone, { ViewChannel: null });
-    await message.reply({ embeds: [successEmbed(guildId2, `\u{1F441}\uFE0F \u062A\u0645 \u0625\u0638\u0647\u0627\u0631 <#${ch.id}>.`)] });
+    await replySuccess(message, `\u{1F441}\uFE0F \u062A\u0645 \u0625\u0638\u0647\u0627\u0631 <#${ch.id}>.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0625\u0638\u0647\u0627\u0631 \u0627\u0644\u0642\u0646\u0627\u0629.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u0625\u0638\u0647\u0627\u0631 \u0627\u0644\u0642\u0646\u0627\u0629.");
   }
 });
 
 // src/bot/commands/channels/hide.ts
-var import_discord37 = __toESM(require_src2(), 1);
+var import_discord38 = __toESM(require_src2(), 1);
 commands.set("hide", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord37.PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord38.PermissionFlagsBits.ManageChannels)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const ch = args[0] ? await getChannel(message.guild, args[0]) : message.channel;
-  if (!ch) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!ch) return replyError(message, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   try {
     await ch.permissionOverwrites.edit(message.guild.roles.everyone, { ViewChannel: false });
-    await message.reply({ embeds: [successEmbed(guildId2, `\u{1F648} \u062A\u0645 \u0625\u062E\u0641\u0627\u0621 <#${ch.id}>.`)] });
+    await replySuccess(message, `\u{1F648} \u062A\u0645 \u0625\u062E\u0641\u0627\u0621 <#${ch.id}>.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0625\u062E\u0641\u0627\u0621 \u0627\u0644\u0642\u0646\u0627\u0629.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u0625\u062E\u0641\u0627\u0621 \u0627\u0644\u0642\u0646\u0627\u0629.");
   }
 });
 
 // src/bot/commands/channels/slowmode.ts
-var import_discord38 = __toESM(require_src2(), 1);
+var import_discord39 = __toESM(require_src2(), 1);
 commands.set("slowmode", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord38.PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord39.PermissionFlagsBits.ManageChannels)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const seconds = parseInt(args[0] ?? "0");
   if (isNaN(seconds) || seconds < 0 || seconds > 21600) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0643\u062A\u0628 \u0639\u062F\u062F\u0627\u064B \u0628\u064A\u0646 0 \u0648 21600 \u062B\u0627\u0646\u064A\u0629.")] });
+    return replyError(message, "\u0627\u0643\u062A\u0628 \u0639\u062F\u062F\u0627\u064B \u0628\u064A\u0646 0 \u0648 21600 \u062B\u0627\u0646\u064A\u0629.");
   }
   try {
     await message.channel.setRateLimitPerUser(seconds);
-    await message.reply({ embeds: [successEmbed(guildId2, seconds === 0 ? "\u062A\u0645 \u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u0633\u0644\u0648 \u0645\u0648\u062F." : `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0633\u0644\u0648 \u0645\u0648\u062F: **${seconds}** \u062B\u0627\u0646\u064A\u0629.`)] });
+    await replySuccess(message, seconds === 0 ? "\u062A\u0645 \u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u0633\u0644\u0648 \u0645\u0648\u062F." : `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0633\u0644\u0648 \u0645\u0648\u062F: **${seconds}** \u062B\u0627\u0646\u064A\u0629.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u062A\u0639\u064A\u064A\u0646 \u0627\u0644\u0633\u0644\u0648 \u0645\u0648\u062F.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u062A\u0639\u064A\u064A\u0646 \u0627\u0644\u0633\u0644\u0648 \u0645\u0648\u062F.");
   }
 });
 
 // src/bot/commands/channels/callow.ts
-var import_discord39 = __toESM(require_src2(), 1);
-var PERMS = {
-  sendmessages: import_discord39.PermissionFlagsBits.SendMessages,
-  viewchannel: import_discord39.PermissionFlagsBits.ViewChannel,
-  attachfiles: import_discord39.PermissionFlagsBits.AttachFiles,
-  embedlinks: import_discord39.PermissionFlagsBits.EmbedLinks,
-  readhistory: import_discord39.PermissionFlagsBits.ReadMessageHistory,
-  addreactions: import_discord39.PermissionFlagsBits.AddReactions,
-  useslashcommands: import_discord39.PermissionFlagsBits.UseApplicationCommands,
-  speak: import_discord39.PermissionFlagsBits.Speak,
-  connect: import_discord39.PermissionFlagsBits.Connect,
-  stream: import_discord39.PermissionFlagsBits.Stream
-};
-commands.set("callow", async (message, args) => {
-  const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord39.PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
-  }
-  const targetArg = args[0];
-  const permArg = args[1]?.toLowerCase();
-  if (!targetArg || !permArg) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: callow @\u0639\u0636\u0648/\u0631\u062A\u0628\u0629 \u0635\u0644\u0627\u062D\u064A\u0629")] });
-  const perm = PERMS[permArg];
-  if (!perm) return message.reply({ embeds: [errorEmbed(guildId2, `\u0635\u0644\u0627\u062D\u064A\u0629 \u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641\u0629. \u0627\u0644\u0645\u062A\u0627\u062D: ${Object.keys(PERMS).join(", ")}`)] });
-  const member = message.mentions.members?.first() ?? await getMember(message.guild, targetArg);
-  const role = !member ? message.mentions.roles.first() ?? await getRole(message.guild, targetArg) : null;
-  const target = member ?? role;
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645/\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.")] });
-  await message.channel.permissionOverwrites.edit(target, { [Object.keys(PERMS).find((k) => PERMS[k] === perm)]: true });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0627\u0644\u0633\u0645\u0627\u062D \u0628\u0640 **${permArg}** \u0644\u0640 **${"user" in target ? target.user.username : target.name}**.`)] });
-});
-
-// src/bot/commands/channels/cdeny.ts
 var import_discord40 = __toESM(require_src2(), 1);
-var PERMS2 = {
+var PERMS = {
   sendmessages: import_discord40.PermissionFlagsBits.SendMessages,
   viewchannel: import_discord40.PermissionFlagsBits.ViewChannel,
   attachfiles: import_discord40.PermissionFlagsBits.AttachFiles,
   embedlinks: import_discord40.PermissionFlagsBits.EmbedLinks,
   readhistory: import_discord40.PermissionFlagsBits.ReadMessageHistory,
   addreactions: import_discord40.PermissionFlagsBits.AddReactions,
+  useslashcommands: import_discord40.PermissionFlagsBits.UseApplicationCommands,
   speak: import_discord40.PermissionFlagsBits.Speak,
   connect: import_discord40.PermissionFlagsBits.Connect,
   stream: import_discord40.PermissionFlagsBits.Stream
 };
-commands.set("cdeny", async (message, args) => {
+commands.set("callow", async (message, args) => {
   const guildId2 = message.guild.id;
   if (!message.member.permissions.has(import_discord40.PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const targetArg = args[0];
   const permArg = args[1]?.toLowerCase();
-  if (!targetArg || !permArg) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: cdeny @\u0639\u0636\u0648/\u0631\u062A\u0628\u0629 \u0635\u0644\u0627\u062D\u064A\u0629")] });
-  const perm = PERMS2[permArg];
-  if (!perm) return message.reply({ embeds: [errorEmbed(guildId2, `\u0635\u0644\u0627\u062D\u064A\u0629 \u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641\u0629. \u0627\u0644\u0645\u062A\u0627\u062D: ${Object.keys(PERMS2).join(", ")}`)] });
+  if (!targetArg || !permArg) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: callow @\u0639\u0636\u0648/\u0631\u062A\u0628\u0629 \u0635\u0644\u0627\u062D\u064A\u0629");
+  const perm = PERMS[permArg];
+  if (!perm) return replyError(message, `\u0635\u0644\u0627\u062D\u064A\u0629 \u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641\u0629. \u0627\u0644\u0645\u062A\u0627\u062D: ${Object.keys(PERMS).join(", ")}`);
   const member = message.mentions.members?.first() ?? await getMember(message.guild, targetArg);
   const role = !member ? message.mentions.roles.first() ?? await getRole(message.guild, targetArg) : null;
   const target = member ?? role;
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645/\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.")] });
+  if (!target) return replyError(message, "\u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645/\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
+  await message.channel.permissionOverwrites.edit(target, { [Object.keys(PERMS).find((k) => PERMS[k] === perm)]: true });
+  await replySuccess(message, `\u062A\u0645 \u0627\u0644\u0633\u0645\u0627\u062D \u0628\u0640 **${permArg}** \u0644\u0640 **${"user" in target ? target.user.username : target.name}**.`);
+});
+
+// src/bot/commands/channels/cdeny.ts
+var import_discord41 = __toESM(require_src2(), 1);
+var PERMS2 = {
+  sendmessages: import_discord41.PermissionFlagsBits.SendMessages,
+  viewchannel: import_discord41.PermissionFlagsBits.ViewChannel,
+  attachfiles: import_discord41.PermissionFlagsBits.AttachFiles,
+  embedlinks: import_discord41.PermissionFlagsBits.EmbedLinks,
+  readhistory: import_discord41.PermissionFlagsBits.ReadMessageHistory,
+  addreactions: import_discord41.PermissionFlagsBits.AddReactions,
+  speak: import_discord41.PermissionFlagsBits.Speak,
+  connect: import_discord41.PermissionFlagsBits.Connect,
+  stream: import_discord41.PermissionFlagsBits.Stream
+};
+commands.set("cdeny", async (message, args) => {
+  const guildId2 = message.guild.id;
+  if (!message.member.permissions.has(import_discord41.PermissionFlagsBits.ManageChannels)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
+  }
+  const targetArg = args[0];
+  const permArg = args[1]?.toLowerCase();
+  if (!targetArg || !permArg) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: cdeny @\u0639\u0636\u0648/\u0631\u062A\u0628\u0629 \u0635\u0644\u0627\u062D\u064A\u0629");
+  const perm = PERMS2[permArg];
+  if (!perm) return replyError(message, `\u0635\u0644\u0627\u062D\u064A\u0629 \u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641\u0629. \u0627\u0644\u0645\u062A\u0627\u062D: ${Object.keys(PERMS2).join(", ")}`);
+  const member = message.mentions.members?.first() ?? await getMember(message.guild, targetArg);
+  const role = !member ? message.mentions.roles.first() ?? await getRole(message.guild, targetArg) : null;
+  const target = member ?? role;
+  if (!target) return replyError(message, "\u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645/\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
   await message.channel.permissionOverwrites.edit(target, { [permArg]: false });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0645\u0646\u0639 **${permArg}** \u0644\u0640 **${"user" in target ? target.user.username : target.name}**.`)] });
+  await replySuccess(message, `\u062A\u0645 \u0645\u0646\u0639 **${permArg}** \u0644\u0640 **${"user" in target ? target.user.username : target.name}**.`);
 });
 
 // src/bot/commands/channels/chide.ts
-var import_discord41 = __toESM(require_src2(), 1);
+var import_discord42 = __toESM(require_src2(), 1);
 commands.set("chide", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord41.PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord42.PermissionFlagsBits.ManageChannels)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const targetArg = args[0];
-  if (!targetArg) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: chide @\u0639\u0636\u0648/\u0631\u062A\u0628\u0629")] });
+  if (!targetArg) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: chide @\u0639\u0636\u0648/\u0631\u062A\u0628\u0629");
   const member = message.mentions.members?.first() ?? await getMember(message.guild, targetArg);
   const role = !member ? message.mentions.roles.first() ?? await getRole(message.guild, targetArg) : null;
   const target = member ?? role;
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645/\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.")] });
+  if (!target) return replyError(message, "\u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645/\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
   await message.channel.permissionOverwrites.edit(target, { ViewChannel: false });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u062E\u0641\u0627\u0621 \u0627\u0644\u0642\u0646\u0627\u0629 \u0639\u0646 **${"user" in target ? target.user.username : target.name}**.`)] });
+  await replySuccess(message, `\u062A\u0645 \u0625\u062E\u0641\u0627\u0621 \u0627\u0644\u0642\u0646\u0627\u0629 \u0639\u0646 **${"user" in target ? target.user.username : target.name}**.`);
 });
 
 // src/bot/commands/channels/cunhide.ts
-var import_discord42 = __toESM(require_src2(), 1);
+var import_discord43 = __toESM(require_src2(), 1);
 commands.set("cunhide", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord42.PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord43.PermissionFlagsBits.ManageChannels)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const targetArg = args[0];
-  if (!targetArg) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: cunhide @\u0639\u0636\u0648/\u0631\u062A\u0628\u0629")] });
+  if (!targetArg) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: cunhide @\u0639\u0636\u0648/\u0631\u062A\u0628\u0629");
   const member = message.mentions.members?.first() ?? await getMember(message.guild, targetArg);
   const role = !member ? message.mentions.roles.first() ?? await getRole(message.guild, targetArg) : null;
   const target = member ?? role;
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645/\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.")] });
+  if (!target) return replyError(message, "\u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645/\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
   await message.channel.permissionOverwrites.edit(target, { ViewChannel: null });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0638\u0647\u0627\u0631 \u0627\u0644\u0642\u0646\u0627\u0629 \u0644\u0640 **${"user" in target ? target.user.username : target.name}**.`)] });
+  await replySuccess(message, `\u062A\u0645 \u0625\u0638\u0647\u0627\u0631 \u0627\u0644\u0642\u0646\u0627\u0629 \u0644\u0640 **${"user" in target ? target.user.username : target.name}**.`);
 });
 
 // src/bot/commands/roles/role.ts
-var import_discord43 = __toESM(require_src2(), 1);
+var import_discord44 = __toESM(require_src2(), 1);
 commands.set("role", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord43.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord44.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let target = message.mentions.members?.first();
   if (!target) {
@@ -119600,26 +119773,26 @@ commands.set("role", async (message, args) => {
     if (replied) target = await getMember(message.guild, replied.author.id);
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   const argStart = message.mentions.members?.first() ? 1 : args[0] ? 1 : 0;
   const roleArg = args.slice(argStart).join(" ");
-  if (!roleArg) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0631\u062A\u0628\u0629.")] });
+  if (!roleArg) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0631\u062A\u0628\u0629.");
   const role = message.mentions.roles.first() ?? await getRole(message.guild, roleArg);
-  if (!role) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!role) return replyError(message, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   if (target.roles.cache.has(role.id)) {
     await target.roles.remove(role);
-    return message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0631\u062A\u0628\u0629 **${role.name}** \u0645\u0646 **${target.user.username}**.`)] });
+    return replySuccess(message, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0631\u062A\u0628\u0629 **${role.name}** \u0645\u0646 **${target.user.username}**.`);
   }
   await target.roles.add(role);
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0639\u0637\u0627\u0621 \u0631\u062A\u0628\u0629 **${role.name}** \u0644\u0640 **${target.user.username}**.`)] });
+  await replySuccess(message, `\u062A\u0645 \u0625\u0639\u0637\u0627\u0621 \u0631\u062A\u0628\u0629 **${role.name}** \u0644\u0640 **${target.user.username}**.`);
 });
 
 // src/bot/commands/roles/remove-role.ts
-var import_discord44 = __toESM(require_src2(), 1);
+var import_discord45 = __toESM(require_src2(), 1);
 commands.set("remove-role", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord44.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord45.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let target = message.mentions.members?.first();
   if (!target) {
@@ -119627,27 +119800,27 @@ commands.set("remove-role", async (message, args) => {
     if (replied) target = await getMember(message.guild, replied.author.id);
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   const argStart = message.mentions.members?.first() ? 1 : args[0] ? 1 : 0;
   const roleArg = args.slice(argStart).join(" ");
   const role = message.mentions.roles.first() ?? (roleArg ? await getRole(message.guild, roleArg) : null);
-  if (!role) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0631\u062A\u0628\u0629.")] });
+  if (!role) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0631\u062A\u0628\u0629.");
   await target.roles.remove(role).catch(() => null);
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0631\u062A\u0628\u0629 **${role.name}** \u0645\u0646 **${target.user.username}**.`)] });
+  await replySuccess(message, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0631\u062A\u0628\u0629 **${role.name}** \u0645\u0646 **${target.user.username}**.`);
 });
 
 // src/bot/commands/roles/roleall.ts
-var import_discord45 = __toESM(require_src2(), 1);
+var import_discord46 = __toESM(require_src2(), 1);
 commands.set("roleall", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord45.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord46.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const roleArg = args.join(" ");
-  if (!roleArg) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0631\u062A\u0628\u0629.")] });
+  if (!roleArg) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0631\u062A\u0628\u0629.");
   const role = message.mentions.roles.first() ?? await getRole(message.guild, roleArg);
-  if (!role) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
-  const msg = await message.reply({ embeds: [infoEmbed(guildId2, `\u23F3 \u062C\u0627\u0631\u064A \u0625\u0639\u0637\u0627\u0621 \u0631\u062A\u0628\u0629 **${role.name}** \u0644\u062C\u0645\u064A\u0639 \u0627\u0644\u0623\u0639\u0636\u0627\u0621...`)] });
+  if (!role) return replyError(message, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
+  const msg = await replyInfo(message, `\u23F3 \u062C\u0627\u0631\u064A \u0625\u0639\u0637\u0627\u0621 \u0631\u062A\u0628\u0629 **${role.name}** \u0644\u062C\u0645\u064A\u0639 \u0627\u0644\u0623\u0639\u0636\u0627\u0621...`);
   const members = await message.guild.members.fetch();
   let count = 0;
   for (const [, m] of members) {
@@ -119656,89 +119829,89 @@ commands.set("roleall", async (message, args) => {
       count++;
     }
   }
-  await msg.edit({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0639\u0637\u0627\u0621 \u0631\u062A\u0628\u0629 **${role.name}** \u0644\u0640 **${count}** \u0639\u0636\u0648.`)] });
+  await editSuccess(msg, guildId2, `\u062A\u0645 \u0625\u0639\u0637\u0627\u0621 \u0631\u062A\u0628\u0629 **${role.name}** \u0644\u0640 **${count}** \u0639\u0636\u0648.`);
 });
 
 // src/bot/commands/roles/createrole.ts
-var import_discord46 = __toESM(require_src2(), 1);
+var import_discord47 = __toESM(require_src2(), 1);
 commands.set("createrole", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord46.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord47.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const name = args[0];
-  if (!name) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: createrole \u0627\u0633\u0645_\u0627\u0644\u0631\u062A\u0628\u0629 [#\u0644\u0648\u0646]")] });
+  if (!name) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: createrole \u0627\u0633\u0645_\u0627\u0644\u0631\u062A\u0628\u0629 [#\u0644\u0648\u0646]");
   const colorArg = args[1];
   const color = colorArg ? parseColor(colorArg) : 0;
   try {
     const role = await message.guild.roles.create({ name, color, reason: `\u0628\u0648\u0627\u0633\u0637\u0629 ${message.author.username}` });
-    await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0631\u062A\u0628\u0629 **${role.name}** (${role.id}).`)] });
+    await replySuccess(message, `\u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0631\u062A\u0628\u0629 **${role.name}** (${role.id}).`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0631\u062A\u0628\u0629.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0631\u062A\u0628\u0629.");
   }
 });
 
 // src/bot/commands/roles/saurole.ts
-var import_discord47 = __toESM(require_src2(), 1);
+var import_discord48 = __toESM(require_src2(), 1);
 commands.set("saurole", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord47.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord48.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const roleArg = args[0];
   const colorArg = args[1];
-  if (!roleArg || !colorArg) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: saurole \u0631\u062A\u0628\u0629 #\u0644\u0648\u0646")] });
+  if (!roleArg || !colorArg) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: saurole \u0631\u062A\u0628\u0629 #\u0644\u0648\u0646");
   const role = message.mentions.roles.first() ?? await getRole(message.guild, roleArg);
-  if (!role) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!role) return replyError(message, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   const color = parseColor(colorArg);
   try {
     await role.setColor(color);
-    await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u063A\u064A\u064A\u0631 \u0644\u0648\u0646 **${role.name}** \u0625\u0644\u0649 ${colorArg}.`)] });
+    await replySuccess(message, `\u062A\u0645 \u062A\u063A\u064A\u064A\u0631 \u0644\u0648\u0646 **${role.name}** \u0625\u0644\u0649 ${colorArg}.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0644\u0648\u0646.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0644\u0648\u0646.");
   }
 });
 
 // src/bot/commands/roles/colorrole.ts
-var import_discord48 = __toESM(require_src2(), 1);
+var import_discord49 = __toESM(require_src2(), 1);
 commands.set("colorrole", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord48.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord49.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const roleArg = args[0];
   const colorArg = args[1];
-  if (!roleArg || !colorArg) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: colorrole \u0631\u062A\u0628\u0629 #\u0644\u0648\u0646")] });
+  if (!roleArg || !colorArg) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: colorrole \u0631\u062A\u0628\u0629 #\u0644\u0648\u0646");
   const role = message.mentions.roles.first() ?? await getRole(message.guild, roleArg);
-  if (!role) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!role) return replyError(message, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   try {
     await role.setColor(parseColor(colorArg));
-    await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u063A\u064A\u064A\u0631 \u0644\u0648\u0646 **${role.name}** \u0625\u0644\u0649 ${colorArg}.`)] });
+    await replySuccess(message, `\u062A\u0645 \u062A\u063A\u064A\u064A\u0631 \u0644\u0648\u0646 **${role.name}** \u0625\u0644\u0649 ${colorArg}.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0644\u0648\u0646.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0644\u0648\u0646.");
   }
 });
 
 // src/bot/commands/roles/srole.ts
-var import_discord49 = __toESM(require_src2(), 1);
+var import_discord50 = __toESM(require_src2(), 1);
 commands.set("srole", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord49.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord50.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const roleArg = args.join(" ");
   const role = message.mentions.roles.first() ?? (roleArg ? await getRole(message.guild, roleArg) : null);
-  if (!role) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: srole @\u0631\u062A\u0628\u0629")] });
+  if (!role) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: srole @\u0631\u062A\u0628\u0629");
   const gd = getGuildData(guildId2);
   const autoRoles = [...gd.autoRoles ?? []];
   if (autoRoles.includes(role.id)) {
     autoRoles.splice(autoRoles.indexOf(role.id), 1);
     updateGuildData(guildId2, { autoRoles });
-    return message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 **${role.name}** \u0645\u0646 \u0631\u062A\u0628 \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A.`)] });
+    return replySuccess(message, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 **${role.name}** \u0645\u0646 \u0631\u062A\u0628 \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A.`);
   }
   autoRoles.push(role.id);
   updateGuildData(guildId2, { autoRoles });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 **${role.name}** \u0644\u0631\u062A\u0628 \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A.`)] });
+  await replySuccess(message, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 **${role.name}** \u0644\u0631\u062A\u0628 \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A.`);
 });
 
 // src/bot/commands/roles/dsrole.ts
@@ -119747,12 +119920,11 @@ commands.set("dsrole", async (message) => {
   const gd = getGuildData(guildId2);
   const autoRoles = gd.autoRoles ?? [];
   const list = autoRoles.length ? autoRoles.map((id) => `<@&${id}>`).join(", ") : "\u0644\u0627 \u062A\u0648\u062C\u062F \u0631\u062A\u0628 \u0627\u0646\u0636\u0645\u0627\u0645 \u062A\u0644\u0642\u0627\u0626\u064A.";
-  await message.reply({ embeds: [createEmbed(guildId2, { title: "\u0631\u062A\u0628 \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A", description: list })] });
+  await replyCustom(message, { title: "\u0631\u062A\u0628 \u0627\u0644\u0627\u0646\u0636\u0645\u0627\u0645 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A", description: list });
 });
 
 // src/bot/commands/roles/myrole.ts
 commands.set("myrole", async (message, args) => {
-  const guildId2 = message.guild.id;
   let target = message.mentions.members?.first();
   if (!target) {
     const replied = await fetchRepliedMessage(message);
@@ -119761,28 +119933,28 @@ commands.set("myrole", async (message, args) => {
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
   if (!target) target = message.member;
   const roles = target.roles.cache.filter((r) => r.id !== message.guild.id).sort((a, b) => b.position - a.position).map((r) => `<@&${r.id}>`).join(", ") || "\u0644\u0627 \u064A\u0648\u062C\u062F";
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: `\u0631\u062A\u0628 ${target.user.username} (${target.roles.cache.size - 1})`,
     description: roles,
     thumbnail: target.user.displayAvatarURL({ size: 128 })
-  })] });
+  });
 });
 
 // src/bot/commands/roles/irole.ts
-var import_discord50 = __toESM(require_src2(), 1);
+var import_discord51 = __toESM(require_src2(), 1);
 commands.set("irole", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord50.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord51.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const roleArg = args.join(" ");
   const role = message.mentions.roles.first() ?? (roleArg ? await getRole(message.guild, roleArg) : null);
-  if (!role) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: irole @\u0631\u062A\u0628\u0629")] });
+  if (!role) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: irole @\u0631\u062A\u0628\u0629");
   try {
     await role.setMentionable(!role.mentionable);
-    await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 ${role.mentionable ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0627\u0644\u0645\u0646\u0634\u0646 \u0644\u0631\u062A\u0628\u0629 **${role.name}**.`)] });
+    await replySuccess(message, `\u062A\u0645 ${role.mentionable ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0627\u0644\u0645\u0646\u0634\u0646 \u0644\u0631\u062A\u0628\u0629 **${role.name}**.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u062A\u0639\u062F\u064A\u0644 \u0627\u0644\u0631\u062A\u0628\u0629.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u062A\u0639\u062F\u064A\u0644 \u0627\u0644\u0631\u062A\u0628\u0629.");
   }
 });
 
@@ -119795,7 +119967,7 @@ commands.set("check", async (message, args) => {
     if (replied) target = await getMember(message.guild, replied.author.id);
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
-  if (!target) return message.reply({ embeds: [createEmbed(guildId2, { title: "\u062E\u0637\u0623", description: "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648." })] });
+  if (!target) return replyCustom(message, { title: "\u062E\u0637\u0623", description: "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648." });
   const modLog = getGuildModLog(guildId2);
   const warnCount = modLog.warnings.filter((w) => w.userId === target.id).length;
   const banRecord = modLog.bans.find((b) => b.userId === target.id);
@@ -119803,7 +119975,7 @@ commands.set("check", async (message, args) => {
   const timeoutCount = modLog.timeouts.filter((t) => t.userId === target.id).length;
   const muteCount = modLog.mutes.filter((m) => m.userId === target.id).length;
   const userData = getUserData(target.id);
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: `\u0645\u0644\u0641 ${target.user.username}`,
     thumbnail: target.user.displayAvatarURL({ size: 256 }),
     fields: [
@@ -119816,45 +119988,43 @@ commands.set("check", async (message, args) => {
       { name: "\u{1F512} \u0645\u0633\u062C\u0648\u0646", value: userData.prisonGuildId === guildId2 ? "\u0646\u0639\u0645" : "\u0644\u0627", inline: true },
       { name: "\u{1F528} \u0645\u062D\u0638\u0648\u0631 \u0633\u0627\u0628\u0642\u0627\u064B", value: banRecord ? "\u0646\u0639\u0645" : "\u0644\u0627", inline: true }
     ]
-  })] });
+  });
 });
 
 // src/bot/commands/roles/adminlist.ts
-var import_discord51 = __toESM(require_src2(), 1);
+var import_discord52 = __toESM(require_src2(), 1);
 commands.set("adminlist", async (message) => {
-  const guildId2 = message.guild.id;
   const admins = message.guild.members.cache.filter(
-    (m) => !m.user.bot && m.permissions.has(import_discord51.PermissionFlagsBits.Administrator)
+    (m) => !m.user.bot && m.permissions.has(import_discord52.PermissionFlagsBits.Administrator)
   );
   const mods = message.guild.members.cache.filter(
-    (m) => !m.user.bot && !m.permissions.has(import_discord51.PermissionFlagsBits.Administrator) && (m.permissions.has(import_discord51.PermissionFlagsBits.BanMembers) || m.permissions.has(import_discord51.PermissionFlagsBits.KickMembers))
+    (m) => !m.user.bot && !m.permissions.has(import_discord52.PermissionFlagsBits.Administrator) && (m.permissions.has(import_discord52.PermissionFlagsBits.BanMembers) || m.permissions.has(import_discord52.PermissionFlagsBits.KickMembers))
   );
   const adminList = admins.map((m) => `<@${m.id}>`).join(", ") || "\u0644\u0627 \u064A\u0648\u062C\u062F";
   const modList = mods.map((m) => `<@${m.id}>`).join(", ") || "\u0644\u0627 \u064A\u0648\u062C\u062F";
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: "\u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0623\u062F\u0645\u0646 \u0648\u0627\u0644\u0645\u0634\u0631\u0641\u064A\u0646",
     fields: [
       { name: `\u{1F6E1}\uFE0F \u0627\u0644\u0623\u062F\u0645\u0646 (${admins.size})`, value: adminList, inline: false },
       { name: `\u2694\uFE0F \u0627\u0644\u0645\u0634\u0631\u0641\u0648\u0646 (${mods.size})`, value: modList, inline: false }
     ]
-  })] });
+  });
 });
 
 // src/bot/commands/roles/rooms.ts
-var import_discord52 = __toESM(require_src2(), 1);
+var import_discord53 = __toESM(require_src2(), 1);
 commands.set("rooms", async (message) => {
-  const guildId2 = message.guild.id;
-  const voiceChannels = message.guild.channels.cache.filter((c) => c.type === import_discord52.ChannelType.GuildVoice);
+  const voiceChannels = message.guild.channels.cache.filter((c) => c.type === import_discord53.ChannelType.GuildVoice);
   const lines = voiceChannels.map((ch) => {
     if (!ch.isVoiceBased()) return null;
     const members = ch.members.map((m) => m.user.username).join(", ") || "\u0641\u0627\u0631\u063A";
     const count = ch.members.size;
     return `**${ch.name}** (${count}) \u2014 ${members.slice(0, 100)}`;
   }).filter(Boolean);
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: `\u0627\u0644\u0631\u0648\u0645\u0627\u062A \u0627\u0644\u0635\u0648\u062A\u064A\u0629 (${voiceChannels.size})`,
     description: lines.join("\n").slice(0, 4e3) || "\u0644\u0627 \u062A\u0648\u062C\u062F \u0631\u0648\u0645\u0627\u062A."
-  })] });
+  });
 });
 
 // src/bot/commands/colors/colors.ts
@@ -119862,23 +120032,23 @@ commands.set("colors", async (message) => {
   const guildId2 = message.guild.id;
   const gd = getGuildData(guildId2);
   const colors = gd.colors ?? [];
-  if (!colors.length) return message.channel.send({ embeds: [infoEmbed(guildId2, "\u0644\u0627 \u062A\u0648\u062C\u062F \u0623\u0644\u0648\u0627\u0646 \u0645\u062D\u062F\u062F\u0629.")] });
-  await message.channel.send({ embeds: [createEmbed(guildId2, {
+  if (!colors.length) return sendInfo(message, "\u0644\u0627 \u062A\u0648\u062C\u062F \u0623\u0644\u0648\u0627\u0646 \u0645\u062D\u062F\u062F\u0629.");
+  await sendCustom(message, {
     title: `\u0627\u0644\u0623\u0644\u0648\u0627\u0646 \u0627\u0644\u0645\u062A\u0627\u062D\u0629 (${colors.length})`,
     description: colors.map((c, i) => `**${i + 1}.** ${c.name}`).join("\n"),
     image: gd.colorImage ?? void 0
-  })] });
+  });
 });
 
 // src/bot/commands/colors/color.ts
 commands.set("color", async (message, args) => {
   const guildId2 = message.guild.id;
   const gd = getGuildData(guildId2);
-  if (!gd.colorSystemEnabled) return message.reply({ embeds: [errorEmbed(guildId2, "\u0646\u0638\u0627\u0645 \u0627\u0644\u0623\u0644\u0648\u0627\u0646 \u063A\u064A\u0631 \u0645\u0641\u0639\u0644.")] });
+  if (!gd.colorSystemEnabled) return replyError(message, "\u0646\u0638\u0627\u0645 \u0627\u0644\u0623\u0644\u0648\u0627\u0646 \u063A\u064A\u0631 \u0645\u0641\u0639\u0644.");
   const input = args.join(" ").trim();
-  if (!input) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0643\u062A\u0628 \u0631\u0642\u0645 \u0627\u0644\u0644\u0648\u0646 \u0623\u0648 \u0627\u0633\u0645\u0647. \u0645\u062B\u0627\u0644: `color 1` \u0623\u0648 `color \u0623\u0632\u0631\u0642`")] });
+  if (!input) return replyError(message, "\u0627\u0643\u062A\u0628 \u0631\u0642\u0645 \u0627\u0644\u0644\u0648\u0646 \u0623\u0648 \u0627\u0633\u0645\u0647. \u0645\u062B\u0627\u0644: `color 1` \u0623\u0648 `color \u0623\u0632\u0631\u0642`");
   const colors = gd.colors ?? [];
-  if (!colors.length) return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0627 \u062A\u0648\u062C\u062F \u0623\u0644\u0648\u0627\u0646 \u0645\u0636\u0627\u0641\u0629 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0633\u064A\u0631\u0641\u0631.")] });
+  if (!colors.length) return replyError(message, "\u0644\u0627 \u062A\u0648\u062C\u062F \u0623\u0644\u0648\u0627\u0646 \u0645\u0636\u0627\u0641\u0629 \u0641\u064A \u0647\u0630\u0627 \u0627\u0644\u0633\u064A\u0631\u0641\u0631.");
   let entry = colors.find((c) => c.name.toLowerCase() === input.toLowerCase());
   if (!entry) {
     const num = parseInt(input, 10);
@@ -119888,19 +120058,19 @@ commands.set("color", async (message, args) => {
   }
   if (!entry) {
     const list = colors.map((c, i) => `**${i + 1}.** ${c.name}`).join("\n");
-    return message.reply({ embeds: [errorEmbed(guildId2, `\u0627\u0644\u0644\u0648\u0646 **${input}** \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.
+    return replyError(message, `\u0627\u0644\u0644\u0648\u0646 **${input}** \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.
 
 **\u0627\u0644\u0623\u0644\u0648\u0627\u0646 \u0627\u0644\u0645\u062A\u0627\u062D\u0629:**
-${list}`)] });
+${list}`);
   }
   const role = message.guild.roles.cache.get(entry.roleId) ?? message.guild.roles.cache.find((r) => r.name.toLowerCase() === entry.name.toLowerCase());
-  if (!role) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629 \u0641\u064A \u0627\u0644\u0633\u064A\u0631\u0641\u0631.")] });
+  if (!role) return replyError(message, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629 \u0641\u064A \u0627\u0644\u0633\u064A\u0631\u0641\u0631.");
   const member = message.member;
   const colorRoleIds = new Set(colors.map((c) => c.roleId));
   const toRemove = member.roles.cache.filter((r) => colorRoleIds.has(r.id));
   for (const [, r] of toRemove) await member.roles.remove(r).catch(() => null);
   await member.roles.add(role);
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u063A\u064A\u064A\u0631 \u0644\u0648\u0646\u0643 \u0625\u0644\u0649 **${entry.name}** \u{1F3A8}`)] });
+  await sendSuccess(message, `\u062A\u0645 \u062A\u063A\u064A\u064A\u0631 \u0644\u0648\u0646\u0643 \u0625\u0644\u0649 **${entry.name}** \u{1F3A8}`);
 });
 
 // src/bot/commands/colors/ctcolor.ts
@@ -119912,69 +120082,68 @@ commands.set("ctcolor", async (message) => {
   const colorRoleIds = new Set(colors.map((c) => c.roleId));
   const toRemove = member.roles.cache.filter((r) => colorRoleIds.has(r.id));
   for (const [, r] of toRemove) await member.roles.remove(r).catch(() => null);
-  await message.channel.send({ embeds: [successEmbed(guildId2, "\u062A\u0645 \u062D\u0630\u0641 \u0644\u0648\u0646\u0643.")] });
+  await sendSuccess(message, "\u062A\u0645 \u062D\u0630\u0641 \u0644\u0648\u0646\u0643.");
 });
 
 // src/bot/commands/colors/igcolor.ts
-var import_discord53 = __toESM(require_src2(), 1);
+var import_discord54 = __toESM(require_src2(), 1);
 commands.set("igcolor", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord53.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord54.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const target = message.mentions.members?.first() ?? (args[0] ? await getMember(message.guild, args[0]) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   const gd = getGuildData(guildId2);
   const exempt = [...gd.colorExempt ?? []];
   if (exempt.includes(target.id)) {
     updateGuildData(guildId2, { colorExempt: exempt.filter((id) => id !== target.id) });
-    return message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 **${target.user.username}** \u0645\u0646 \u062A\u062C\u0627\u0647\u0644 \u0627\u0644\u0623\u0644\u0648\u0627\u0646.`)] });
+    return sendSuccess(message, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 **${target.user.username}** \u0645\u0646 \u062A\u062C\u0627\u0647\u0644 \u0627\u0644\u0623\u0644\u0648\u0627\u0646.`);
   }
   exempt.push(target.id);
   updateGuildData(guildId2, { colorExempt: exempt });
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 **${target.user.username}** \u0644\u062A\u062C\u0627\u0647\u0644 \u0627\u0644\u0623\u0644\u0648\u0627\u0646.`)] });
+  await sendSuccess(message, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 **${target.user.username}** \u0644\u062A\u062C\u0627\u0647\u0644 \u0627\u0644\u0623\u0644\u0648\u0627\u0646.`);
 });
 
 // src/bot/commands/colors/toggleco.ts
-var import_discord54 = __toESM(require_src2(), 1);
+var import_discord55 = __toESM(require_src2(), 1);
 commands.set("toggleco", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord54.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord55.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const on = args[0]?.toLowerCase() === "on";
   updateGuildData(guildId2, { colorSystemEnabled: on });
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0646\u0638\u0627\u0645 \u0627\u0644\u0623\u0644\u0648\u0627\u0646.`)] });
+  await sendSuccess(message, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0646\u0638\u0627\u0645 \u0627\u0644\u0623\u0644\u0648\u0627\u0646.`);
 });
 
 // src/bot/commands/colors/addco.ts
-var import_discord55 = __toESM(require_src2(), 1);
+var import_discord56 = __toESM(require_src2(), 1);
 commands.set("addco", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord55.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord56.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const colorName = args.join(" ").trim();
-  if (!colorName) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645 \u0627\u0644\u0631\u062A\u0628\u0629 \u0627\u0644\u062A\u064A \u062A\u0631\u064A\u062F \u0625\u0636\u0627\u0641\u062A\u0647\u0627 \u0643\u0644\u0648\u0646.")] });
+  if (!colorName) return replyError(message, "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645 \u0627\u0644\u0631\u062A\u0628\u0629 \u0627\u0644\u062A\u064A \u062A\u0631\u064A\u062F \u0625\u0636\u0627\u0641\u062A\u0647\u0627 \u0643\u0644\u0648\u0646.");
   const gd = getGuildData(guildId2);
   const colors = [...gd.colors ?? []];
   const existing = colors.findIndex((c) => c.name.toLowerCase() === colorName.toLowerCase());
   if (existing !== -1) {
     colors.splice(existing, 1);
     updateGuildData(guildId2, { colors });
-    return message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062D\u0630\u0641 \u0627\u0644\u0644\u0648\u0646 **${colorName}**.`)] });
+    return sendSuccess(message, `\u062A\u0645 \u062D\u0630\u0641 \u0627\u0644\u0644\u0648\u0646 **${colorName}**.`);
   }
   const role = message.guild.roles.cache.find((r) => r.name.toLowerCase() === colorName.toLowerCase());
-  if (!role) return message.reply({ embeds: [errorEmbed(guildId2, `\u0627\u0644\u0631\u062A\u0628\u0629 **${colorName}** \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629 \u0641\u064A \u0627\u0644\u0633\u064A\u0631\u0641\u0631.`)] });
+  if (!role) return replyError(message, `\u0627\u0644\u0631\u062A\u0628\u0629 **${colorName}** \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629 \u0641\u064A \u0627\u0644\u0633\u064A\u0631\u0641\u0631.`);
   const hex = role.color ? `#${role.color.toString(16).padStart(6, "0")}` : "#99aab5";
   colors.push({ roleId: role.id, name: role.name, hex });
   updateGuildData(guildId2, { colors });
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0644\u0648\u0646 **${role.name}** \u0628\u0631\u0642\u0645 **${colors.length}**.`)] });
+  await sendSuccess(message, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0644\u0648\u0646 **${role.name}** \u0628\u0631\u0642\u0645 **${colors.length}**.`);
 });
 
 // src/bot/commands/invites/invites.ts
 commands.set("invites", async (message, args) => {
-  const guildId2 = message.guild.id;
   let target = message.mentions.members?.first();
   if (!target) {
     const replied = await fetchRepliedMessage(message);
@@ -119982,10 +120151,11 @@ commands.set("invites", async (message, args) => {
   }
   if (!target && args[0]) target = await getMember(message.guild, args[0]);
   if (!target) target = message.member;
+  const guildId2 = message.guild.id;
   const invData = getInviteData(guildId2);
   const userInvites = invData.invites[target.id] ?? { count: 0, bonus: 0 };
   const total = (userInvites.count ?? 0) + (userInvites.bonus ?? 0);
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: `\u062F\u0639\u0648\u0627\u062A ${target.user.username}`,
     fields: [
       { name: "\u{1F4E8} \u0625\u062C\u0645\u0627\u0644\u064A", value: `${total}`, inline: true },
@@ -119993,7 +120163,7 @@ commands.set("invites", async (message, args) => {
       { name: "\u{1F381} \u0628\u0648\u0646\u0633", value: `${userInvites.bonus ?? 0}`, inline: true }
     ],
     thumbnail: target.user.displayAvatarURL({ size: 128 })
-  })] });
+  });
 });
 
 // src/bot/commands/invites/top-invites.ts
@@ -120002,13 +120172,13 @@ commands.set("top-invites", async (message) => {
   const invData = getInviteData(guildId2);
   const sorted = Object.entries(invData.invites).map(([id, d]) => ({ id, total: (d.count ?? 0) + (d.bonus ?? 0), count: d.count ?? 0, bonus: d.bonus ?? 0 })).sort((a, b) => b.total - a.total).slice(0, 10);
   if (!sorted.length) {
-    return message.reply({ embeds: [createEmbed(guildId2, { title: "\u0623\u0641\u0636\u0644 \u0627\u0644\u0645\u062F\u0639\u0648\u064A\u0646", description: "\u0644\u0627 \u062A\u0648\u062C\u062F \u062F\u0639\u0648\u0627\u062A." })] });
+    return replyCustom(message, { title: "\u0623\u0641\u0636\u0644 \u0627\u0644\u0645\u062F\u0639\u0648\u064A\u0646", description: "\u0644\u0627 \u062A\u0648\u062C\u062F \u062F\u0639\u0648\u0627\u062A." });
   }
   const lines = sorted.map((e, i) => `**${i + 1}.** <@${e.id}> \u2014 ${e.total} \u062F\u0639\u0648\u0629 (${e.count} \u062D\u0642\u064A\u0642\u064A\u0629 + ${e.bonus} \u0628\u0648\u0646\u0633)`).join("\n");
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: "\u{1F3C6} \u0623\u0643\u062B\u0631 \u0627\u0644\u0623\u0639\u0636\u0627\u0621 \u062F\u0639\u0648\u0629\u064B",
     description: lines
-  })] });
+  });
 });
 
 // src/bot/commands/invites/link.ts
@@ -120018,31 +120188,31 @@ commands.set("link", async (message) => {
     const invites = await message.guild.invites.fetch();
     const myInvite = invites.find((inv) => inv.inviterId === message.author.id && !inv.maxUses);
     if (myInvite) {
-      return message.reply({ embeds: [createEmbed(guildId2, {
+      return replyCustom(message, {
         title: "\u0631\u0627\u0628\u0637 \u062F\u0639\u0648\u062A\u0643",
         description: `https://discord.gg/${myInvite.code}
 
 \u0627\u0633\u062A\u064F\u062E\u062F\u0645: **${myInvite.uses ?? 0}** \u0645\u0631\u0629`
-      })] });
+      });
     }
     const newInv = await message.channel.createInvite({ maxAge: 0, maxUses: 0, reason: `\u062F\u0639\u0648\u0629 \u0644\u0640 ${message.author.username}` });
-    await message.reply({ embeds: [createEmbed(guildId2, {
+    await replyCustom(message, {
       title: "\u0631\u0627\u0628\u0637 \u062F\u0639\u0648\u062A\u0643 \u0627\u0644\u062C\u062F\u064A\u062F",
       description: `https://discord.gg/${newInv.code}`
-    })] });
+    });
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0625\u0646\u0634\u0627\u0621 \u0631\u0627\u0628\u0637 \u0627\u0644\u062F\u0639\u0648\u0629.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u0625\u0646\u0634\u0627\u0621 \u0631\u0627\u0628\u0637 \u0627\u0644\u062F\u0639\u0648\u0629.");
   }
 });
 
 // src/bot/commands/backup/backup.ts
-var import_discord56 = __toESM(require_src2(), 1);
+var import_discord57 = __toESM(require_src2(), 1);
 commands.set("backup", async (message) => {
   const guildId2 = message.guild.id;
-  if (message.guild.ownerId !== message.author.id && !message.member.permissions.has(import_discord56.PermissionFlagsBits.Administrator)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637.")] });
+  if (message.guild.ownerId !== message.author.id && !message.member.permissions.has(import_discord57.PermissionFlagsBits.Administrator)) {
+    return replyError(message, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637.");
   }
-  const msg = await message.reply({ embeds: [infoEmbed(guildId2, "\u23F3 \u062C\u0627\u0631\u064A \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629...")] });
+  const msg = await replyInfo(message, "\u23F3 \u062C\u0627\u0631\u064A \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629...");
   const guild = message.guild;
   try {
     const backup = {
@@ -120068,30 +120238,30 @@ commands.set("backup", async (message) => {
     const backups = getBackupData();
     backups[backup.id] = backup;
     saveBackupData(backups);
-    await msg.edit({ embeds: [successEmbed(guildId2, `\u2705 \u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629!
+    await editSuccess(msg, guildId2, `\u2705 \u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629!
 **ID:** \`${backup.id}\`
 **\u0627\u0644\u0631\u062A\u0628:** ${backup.roles.length}
-**\u0627\u0644\u0642\u0646\u0648\u0627\u062A:** ${backup.channels.length}`)] });
-  } catch (err) {
-    await msg.edit({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629.")] });
+**\u0627\u0644\u0642\u0646\u0648\u0627\u062A:** ${backup.channels.length}`);
+  } catch {
+    await editError(msg, guildId2, "\u0641\u0634\u0644 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0646\u0633\u062E\u0629 \u0627\u0644\u0627\u062D\u062A\u064A\u0627\u0637\u064A\u0629.");
   }
 });
 
 // src/bot/commands/backup/restore.ts
-var import_discord57 = __toESM(require_src2(), 1);
+var import_discord58 = __toESM(require_src2(), 1);
 commands.set("restore", async (message, args) => {
   const guildId2 = message.guild.id;
   if (message.guild.ownerId !== message.author.id) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637.")] });
+    return replyError(message, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637.");
   }
   const backupId = args[0];
-  if (!backupId) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: restore \u0645\u0639\u0631\u0641_\u0627\u0644\u0646\u0633\u062E\u0629")] });
+  if (!backupId) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: restore \u0645\u0639\u0631\u0641_\u0627\u0644\u0646\u0633\u062E\u0629");
   const backups = getBackupData();
   const backup = backups[backupId];
-  if (!backup) return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0644\u0646\u0633\u062E\u0629.")] });
-  const row = new import_discord57.ActionRowBuilder().addComponents(
-    new import_discord57.ButtonBuilder().setCustomId("restore_confirm").setLabel("\u2705 \u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0627\u0633\u062A\u0639\u0627\u062F\u0629").setStyle(import_discord57.ButtonStyle.Danger),
-    new import_discord57.ButtonBuilder().setCustomId("restore_cancel").setLabel("\u274C \u0625\u0644\u063A\u0627\u0621").setStyle(import_discord57.ButtonStyle.Secondary)
+  if (!backup) return replyError(message, "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0644\u0646\u0633\u062E\u0629.");
+  const row = new import_discord58.ActionRowBuilder().addComponents(
+    new import_discord58.ButtonBuilder().setCustomId("restore_confirm").setLabel("\u2705 \u062A\u0623\u0643\u064A\u062F \u0627\u0644\u0627\u0633\u062A\u0639\u0627\u062F\u0629").setStyle(import_discord58.ButtonStyle.Danger),
+    new import_discord58.ButtonBuilder().setCustomId("restore_cancel").setLabel("\u274C \u0625\u0644\u063A\u0627\u0621").setStyle(import_discord58.ButtonStyle.Secondary)
   );
   const msg = await message.reply({
     embeds: [warnEmbed(guildId2, `\u0647\u0644 \u062A\u0631\u064A\u062F \u0627\u0633\u062A\u0639\u0627\u062F\u0629 \u0627\u0644\u0646\u0633\u062E\u0629 \`${backupId}\` \u0645\u0646 **${backup.guildName}**\u061F
@@ -120100,7 +120270,7 @@ commands.set("restore", async (message, args) => {
     components: [row]
   });
   try {
-    const interaction = await msg.awaitMessageComponent({ componentType: import_discord57.ComponentType.Button, time: 3e4, filter: (i) => i.user.id === message.author.id });
+    const interaction = await msg.awaitMessageComponent({ componentType: import_discord58.ComponentType.Button, time: 3e4, filter: (i) => i.user.id === message.author.id });
     if (interaction.customId === "restore_cancel") {
       await interaction.update({ embeds: [errorEmbed(guildId2, "\u062A\u0645 \u0627\u0644\u0625\u0644\u063A\u0627\u0621.")], components: [] });
       return;
@@ -120126,218 +120296,35 @@ commands.set("restore", async (message, args) => {
 });
 
 // src/bot/commands/tickets/admin.ts
-var import_discord58 = __toESM(require_src2(), 1);
-var BTN_STYLE = {
-  Primary: import_discord58.ButtonStyle.Primary,
-  Secondary: import_discord58.ButtonStyle.Secondary,
-  Success: import_discord58.ButtonStyle.Success,
-  Danger: import_discord58.ButtonStyle.Danger
-};
+var import_discord59 = __toESM(require_src2(), 1);
 commands.set("admin", async (message) => {
   const guildId2 = message.guild.id;
-  const gd = getGuildData(guildId2);
-  const ts = gd.ticketSettings ?? {};
-  const existingChannelId = ts.openTickets?.[message.author.id];
-  if (existingChannelId) {
-    const existingCh = message.guild.channels.cache.get(existingChannelId);
-    if (existingCh) {
-      return message.reply({ embeds: [errorEmbed(guildId2, `\u0644\u062F\u064A\u0643 \u062A\u0630\u0643\u0631\u0629 \u0645\u0641\u062A\u0648\u062D\u0629 \u0628\u0627\u0644\u0641\u0639\u0644: <#${existingChannelId}>`)] });
-    }
-    const cleanOpen = { ...ts.openTickets ?? {} };
-    delete cleanOpen[message.author.id];
-    updateGuildData(guildId2, { ticketSettings: { ...ts, openTickets: cleanOpen } });
-  }
-  if (ts.blockedUsers?.includes(message.author.id)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0623\u0646\u062A \u0645\u062D\u0638\u0648\u0631 \u0645\u0646 \u0625\u0646\u0634\u0627\u0621 \u062A\u0630\u0627\u0643\u0631.")] });
-  }
-  const structuredCats = ts.categories?.length ? ts.categories : null;
-  const legacyCats = ts.ticketCategories?.length ? ts.ticketCategories.map((n) => ({ id: generateId().slice(0, 6), name: n, emoji: "\u{1F3AB}" })) : null;
-  const allCats = structuredCats ?? legacyCats ?? [
-    { id: "g1", name: "\u062F\u0639\u0645 \u0639\u0627\u0645", emoji: "\u{1F3AB}" },
-    { id: "g2", name: "\u0634\u0643\u0627\u0648\u0649", emoji: "\u{1F4E9}" },
-    { id: "g3", name: "\u0627\u0642\u062A\u0631\u0627\u062D\u0627\u062A", emoji: "\u{1F4A1}" },
-    { id: "g4", name: "\u0623\u062E\u0631\u0649", emoji: "\u{1F4CB}" }
-  ];
-  let selectedCat = null;
-  if (ts.openStyle === "buttons") {
-    const rows = [];
-    let cur = [];
-    for (const cat of allCats.slice(0, 25)) {
-      if (cur.length === 5) {
-        rows.push(new import_discord58.ActionRowBuilder().addComponents(...cur));
-        cur = [];
-      }
-      if (rows.length >= 5) break;
-      const btn = new import_discord58.ButtonBuilder().setCustomId(`pick:${cat.id}`).setLabel(cat.name.slice(0, 80)).setStyle(import_discord58.ButtonStyle.Secondary);
-      if (cat.emoji) {
-        try {
-          btn.setEmoji(cat.emoji);
-        } catch {
-        }
-      }
-      cur.push(btn);
-    }
-    if (cur.length > 0) rows.push(new import_discord58.ActionRowBuilder().addComponents(...cur));
-    const msg = await message.reply({
-      embeds: [createEmbed(guildId2, { title: "\u{1F4E9} \u0641\u062A\u062D \u062A\u0630\u0643\u0631\u0629 \u062C\u062F\u064A\u062F\u0629", description: "\u0627\u062E\u062A\u0631 \u0646\u0648\u0639 \u0627\u0644\u062A\u0630\u0643\u0631\u0629:" })],
-      components: rows
-    });
-    try {
-      const i = await msg.awaitMessageComponent({ componentType: import_discord58.ComponentType.Button, time: 6e4, filter: (i2) => i2.user.id === message.author.id });
-      selectedCat = allCats.find((c) => `pick:${c.id}` === i.customId) ?? null;
-      await i.update({ embeds: [createEmbed(guildId2, { title: "\u23F3 \u062C\u0627\u0631\u064A \u0627\u0644\u0625\u0646\u0634\u0627\u0621..." })], components: [] });
-    } catch {
-      await msg.edit({ embeds: [errorEmbed(guildId2, "\u0627\u0646\u062A\u0647\u0649 \u0627\u0644\u0648\u0642\u062A \u0623\u0648 \u062D\u062F\u062B \u062E\u0637\u0623.")], components: [] });
-      return;
-    }
-  } else {
-    const select = new import_discord58.StringSelectMenuBuilder().setCustomId("ticket_type_select").setPlaceholder("\u0627\u062E\u062A\u0631 \u0646\u0648\u0639 \u0627\u0644\u062A\u0630\u0643\u0631\u0629").addOptions(allCats.slice(0, 25).map((cat) => {
-      const o = { label: cat.name.slice(0, 100), value: cat.id };
-      if (cat.emoji) {
-        try {
-          o.emoji = cat.emoji;
-        } catch {
-        }
-      }
-      return o;
-    }));
-    const msg = await message.reply({
-      embeds: [createEmbed(guildId2, { title: "\u{1F4E9} \u0641\u062A\u062D \u062A\u0630\u0643\u0631\u0629 \u062C\u062F\u064A\u062F\u0629", description: "\u0627\u062E\u062A\u0631 \u0646\u0648\u0639 \u0627\u0644\u062A\u0630\u0643\u0631\u0629 \u0645\u0646 \u0627\u0644\u0642\u0627\u0626\u0645\u0629:" })],
-      components: [new import_discord58.ActionRowBuilder().addComponents(select)]
-    });
-    try {
-      const i = await msg.awaitMessageComponent({ componentType: import_discord58.ComponentType.StringSelect, time: 6e4, filter: (i2) => i2.user.id === message.author.id });
-      selectedCat = allCats.find((c) => c.id === i.values[0]) ?? null;
-      await i.update({ embeds: [createEmbed(guildId2, { title: "\u23F3 \u062C\u0627\u0631\u064A \u0627\u0644\u0625\u0646\u0634\u0627\u0621..." })], components: [] });
-    } catch {
-      await msg.edit({ embeds: [errorEmbed(guildId2, "\u0627\u0646\u062A\u0647\u0649 \u0627\u0644\u0648\u0642\u062A \u0623\u0648 \u062D\u062F\u062B \u062E\u0637\u0623.")], components: [] });
-      return;
-    }
-  }
-  if (!selectedCat) return;
-  const perms = [
-    { id: message.guild.roles.everyone.id, deny: [import_discord58.PermissionFlagsBits.ViewChannel] },
-    { id: message.author.id, allow: [import_discord58.PermissionFlagsBits.ViewChannel, import_discord58.PermissionFlagsBits.SendMessages, import_discord58.PermissionFlagsBits.ReadMessageHistory] },
-    { id: message.client.user.id, allow: [import_discord58.PermissionFlagsBits.ViewChannel, import_discord58.PermissionFlagsBits.SendMessages, import_discord58.PermissionFlagsBits.ManageChannels] }
-  ];
-  if (ts.staffRoleId) {
-    perms.push({ id: ts.staffRoleId, allow: [import_discord58.PermissionFlagsBits.ViewChannel, import_discord58.PermissionFlagsBits.SendMessages, import_discord58.PermissionFlagsBits.ReadMessageHistory] });
-  }
-  const safeName = selectedCat.name.slice(0, 12).toLowerCase().replace(/\s+/g, "-").replace(/[^\w-]/g, "").replace(/-+/g, "-");
-  const ticketName = `ticket-${safeName}-${generateId().slice(0, 4)}`;
-  const topic = ts.categoryTopics?.[selectedCat.name] ?? `\u062A\u0630\u0643\u0631\u0629 [${selectedCat.name}] \u0644\u0640 ${message.author.tag}`;
-  const ticket = await message.guild.channels.create({
-    name: ticketName,
-    type: import_discord58.ChannelType.GuildText,
-    parent: ts.categoryId ?? void 0,
-    permissionOverwrites: perms,
-    topic
-  });
-  updateGuildData(guildId2, {
-    ticketSettings: { ...ts, openTickets: { ...ts.openTickets ?? {}, [message.author.id]: ticket.id } }
-  });
-  const closeBtn = new import_discord58.ButtonBuilder().setCustomId(`ticket_close:${guildId2}:${ticket.id}`).setLabel(ts.closeButtonLabel ?? "\u{1F512} \u0625\u063A\u0644\u0627\u0642").setStyle(BTN_STYLE[ts.closeButtonColor ?? "Danger"] ?? import_discord58.ButtonStyle.Danger);
-  const claimBtn = new import_discord58.ButtonBuilder().setCustomId(`ticket_claim:${guildId2}:${ticket.id}`).setLabel(ts.claimButtonLabel ?? "\u270B \u0627\u0633\u062A\u0644\u0627\u0645").setStyle(BTN_STYLE[ts.claimButtonColor ?? "Primary"] ?? import_discord58.ButtonStyle.Primary);
-  const btnRow = new import_discord58.ActionRowBuilder().addComponents(claimBtn, closeBtn);
-  const openTitle = ts.openedEmbedTitle ?? `\u062A\u0630\u0643\u0631\u0629 \u2014 ${selectedCat.emoji ?? "\u{1F3AB}"} ${selectedCat.name}`;
-  const openDesc = ts.openedEmbedDescription ?? "\u0645\u0631\u062D\u0628\u0627\u064B! \u0627\u0634\u0631\u062D \u0645\u0634\u0643\u0644\u062A\u0643 \u0648\u0633\u064A\u062A\u0648\u0627\u0635\u0644 \u0645\u0639\u0643 \u0641\u0631\u064A\u0642 \u0627\u0644\u062F\u0639\u0645 \u0642\u0631\u064A\u0628\u0627\u064B.";
-  const ping = `${message.author}${ts.staffRoleId ? ` <@&${ts.staffRoleId}>` : ""}`;
-  if (ts.messageStyle === "plain") {
-    await ticket.send({ content: `${ping}
-**${openTitle}**
-${openDesc}`, components: [btnRow] });
-  } else {
-    await ticket.send({
-      content: ping,
-      embeds: [createEmbed(guildId2, {
-        title: openTitle,
-        description: openDesc,
-        fields: [
-          { name: "\u0627\u0644\u0639\u0636\u0648", value: `<@${message.author.id}>`, inline: true },
-          { name: "\u0627\u0644\u0641\u0626\u0629", value: `${selectedCat.emoji ?? "\u{1F3AB}"} ${selectedCat.name}`, inline: true }
-        ],
-        timestamp: true
-      })],
-      components: [btnRow]
-    });
-  }
-  if (ts.logChannelId) {
-    const logCh = message.guild.channels.cache.get(ts.logChannelId);
-    if (logCh?.isTextBased()) {
-      await logCh.send({ embeds: [createEmbed(guildId2, {
-        title: "\u{1F3AB} \u062A\u0630\u0643\u0631\u0629 \u062C\u062F\u064A\u062F\u0629 \u0623\u064F\u0646\u0634\u0626\u062A",
-        fields: [
-          { name: "\u0627\u0644\u0639\u0636\u0648", value: `${message.author.tag} (${message.author.id})`, inline: true },
-          { name: "\u0627\u0644\u0641\u0626\u0629", value: `${selectedCat.emoji ?? "\u{1F3AB}"} ${selectedCat.name}`, inline: true },
-          { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${ticket.id}>`, inline: true }
-        ],
-        color: 5793266,
-        timestamp: true
-      })] }).catch(() => null);
-    }
-  }
-  logToChannel(guildId2, "tickets", createEmbed(guildId2, {
-    title: "\u{1F3AB} \u062A\u0630\u0643\u0631\u0629 \u062C\u062F\u064A\u062F\u0629",
-    fields: [
-      { name: "\u0627\u0644\u0639\u0636\u0648", value: `${message.author.tag} (${message.author.id})`, inline: true },
-      { name: "\u0627\u0644\u0641\u0626\u0629", value: `${selectedCat.emoji ?? "\u{1F3AB}"} ${selectedCat.name}`, inline: true },
-      { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${ticket.id}>`, inline: true }
-    ],
-    color: 5793266,
-    timestamp: true
-  })).catch(() => null);
-  await message.reply({ embeds: [successEmbed(guildId2, `\u2705 \u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u062A\u0630\u0643\u0631\u062A\u0643! <#${ticket.id}>`)] });
-});
-
-// src/bot/commands/tickets/tsettings.ts
-var import_discord59 = __toESM(require_src2(), 1);
-function buildTsEmbed(guildId2) {
-  const gd = getGuildData(guildId2);
-  const ts = gd.ticketSettings ?? {};
-  const cats = ts.categories?.map((c) => `${c.emoji ?? "\u{1F3AB}"} ${c.name}`).join("\n") || "Not set";
-  const ticketImage = ts.ticketImage ?? "Not set";
-  const logChannel = ts.logChannelId ? `<#${ts.logChannelId}>` : "Not set";
-  const receptionChannel = ts.receptionChannelId ? `<#${ts.receptionChannelId}>` : "Not set";
-  return new import_discord59.EmbedBuilder().setTitle("\u0644\u0648\u062D\u0629 \u0627\u0644\u062A\u062D\u0643\u0645 \u0628\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u062A\u0643\u062A").setDescription(
-    `\u0645\u0631\u062D\u0628\u0627\u064B \u0628\u0643 \u0641\u064A \u0644\u0648\u062D\u0629 \u0627\u0644\u062A\u062D\u0643\u0645 \u0627\u0644\u062E\u0627\u0635\u0629 \u0628\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u062A\u0643\u062A. \u0627\u0633\u062A\u062E\u062F\u0645 \u0627\u0644\u0623\u0632\u0631\u0627\u0631 \u0623\u062F\u0646\u0627\u0647 \u0644\u0644\u062A\u062D\u0643\u0645 \u0641\u064A \u0627\u0644\u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0645\u062E\u062A\u0644\u0641\u0629:
-\u0627\u064A \u0627\u0633\u062A\u0641\u0633\u0627\u0631 \u0627\u0648 \u0645\u0633\u0627\u0639\u062F\u0629 \u0642\u0645 \u0628\u0627\u0644\u062A\u0648\u062C\u0647 \u0627\u0644\u0649 \u0627\u0644\u062F\u0639\u0645 \u0627\u0644\u0641\u0646\u064A \u0644\u0644\u0645\u062A\u062C\u0631`
-  ).addFields(
-    { name: "\u0627\u0644\u0643\u0627\u062A\u062C\u0648\u0631\u064A :", value: cats, inline: false },
-    { name: "\u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u0645\u062D\u062F\u062F\u0629 :", value: typeof ticketImage === "string" && ticketImage !== "Not set" ? ticketImage : "Not set", inline: false },
-    { name: "\u0644\u0648\u0642 \u062D\u0630\u0641 \u0627\u0644\u062A\u064A\u0643\u062A :", value: logChannel, inline: false },
-    { name: "\u0634\u0627\u062A \u0627\u0633\u062A\u0644\u0627\u0645 \u0627\u0644\u062A\u064A\u0643\u062A :", value: receptionChannel, inline: false }
-  ).setColor(5793266).setTimestamp();
-}
-function buildTsRows() {
-  const r1 = new import_discord59.ActionRowBuilder().addComponents(
-    new import_discord59.ButtonBuilder().setCustomId("ts_set_category").setLabel("\u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0643\u062A\u0627\u062C\u0648\u0631\u064A").setStyle(import_discord59.ButtonStyle.Secondary),
-    new import_discord59.ButtonBuilder().setCustomId("ts_set_image").setLabel("\u062A\u062D\u062F\u064A\u062F \u0635\u0648\u0631\u0629 \u0627\u0644\u062A\u064A\u0643\u062A").setStyle(import_discord59.ButtonStyle.Secondary)
-  );
-  const r2 = new import_discord59.ActionRowBuilder().addComponents(
-    new import_discord59.ButtonBuilder().setCustomId("ts_set_log").setLabel("\u062A\u062D\u062F\u064A\u062F \u0644\u0648\u0642 \u0627\u0644\u062A\u064A\u0643\u062A").setStyle(import_discord59.ButtonStyle.Secondary),
-    new import_discord59.ButtonBuilder().setCustomId("ts_set_reception").setLabel("\u062A\u062D\u062F\u064A\u062F \u0634\u0627\u062A \u0627\u0633\u062A\u0644\u0627\u0645 \u0627\u0644\u062A\u0643\u062A").setStyle(import_discord59.ButtonStyle.Secondary)
-  );
-  const r3 = new import_discord59.ActionRowBuilder().addComponents(
-    new import_discord59.ButtonBuilder().setCustomId("ts_set_emojis").setLabel("\u062A\u062D\u062F\u064A\u062F \u0627\u064A\u0645\u0648\u062C\u064A\u0627\u062A \u0627\u0644\u0641\u0626\u0627\u062A").setStyle(import_discord59.ButtonStyle.Secondary),
-    new import_discord59.ButtonBuilder().setCustomId("ts_set_receiver").setLabel("\u062A\u062D\u062F\u064A\u062F \u0645\u0646 \u064A\u0633\u062A\u0644\u0645 \u0627\u0644\u062A\u064A\u0643\u062A").setStyle(import_discord59.ButtonStyle.Secondary)
-  );
-  const r4 = new import_discord59.ActionRowBuilder().addComponents(
-    new import_discord59.ButtonBuilder().setCustomId("ts_add_category").setLabel("\u0627\u0636\u0627\u0641\u0647 \u0641\u0626\u0647 \u062C\u062F\u064A\u062F\u0629").setStyle(import_discord59.ButtonStyle.Success),
-    new import_discord59.ButtonBuilder().setCustomId("ts_remove_category").setLabel("\u062D\u0630\u0641 \u0641\u0626\u0629 \u0645\u0648\u062C\u0648\u062F\u0629").setStyle(import_discord59.ButtonStyle.Danger)
-  );
-  const r5 = new import_discord59.ActionRowBuilder().addComponents(
-    new import_discord59.ButtonBuilder().setCustomId("ts_set_topics").setLabel("\u062A\u062D\u062F\u064A\u062F \u0645\u0648\u0627\u0636\u064A\u0639 \u0627\u0644\u0641\u0626\u0627\u062A").setStyle(import_discord59.ButtonStyle.Primary)
-  );
-  return [r1, r2, r3, r4, r5];
-}
-commands.set("tsettings", async (message) => {
-  const guildId2 = message.guild.id;
   if (!message.member.permissions.has(import_discord59.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
-  const embed = buildTsEmbed(guildId2);
-  const rows = buildTsRows();
-  const msg = await message.reply({ embeds: [embed], components: rows });
+  const buildPanel = () => {
+    const gd = getGuildData(guildId2);
+    const ts = gd.ticketSettings ?? {};
+    const openCount = Object.keys(ts.openTickets ?? {}).length;
+    return createEmbed(guildId2, {
+      title: "\u{1F3AB} \u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u062A\u064A\u0643\u062A\u0627\u062A",
+      description: "\u0627\u062E\u062A\u0631 \u0627\u0644\u062E\u064A\u0627\u0631 \u0627\u0644\u0645\u0631\u0627\u062F \u062A\u0639\u062F\u064A\u0644\u0647:",
+      fields: [
+        { name: "\u0627\u0644\u0641\u0626\u0629", value: ts.categoryId ? `<#${ts.categoryId}>` : "\u063A\u064A\u0631 \u0645\u062D\u062F\u062F", inline: true },
+        { name: "\u0642\u0646\u0627\u0629 \u0627\u0644\u0633\u062C\u0644", value: ts.logChannelId ? `<#${ts.logChannelId}>` : "\u063A\u064A\u0631 \u0645\u062D\u062F\u062F", inline: true },
+        { name: "\u0631\u062A\u0628\u0629 \u0627\u0644\u062F\u0639\u0645", value: ts.staffRoleId ? `<@&${ts.staffRoleId}>` : "\u063A\u064A\u0631 \u0645\u062D\u062F\u062F", inline: true },
+        { name: "\u0627\u0644\u062A\u064A\u0643\u062A\u0627\u062A \u0627\u0644\u0645\u0641\u062A\u0648\u062D\u0629", value: `${openCount}`, inline: true }
+      ]
+    });
+  };
+  const row = new import_discord59.ActionRowBuilder().addComponents(
+    new import_discord59.ButtonBuilder().setCustomId("tick_setcat").setLabel("\u0641\u0626\u0629").setStyle(import_discord59.ButtonStyle.Primary),
+    new import_discord59.ButtonBuilder().setCustomId("tick_setlog").setLabel("\u0642\u0646\u0627\u0629 \u0627\u0644\u0633\u062C\u0644").setStyle(import_discord59.ButtonStyle.Primary),
+    new import_discord59.ButtonBuilder().setCustomId("tick_setrole").setLabel("\u0631\u062A\u0628\u0629 \u0627\u0644\u062F\u0639\u0645").setStyle(import_discord59.ButtonStyle.Primary),
+    new import_discord59.ButtonBuilder().setCustomId("tick_panel").setLabel("\u0625\u0646\u0634\u0627\u0621 \u0628\u0627\u0646\u0644").setStyle(import_discord59.ButtonStyle.Success),
+    new import_discord59.ButtonBuilder().setCustomId("tick_close_all").setLabel("\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u0643\u0644").setStyle(import_discord59.ButtonStyle.Danger)
+  );
+  const msg = await message.reply({ embeds: [buildPanel()], components: [row] });
   const collector = msg.createMessageComponentCollector({
     componentType: import_discord59.ComponentType.Button,
     time: 3e5,
@@ -120346,158 +120333,188 @@ commands.set("tsettings", async (message) => {
   collector.on("collect", async (interaction) => {
     const id = interaction.customId;
     const gd = getGuildData(guildId2);
-    const ts = gd.ticketSettings ?? {};
-    if (id === "ts_set_category") {
-      const modal = new import_discord59.ModalBuilder().setCustomId("ts_modal_category").setTitle("\u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0643\u0627\u062A\u064A\u062C\u0648\u0631\u064A");
+    const ts = { ...gd.ticketSettings ?? {} };
+    if (id === "tick_setcat") {
+      const modal = new import_discord59.ModalBuilder().setCustomId("tick_modal_cat").setTitle("\u0641\u0626\u0629 \u0627\u0644\u062A\u064A\u0643\u062A\u0627\u062A");
       modal.addComponents(new import_discord59.ActionRowBuilder().addComponents(
-        new import_discord59.TextInputBuilder().setCustomId("category_id").setLabel("\u0627\u064A\u062F\u064A \u0627\u0644\u0643\u0627\u062A\u064A\u062C\u0648\u0631\u064A (Category ID)").setStyle(import_discord59.TextInputStyle.Short).setRequired(true).setPlaceholder("123456789012345678")
+        new import_discord59.TextInputBuilder().setCustomId("cat_id").setLabel("\u0645\u0639\u0631\u0641 \u0627\u0644\u0641\u0626\u0629").setStyle(import_discord59.TextInputStyle.Short).setRequired(true)
       ));
       await interaction.showModal(modal);
-      const submit = await interaction.awaitModalSubmit({ time: 12e4 }).catch(() => null);
+      const submit = await interaction.awaitModalSubmit({ time: 6e4 }).catch(() => null);
       if (!submit) return;
-      const catId = submit.fields.getTextInputValue("category_id").trim();
-      const channel = message.guild.channels.cache.get(catId);
-      if (!channel) {
-        await submit.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0643\u0627\u062A\u064A\u062C\u0648\u0631\u064A \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")], ephemeral: true });
-        return;
-      }
-      updateGuildData(guildId2, { ticketSettings: { ...ts, categoryId: catId } });
-      await submit.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0643\u0627\u062A\u064A\u062C\u0648\u0631\u064A: **${channel.name}**`)], ephemeral: true });
-    } else if (id === "ts_set_image") {
-      const modal = new import_discord59.ModalBuilder().setCustomId("ts_modal_image").setTitle("\u062A\u062D\u062F\u064A\u062F \u0635\u0648\u0631\u0629 \u0627\u0644\u062A\u064A\u0643\u062A");
-      modal.addComponents(new import_discord59.ActionRowBuilder().addComponents(
-        new import_discord59.TextInputBuilder().setCustomId("image_url").setLabel("\u0631\u0627\u0628\u0637 \u0627\u0644\u0635\u0648\u0631\u0629 (URL)").setStyle(import_discord59.TextInputStyle.Short).setRequired(true).setPlaceholder("https://example.com/ticket.png")
-      ));
-      await interaction.showModal(modal);
-      const submit = await interaction.awaitModalSubmit({ time: 12e4 }).catch(() => null);
-      if (!submit) return;
-      const imageUrl = submit.fields.getTextInputValue("image_url").trim();
-      updateGuildData(guildId2, { ticketSettings: { ...ts, ticketImage: imageUrl } });
-      await submit.reply({ embeds: [successEmbed(guildId2, "\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0635\u0648\u0631\u0629 \u0627\u0644\u062A\u064A\u0643\u062A.")], ephemeral: true });
-    } else if (id === "ts_set_log") {
-      const modal = new import_discord59.ModalBuilder().setCustomId("ts_modal_log").setTitle("\u062A\u062D\u062F\u064A\u062F \u0644\u0648\u0642 \u0627\u0644\u062A\u064A\u0643\u062A");
-      modal.addComponents(new import_discord59.ActionRowBuilder().addComponents(
-        new import_discord59.TextInputBuilder().setCustomId("log_channel_id").setLabel("\u0627\u064A\u062F\u064A \u0642\u0646\u0627\u0629 \u0627\u0644\u0644\u0648\u0642").setStyle(import_discord59.TextInputStyle.Short).setRequired(true).setPlaceholder("123456789012345678")
-      ));
-      await interaction.showModal(modal);
-      const submit = await interaction.awaitModalSubmit({ time: 12e4 }).catch(() => null);
-      if (!submit) return;
-      const chId = submit.fields.getTextInputValue("log_channel_id").trim();
-      if (!message.guild.channels.cache.has(chId)) {
-        await submit.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")], ephemeral: true });
-        return;
-      }
-      updateGuildData(guildId2, { ticketSettings: { ...ts, logChannelId: chId } });
-      await submit.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0642\u0646\u0627\u0629 \u0627\u0644\u0644\u0648\u0642: <#${chId}>`)], ephemeral: true });
-    } else if (id === "ts_set_reception") {
-      const modal = new import_discord59.ModalBuilder().setCustomId("ts_modal_reception").setTitle("\u062A\u062D\u062F\u064A\u062F \u0634\u0627\u062A \u0627\u0633\u062A\u0644\u0627\u0645 \u0627\u0644\u062A\u0643\u062A");
-      modal.addComponents(new import_discord59.ActionRowBuilder().addComponents(
-        new import_discord59.TextInputBuilder().setCustomId("reception_id").setLabel("\u0627\u064A\u062F\u064A \u0627\u0644\u0634\u0627\u062A").setStyle(import_discord59.TextInputStyle.Short).setRequired(true).setPlaceholder("123456789012345678")
-      ));
-      await interaction.showModal(modal);
-      const submit = await interaction.awaitModalSubmit({ time: 12e4 }).catch(() => null);
-      if (!submit) return;
-      const chId = submit.fields.getTextInputValue("reception_id").trim();
-      if (!message.guild.channels.cache.has(chId)) {
-        await submit.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")], ephemeral: true });
-        return;
-      }
-      updateGuildData(guildId2, { ticketSettings: { ...ts, receptionChannelId: chId } });
-      await submit.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0634\u0627\u062A \u0627\u0644\u0627\u0633\u062A\u0644\u0627\u0645: <#${chId}>`)], ephemeral: true });
-    } else if (id === "ts_set_emojis") {
-      const modal = new import_discord59.ModalBuilder().setCustomId("ts_modal_emojis").setTitle("\u062A\u062D\u062F\u064A\u062F \u0627\u064A\u0645\u0648\u062C\u064A\u0627\u062A \u0627\u0644\u0641\u0626\u0627\u062A");
-      modal.addComponents(new import_discord59.ActionRowBuilder().addComponents(
-        new import_discord59.TextInputBuilder().setCustomId("emojis_text").setLabel("\u0627\u0633\u0645 \u0627\u0644\u0641\u0626\u0629 | \u0627\u0644\u0627\u064A\u0645\u0648\u062C\u064A (\u0633\u0637\u0631 \u0644\u0643\u0644 \u0641\u0626\u0629)").setStyle(import_discord59.TextInputStyle.Paragraph).setRequired(true).setPlaceholder("\u062F\u0639\u0645 | \u{1F3AB}\n\u0634\u0643\u0627\u0648\u0649 | \u{1F4E9}")
-      ));
-      await interaction.showModal(modal);
-      const submit = await interaction.awaitModalSubmit({ time: 12e4 }).catch(() => null);
-      if (!submit) return;
-      const text = submit.fields.getTextInputValue("emojis_text");
-      const entries = text.split("\n").map((l) => {
-        const [name, emoji] = l.split("|").map((s) => s.trim());
-        return { name: name ?? "", emoji: emoji ?? "\u{1F3AB}" };
-      }).filter((e) => e.name);
-      const currentCats = ts.categories ?? [];
-      const updatedCats = currentCats.map((cat) => {
-        const entry = entries.find((e) => e.name === cat.name);
-        return entry ? { ...cat, emoji: entry.emoji } : cat;
-      });
-      updateGuildData(guildId2, { ticketSettings: { ...ts, categories: updatedCats } });
-      await submit.reply({ embeds: [successEmbed(guildId2, "\u062A\u0645 \u062A\u062D\u062F\u064A\u062B \u0627\u064A\u0645\u0648\u062C\u064A\u0627\u062A \u0627\u0644\u0641\u0626\u0627\u062A.")], ephemeral: true });
-    } else if (id === "ts_set_receiver") {
-      const modal = new import_discord59.ModalBuilder().setCustomId("ts_modal_receiver").setTitle("\u062A\u062D\u062F\u064A\u062F \u0645\u0646 \u064A\u0633\u062A\u0644\u0645 \u0627\u0644\u062A\u064A\u0643\u062A");
-      modal.addComponents(new import_discord59.ActionRowBuilder().addComponents(
-        new import_discord59.TextInputBuilder().setCustomId("staff_role_id").setLabel("\u0627\u064A\u062F\u064A \u0631\u062A\u0628\u0629 \u0627\u0644\u062F\u0639\u0645 (Staff Role ID)").setStyle(import_discord59.TextInputStyle.Short).setRequired(true).setPlaceholder("123456789012345678")
-      ));
-      await interaction.showModal(modal);
-      const submit = await interaction.awaitModalSubmit({ time: 12e4 }).catch(() => null);
-      if (!submit) return;
-      const roleId = submit.fields.getTextInputValue("staff_role_id").trim();
-      if (!message.guild.roles.cache.has(roleId)) {
-        await submit.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")], ephemeral: true });
-        return;
-      }
-      updateGuildData(guildId2, { ticketSettings: { ...ts, staffRoleId: roleId } });
-      await submit.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u0627\u0633\u062A\u0644\u0627\u0645: <@&${roleId}>`)], ephemeral: true });
-    } else if (id === "ts_add_category") {
-      const modal = new import_discord59.ModalBuilder().setCustomId("ts_modal_add_cat").setTitle("\u0625\u0636\u0627\u0641\u0629 \u0641\u0626\u0629 \u062C\u062F\u064A\u062F\u0629");
-      modal.addComponents(
-        new import_discord59.ActionRowBuilder().addComponents(
-          new import_discord59.TextInputBuilder().setCustomId("cat_name").setLabel("\u0627\u0633\u0645 \u0627\u0644\u0641\u0626\u0629").setStyle(import_discord59.TextInputStyle.Short).setRequired(true).setPlaceholder("\u0645\u062B\u0627\u0644: \u062F\u0639\u0645 \u0641\u0646\u064A")
-        ),
-        new import_discord59.ActionRowBuilder().addComponents(
-          new import_discord59.TextInputBuilder().setCustomId("cat_emoji").setLabel("\u0627\u0644\u0627\u064A\u0645\u0648\u062C\u064A (\u0627\u062E\u062A\u064A\u0627\u0631\u064A)").setStyle(import_discord59.TextInputStyle.Short).setRequired(false).setPlaceholder("\u{1F3AB}")
-        )
-      );
-      await interaction.showModal(modal);
-      const submit = await interaction.awaitModalSubmit({ time: 12e4 }).catch(() => null);
-      if (!submit) return;
-      const catName = submit.fields.getTextInputValue("cat_name").trim();
-      const catEmoji = submit.fields.getTextInputValue("cat_emoji").trim() || "\u{1F3AB}";
-      const cats = [...ts.categories ?? []];
-      if (cats.find((c) => c.name === catName)) {
-        await submit.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0647 \u0627\u0644\u0641\u0626\u0629 \u0645\u0648\u062C\u0648\u062F\u0629 \u0628\u0627\u0644\u0641\u0639\u0644.")], ephemeral: true });
-        return;
-      }
-      const newId = Math.random().toString(36).slice(2, 8);
-      cats.push({ id: newId, name: catName, emoji: catEmoji });
-      updateGuildData(guildId2, { ticketSettings: { ...ts, categories: cats } });
-      await submit.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0641\u0626\u0629 **${catEmoji} ${catName}**`)], ephemeral: true });
-    } else if (id === "ts_remove_category") {
-      const modal = new import_discord59.ModalBuilder().setCustomId("ts_modal_remove_cat").setTitle("\u062D\u0630\u0641 \u0641\u0626\u0629 \u0645\u0648\u062C\u0648\u062F\u0629");
-      modal.addComponents(new import_discord59.ActionRowBuilder().addComponents(
-        new import_discord59.TextInputBuilder().setCustomId("cat_name_remove").setLabel("\u0627\u0633\u0645 \u0627\u0644\u0641\u0626\u0629 \u0644\u0644\u062D\u0630\u0641").setStyle(import_discord59.TextInputStyle.Short).setRequired(true).setPlaceholder("\u0627\u0633\u0645 \u0627\u0644\u0641\u0626\u0629...")
-      ));
-      await interaction.showModal(modal);
-      const submit = await interaction.awaitModalSubmit({ time: 12e4 }).catch(() => null);
-      if (!submit) return;
-      const catName = submit.fields.getTextInputValue("cat_name_remove").trim();
-      const cats = (ts.categories ?? []).filter((c) => c.name !== catName);
-      if (cats.length === (ts.categories ?? []).length) {
+      const catId = submit.fields.getTextInputValue("cat_id").trim();
+      const cat = message.guild.channels.cache.get(catId);
+      if (!cat || cat.type !== import_discord59.ChannelType.GuildCategory) {
         await submit.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0641\u0626\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")], ephemeral: true });
         return;
       }
-      updateGuildData(guildId2, { ticketSettings: { ...ts, categories: cats } });
-      await submit.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062D\u0630\u0641 \u0627\u0644\u0641\u0626\u0629 **${catName}**`)], ephemeral: true });
-    } else if (id === "ts_set_topics") {
-      const modal = new import_discord59.ModalBuilder().setCustomId("ts_modal_topics").setTitle("\u062A\u062D\u062F\u064A\u062F \u0645\u0648\u0627\u0636\u064A\u0639 \u0627\u0644\u0641\u0626\u0627\u062A");
+      ts.categoryId = catId;
+      updateGuildData(guildId2, { ticketSettings: ts });
+      await submit.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0641\u0626\u0629 \u0627\u0644\u062A\u064A\u0643\u062A\u0627\u062A: <#${catId}>`)], ephemeral: true });
+      await msg.edit({ embeds: [buildPanel()] });
+      return;
+    }
+    if (id === "tick_setlog") {
+      const modal = new import_discord59.ModalBuilder().setCustomId("tick_modal_log").setTitle("\u0642\u0646\u0627\u0629 \u0633\u062C\u0644 \u0627\u0644\u062A\u064A\u0643\u062A\u0627\u062A");
       modal.addComponents(new import_discord59.ActionRowBuilder().addComponents(
-        new import_discord59.TextInputBuilder().setCustomId("topics_text").setLabel("\u0627\u0633\u0645 \u0627\u0644\u0641\u0626\u0629 | \u0627\u0644\u0645\u0648\u0636\u0648\u0639 (\u0633\u0637\u0631 \u0644\u0643\u0644 \u0641\u0626\u0629)").setStyle(import_discord59.TextInputStyle.Paragraph).setRequired(true).setPlaceholder("\u062F\u0639\u0645 | \u0645\u0648\u0627\u0636\u064A\u0639 \u0627\u0644\u062F\u0639\u0645 \u0627\u0644\u0641\u0646\u064A\n\u0634\u0643\u0627\u0648\u0649 | \u062A\u0642\u062F\u064A\u0645 \u0627\u0644\u0634\u0643\u0627\u0648\u0649")
+        new import_discord59.TextInputBuilder().setCustomId("log_id").setLabel("\u0645\u0639\u0631\u0641 \u0627\u0644\u0642\u0646\u0627\u0629").setStyle(import_discord59.TextInputStyle.Short).setRequired(true)
       ));
       await interaction.showModal(modal);
-      const submit = await interaction.awaitModalSubmit({ time: 12e4 }).catch(() => null);
+      const submit = await interaction.awaitModalSubmit({ time: 6e4 }).catch(() => null);
       if (!submit) return;
-      const text = submit.fields.getTextInputValue("topics_text");
-      const topics = {};
-      for (const line of text.split("\n")) {
-        const [name, topic] = line.split("|").map((s) => s.trim());
-        if (name && topic) topics[name] = topic;
+      const logId = submit.fields.getTextInputValue("log_id").trim();
+      const logCh = message.guild.channels.cache.get(logId);
+      if (!logCh?.isTextBased()) {
+        await submit.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")], ephemeral: true });
+        return;
       }
-      updateGuildData(guildId2, { ticketSettings: { ...ts, categoryTopics: topics } });
-      await submit.reply({ embeds: [successEmbed(guildId2, "\u062A\u0645 \u062A\u062D\u062F\u064A\u062B \u0645\u0648\u0627\u0636\u064A\u0639 \u0627\u0644\u0641\u0626\u0627\u062A.")], ephemeral: true });
+      ts.logChannelId = logId;
+      updateGuildData(guildId2, { ticketSettings: ts });
+      await submit.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0642\u0646\u0627\u0629 \u0633\u062C\u0644 \u0627\u0644\u062A\u064A\u0643\u062A\u0627\u062A: <#${logId}>`)], ephemeral: true });
+      await msg.edit({ embeds: [buildPanel()] });
+      return;
     }
-    const updatedEmbed = buildTsEmbed(guildId2);
-    await msg.edit({ embeds: [updatedEmbed], components: buildTsRows() }).catch(() => null);
+    if (id === "tick_setrole") {
+      const modal = new import_discord59.ModalBuilder().setCustomId("tick_modal_role").setTitle("\u0631\u062A\u0628\u0629 \u062F\u0639\u0645 \u0627\u0644\u062A\u064A\u0643\u062A\u0627\u062A");
+      modal.addComponents(new import_discord59.ActionRowBuilder().addComponents(
+        new import_discord59.TextInputBuilder().setCustomId("role_id").setLabel("\u0645\u0639\u0631\u0641 \u0627\u0644\u0631\u062A\u0628\u0629").setStyle(import_discord59.TextInputStyle.Short).setRequired(true)
+      ));
+      await interaction.showModal(modal);
+      const submit = await interaction.awaitModalSubmit({ time: 6e4 }).catch(() => null);
+      if (!submit) return;
+      const roleId = submit.fields.getTextInputValue("role_id").trim();
+      const role = message.guild.roles.cache.get(roleId);
+      if (!role) {
+        await submit.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")], ephemeral: true });
+        return;
+      }
+      ts.staffRoleId = roleId;
+      updateGuildData(guildId2, { ticketSettings: ts });
+      await submit.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u062F\u0639\u0645: <@&${roleId}>`)], ephemeral: true });
+      await msg.edit({ embeds: [buildPanel()] });
+      return;
+    }
+    if (id === "tick_panel") {
+      await interaction.deferUpdate();
+      if (!message.channel.isTextBased()) return;
+      const panelEmbed = createEmbed(guildId2, {
+        title: "\u{1F3AB} \u0641\u062A\u062D \u062A\u064A\u0643\u062A",
+        description: "\u0627\u0636\u063A\u0637 \u0639\u0644\u0649 \u0627\u0644\u0632\u0631 \u0623\u062F\u0646\u0627\u0647 \u0644\u0641\u062A\u062D \u062A\u064A\u0643\u062A \u062F\u0639\u0645.",
+        color: 5793266
+      });
+      const panelRow = new import_discord59.ActionRowBuilder().addComponents(
+        new import_discord59.ButtonBuilder().setCustomId("open_ticket").setLabel("\u{1F3AB} \u0627\u0641\u062A\u062D \u062A\u064A\u0643\u062A").setStyle(import_discord59.ButtonStyle.Success)
+      );
+      await message.channel.send({ embeds: [panelEmbed], components: [panelRow] });
+      return;
+    }
+    if (id === "tick_close_all") {
+      await interaction.deferUpdate();
+      const openTickets = { ...ts.openTickets ?? {} };
+      for (const channelId of Object.keys(openTickets)) {
+        const ch = message.guild.channels.cache.get(channelId);
+        if (ch) await ch.delete().catch(() => null);
+      }
+      ts.openTickets = {};
+      updateGuildData(guildId2, { ticketSettings: ts });
+      await msg.edit({ embeds: [buildPanel()], components: [row] });
+      return;
+    }
+  });
+  collector.on("end", () => {
+    msg.edit({ components: [] }).catch(() => null);
+  });
+});
+
+// src/bot/commands/tickets/tsend.ts
+var import_discord60 = __toESM(require_src2(), 1);
+commands.set("tsend", async (message) => {
+  if (!message.member.permissions.has(import_discord60.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0633\u062A\u062E\u062F\u0627\u0645 \u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631.");
+  }
+  const result = await sendReceptionMessage(message.guild.id, message.client);
+  if (!result.ok) {
+    return replyError(message, result.error ?? "\u0641\u0634\u0644 \u0625\u0631\u0633\u0627\u0644 \u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u062A\u0630\u0627\u0643\u0631.");
+  }
+  await message.reply({ embeds: [successEmbed(message.guild.id, "\u2705 \u062A\u0645 \u0625\u0631\u0633\u0627\u0644 \u0631\u0633\u0627\u0644\u0629 \u0641\u062A\u062D \u0627\u0644\u062A\u0630\u0643\u0631\u0629 \u0628\u0646\u062C\u0627\u062D \u0641\u064A \u0642\u0646\u0627\u0629 \u0627\u0644\u0627\u0633\u062A\u0642\u0628\u0627\u0644.")] });
+});
+
+// src/bot/commands/tickets/tsettings.ts
+var import_discord61 = __toESM(require_src2(), 1);
+commands.set("tsettings", async (message) => {
+  const guildId2 = message.guild.id;
+  if (!message.member.permissions.has(import_discord61.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
+  }
+  const gd = getGuildData(guildId2);
+  const buildEmbed2 = () => createEmbed(guildId2, {
+    title: "\u2699\uFE0F \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0627\u0644\u0633\u064A\u0631\u0641\u0631",
+    fields: [
+      { name: "\u{1F524} \u0627\u0644\u0628\u0631\u064A\u0641\u064A\u0643\u0633", value: `\`${gd.prefix ?? "!"}\``, inline: true },
+      { name: "\u{1F310} \u0648\u0636\u0639 \u0627\u0644\u0625\u064A\u0645\u0628\u064A\u062F", value: gd.embedMode ? "\u2705 \u0645\u0641\u0639\u0644" : "\u274C \u0645\u0639\u0637\u0644", inline: true },
+      { name: "\u{1F6E1}\uFE0F \u0627\u0644\u062D\u0645\u0627\u064A\u0629", value: gd.toggleProtection ? "\u2705 \u0645\u0641\u0639\u0644\u0629" : "\u274C \u0645\u0639\u0637\u0644\u0629", inline: true },
+      { name: "\u{1F44B} \u0627\u0644\u062A\u0631\u062D\u064A\u0628", value: gd.welcomeEnabled ? "\u2705 \u0645\u0641\u0639\u0644" : "\u274C \u0645\u0639\u0637\u0644", inline: true },
+      { name: "\u{1F3A8} \u0627\u0644\u0623\u0644\u0648\u0627\u0646", value: gd.colorSystemEnabled ? "\u2705 \u0645\u0641\u0639\u0644" : "\u274C \u0645\u0639\u0637\u0644", inline: true }
+    ]
+  });
+  const row1 = new import_discord61.ActionRowBuilder().addComponents(
+    new import_discord61.ButtonBuilder().setCustomId("ts_prefix").setLabel("\u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0628\u0631\u064A\u0641\u064A\u0643\u0633").setStyle(import_discord61.ButtonStyle.Primary),
+    new import_discord61.ButtonBuilder().setCustomId("ts_embed").setLabel("\u062A\u0628\u062F\u064A\u0644 \u0627\u0644\u0625\u064A\u0645\u0628\u064A\u062F").setStyle(import_discord61.ButtonStyle.Secondary),
+    new import_discord61.ButtonBuilder().setCustomId("ts_protection").setLabel("\u062A\u0628\u062F\u064A\u0644 \u0627\u0644\u062D\u0645\u0627\u064A\u0629").setStyle(import_discord61.ButtonStyle.Secondary),
+    new import_discord61.ButtonBuilder().setCustomId("ts_welcome").setLabel("\u062A\u0628\u062F\u064A\u0644 \u0627\u0644\u062A\u0631\u062D\u064A\u0628").setStyle(import_discord61.ButtonStyle.Secondary),
+    new import_discord61.ButtonBuilder().setCustomId("ts_colors").setLabel("\u062A\u0628\u062F\u064A\u0644 \u0627\u0644\u0623\u0644\u0648\u0627\u0646").setStyle(import_discord61.ButtonStyle.Secondary)
+  );
+  const msg = await message.reply({ embeds: [buildEmbed2()], components: [row1] });
+  const collector = msg.createMessageComponentCollector({
+    componentType: import_discord61.ComponentType.Button,
+    time: 3e5,
+    filter: (i) => i.user.id === message.author.id
+  });
+  collector.on("collect", async (interaction) => {
+    const id = interaction.customId;
+    if (id === "ts_prefix") {
+      const modal = new import_discord61.ModalBuilder().setCustomId("ts_modal_prefix").setTitle("\u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0628\u0631\u064A\u0641\u064A\u0643\u0633");
+      modal.addComponents(new import_discord61.ActionRowBuilder().addComponents(
+        new import_discord61.TextInputBuilder().setCustomId("prefix_val").setLabel("\u0627\u0644\u0628\u0631\u064A\u0641\u064A\u0643\u0633 \u0627\u0644\u062C\u062F\u064A\u062F").setStyle(import_discord61.TextInputStyle.Short).setRequired(true).setMaxLength(10)
+      ));
+      await interaction.showModal(modal);
+      const submit = await interaction.awaitModalSubmit({ time: 6e4 }).catch(() => null);
+      if (!submit) return;
+      const prefix = submit.fields.getTextInputValue("prefix_val").trim();
+      updateGuildData(guildId2, { prefix });
+      gd.prefix = prefix;
+      await submit.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0628\u0631\u064A\u0641\u064A\u0643\u0633 \u0625\u0644\u0649 \`${prefix}\``)], ephemeral: true });
+      await msg.edit({ embeds: [buildEmbed2()] });
+      return;
+    }
+    if (id === "ts_embed") {
+      const newVal = !(gd.embedMode ?? false);
+      updateGuildData(guildId2, { embedMode: newVal });
+      gd.embedMode = newVal;
+      await interaction.update({ embeds: [buildEmbed2()], components: [row1] });
+      return;
+    }
+    if (id === "ts_protection") {
+      const newVal = !(gd.toggleProtection ?? false);
+      updateGuildData(guildId2, { toggleProtection: newVal });
+      gd.toggleProtection = newVal;
+      await interaction.update({ embeds: [buildEmbed2()], components: [row1] });
+      return;
+    }
+    if (id === "ts_welcome") {
+      const newVal = !(gd.welcomeEnabled ?? false);
+      updateGuildData(guildId2, { welcomeEnabled: newVal });
+      gd.welcomeEnabled = newVal;
+      await interaction.update({ embeds: [buildEmbed2()], components: [row1] });
+      return;
+    }
+    if (id === "ts_colors") {
+      const newVal = !(gd.colorSystemEnabled ?? false);
+      updateGuildData(guildId2, { colorSystemEnabled: newVal });
+      gd.colorSystemEnabled = newVal;
+      await interaction.update({ embeds: [buildEmbed2()], components: [row1] });
+      return;
+    }
   });
   collector.on("end", () => {
     msg.edit({ components: [] }).catch(() => null);
@@ -120505,66 +120522,82 @@ commands.set("tsettings", async (message) => {
 });
 
 // src/bot/commands/tickets/add.ts
-var import_discord60 = __toESM(require_src2(), 1);
+var import_discord62 = __toESM(require_src2(), 1);
 commands.set("add", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord60.PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord62.PermissionFlagsBits.ManageChannels)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const target = message.mentions.members?.first() ?? (args[0] ? await getMember(message.guild, args[0]) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
-  await message.channel.permissionOverwrites.edit(target, { ViewChannel: true, SendMessages: true });
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 **${target.user.username}** \u0644\u0644\u062A\u0630\u0643\u0631\u0629.`)] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
+  try {
+    await message.channel.permissionOverwrites.edit(target, { ViewChannel: true, SendMessages: true });
+    await sendSuccess(message, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 ${target.user.username} \u0644\u0644\u062A\u064A\u0643\u062A.`);
+  } catch {
+    await replyError(message, "\u0641\u0634\u0644 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0639\u0636\u0648.");
+  }
 });
 
 // src/bot/commands/tickets/remove.ts
-var import_discord61 = __toESM(require_src2(), 1);
+var import_discord63 = __toESM(require_src2(), 1);
 commands.set("remove", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord61.PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord63.PermissionFlagsBits.ManageChannels)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const target = message.mentions.members?.first() ?? (args[0] ? await getMember(message.guild, args[0]) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
-  await message.channel.permissionOverwrites.edit(target, { ViewChannel: false });
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 **${target.user.username}** \u0645\u0646 \u0627\u0644\u062A\u0630\u0643\u0631\u0629.`)] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
+  try {
+    await message.channel.permissionOverwrites.delete(target);
+    await sendSuccess(message, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 ${target.user.username} \u0645\u0646 \u0627\u0644\u062A\u064A\u0643\u062A.`);
+  } catch {
+    await replyError(message, "\u0641\u0634\u0644 \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0639\u0636\u0648.");
+  }
 });
 
 // src/bot/commands/tickets/close.ts
+var import_discord64 = __toESM(require_src2(), 1);
 commands.set("close", async (message) => {
   const guildId2 = message.guild.id;
-  if (!message.channel.name?.startsWith("ticket-")) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0647 \u0627\u0644\u0642\u0646\u0627\u0629 \u0644\u064A\u0633\u062A \u062A\u0630\u0643\u0631\u0629.")] });
+  if (!message.member.permissions.has(import_discord64.PermissionFlagsBits.ManageChannels)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const gd = getGuildData(guildId2);
-  const ts = gd.ticketSettings ?? {};
-  const canClose = ts.staffRoleId && message.member.roles.cache.has(ts.staffRoleId) || message.member.permissions.has(8n) || gd.owners?.includes(message.author.id);
-  if (!canClose) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629 \u0625\u063A\u0644\u0627\u0642 \u0647\u0630\u0647 \u0627\u0644\u062A\u0630\u0643\u0631\u0629.")] });
+  const openTickets = { ...gd.ticketSettings?.openTickets ?? {} };
+  const ticketChannelId = message.channel.id;
+  if (!openTickets[ticketChannelId]) {
+    return replyError(message, "\u0647\u0630\u0647 \u0627\u0644\u0642\u0646\u0627\u0629 \u0644\u064A\u0633\u062A \u062A\u064A\u0643\u062A\u0627\u064B.");
   }
-  await closeTicket(message.channel, message.author.tag, guildId2);
+  try {
+    delete openTickets[ticketChannelId];
+    updateGuildData(guildId2, { ticketSettings: { ...gd.ticketSettings ?? {}, openTickets } });
+    await message.channel.delete(`\u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u062A\u064A\u0643\u062A \u0628\u0648\u0627\u0633\u0637\u0629 ${message.author.username}`);
+  } catch {
+    await replyError(message, "\u0641\u0634\u0644 \u0625\u063A\u0644\u0627\u0642 \u0627\u0644\u062A\u064A\u0643\u062A.");
+  }
 });
 
 // src/bot/commands/tickets/tblock.ts
-var import_discord62 = __toESM(require_src2(), 1);
+var import_discord65 = __toESM(require_src2(), 1);
 commands.set("tblock", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord62.PermissionFlagsBits.ManageChannels)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord65.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
-  const target = message.mentions.users.first() ?? (args[0] ? await message.client.users.fetch(args[0]).catch(() => null) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.")] });
+  const target = message.mentions.members?.first() ?? (args[0] ? await getMember(message.guild, args[0]) : null);
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   const gd = getGuildData(guildId2);
-  const ts = gd.ticketSettings ?? {};
+  const ts = { ...gd.ticketSettings ?? {} };
   const blocked = [...ts.blockedUsers ?? []];
   if (blocked.includes(target.id)) {
-    blocked.splice(blocked.indexOf(target.id), 1);
-    updateGuildData(guildId2, { ticketSettings: { ...ts, blockedUsers: blocked } });
-    return message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 **${target.username}** \u0645\u0646 \u0627\u0644\u062D\u0638\u0631.`)] });
+    ts.blockedUsers = blocked.filter((id) => id !== target.id);
+    updateGuildData(guildId2, { ticketSettings: ts });
+    return sendSuccess(message, `\u062A\u0645 \u0625\u0644\u063A\u0627\u0621 \u062D\u0638\u0631 **${target.user.username}** \u0645\u0646 \u0627\u0644\u062A\u064A\u0643\u062A\u0627\u062A.`);
   }
   blocked.push(target.id);
-  updateGuildData(guildId2, { ticketSettings: { ...ts, blockedUsers: blocked } });
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062D\u0638\u0631 **${target.username}** \u0645\u0646 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u062A\u0630\u0627\u0643\u0631.`)] });
+  ts.blockedUsers = blocked;
+  updateGuildData(guildId2, { ticketSettings: ts });
+  await sendSuccess(message, `\u062A\u0645 \u062D\u0638\u0631 **${target.user.username}** \u0645\u0646 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u062A\u064A\u0643\u062A\u0627\u062A.`);
 });
 
 // src/bot/commands/tickets/tblocked.ts
@@ -120572,212 +120605,216 @@ commands.set("tblocked", async (message) => {
   const guildId2 = message.guild.id;
   const gd = getGuildData(guildId2);
   const blocked = gd.ticketSettings?.blockedUsers ?? [];
-  const list = blocked.map((id) => `<@${id}>`).join(", ") || "\u0644\u0627 \u064A\u0648\u062C\u062F";
-  await message.channel.send({ embeds: [infoEmbed(guildId2, `\u0627\u0644\u0645\u062D\u0638\u0648\u0631\u0648\u0646 \u0645\u0646 \u0627\u0644\u062A\u0630\u0627\u0643\u0631:
-${list}`)] });
+  const list = blocked.length ? blocked.map((id) => `<@${id}>`).join(", ") : "\u0644\u0627 \u064A\u0648\u062C\u062F";
+  await sendInfo(message, `\u0627\u0644\u0645\u062D\u0638\u0648\u0631\u0648\u0646 \u0645\u0646 \u0627\u0644\u062A\u064A\u0643\u062A\u0627\u062A:
+${list}`);
 });
 
 // src/bot/commands/tickets/tclaim.ts
 commands.set("tclaim", async (message) => {
-  const guildId2 = message.guild.id;
-  if (!message.channel.name?.startsWith("ticket-")) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0647 \u0627\u0644\u0642\u0646\u0627\u0629 \u0644\u064A\u0633\u062A \u062A\u0630\u0643\u0631\u0629.")] });
-  }
-  await message.channel.send({ embeds: [infoEmbed(guildId2, `\u270B \u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0627\u0644\u062A\u0630\u0643\u0631\u0629 \u0628\u0648\u0627\u0633\u0637\u0629 **${message.author.username}**.`)] });
-  const gd = getGuildData(guildId2);
-  const ts = { ...gd.ticketSettings ?? {} };
-  const points = { ...ts.claimPoints ?? {}, [message.author.id]: (ts.claimPoints?.[message.author.id] ?? 0) + 1 };
-  updateGuildData(guildId2, { ticketSettings: { ...ts, claimPoints: points } });
+  await sendInfo(message, `\u062A\u0645 \u0627\u0633\u062A\u0644\u0627\u0645 \u0627\u0644\u062A\u064A\u0643\u062A \u0628\u0648\u0627\u0633\u0637\u0629 ${message.author.username}.`);
 });
 
 // src/bot/commands/tickets/ptick.ts
 commands.set("ptick", async (message) => {
   const guildId2 = message.guild.id;
   const gd = getGuildData(guildId2);
-  const points = gd.ticketSettings?.claimPoints ?? {};
-  const sorted = Object.entries(points).sort((a, b) => b[1] - a[1]).slice(0, 10);
-  const lines = sorted.map(([id, p], i) => `**${i + 1}.** <@${id}> \u2014 ${p} \u0646\u0642\u0637\u0629`).join("\n") || "\u0644\u0627 \u062A\u0648\u062C\u062F \u0646\u0642\u0627\u0637";
-  await message.channel.send({ embeds: [createEmbed(guildId2, { title: "\u{1F3C6} \u062A\u0631\u062A\u064A\u0628 \u0646\u0642\u0627\u0637 \u0627\u0644\u062A\u0630\u0627\u0643\u0631", description: lines })] });
+  const claimPoints = gd.ticketSettings?.claimPoints ?? {};
+  if (!Object.keys(claimPoints).length) {
+    return sendCustom(message, { title: "\u0646\u0642\u0627\u0637 \u0627\u0644\u062F\u0639\u0645", description: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0646\u0642\u0627\u0637." });
+  }
+  const sorted = Object.entries(claimPoints).sort((a, b) => b[1] - a[1]);
+  const lines = sorted.map(([id, pts], i) => `**${i + 1}.** <@${id}> \u2014 **${pts}** \u0646\u0642\u0637\u0629`).join("\n");
+  await sendCustom(message, {
+    title: "\u{1F3C6} \u0646\u0642\u0627\u0637 \u0627\u0644\u062F\u0639\u0645",
+    description: lines.slice(0, 4e3)
+  });
 });
 
 // src/bot/commands/tickets/upoints.ts
-commands.set("upoints", async (message) => {
+commands.set("upoints", async (message, args) => {
   const guildId2 = message.guild.id;
+  const target = message.mentions.members?.first() ?? (args[0] ? await getMember(message.guild, args[0]) : void 0) ?? message.member;
   const gd = getGuildData(guildId2);
-  const points = gd.ticketSettings?.claimPoints?.[message.author.id] ?? 0;
-  await message.reply({ embeds: [infoEmbed(guildId2, `\u0646\u0642\u0627\u0637\u0643 \u0645\u0646 \u0627\u0644\u062A\u0630\u0627\u0643\u0631: **${points}** \u0646\u0642\u0637\u0629.`)] });
+  const pts = (gd.ticketSettings?.claimPoints ?? {})[target.id] ?? 0;
+  await replyInfo(message, `\u0646\u0642\u0627\u0637 **${target.user.username}**: **${pts}**`);
 });
 
 // src/bot/commands/tickets/dlpoints.ts
-var import_discord63 = __toESM(require_src2(), 1);
-commands.set("dlpoints", async (message) => {
+var import_discord66 = __toESM(require_src2(), 1);
+commands.set("dlpoints", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord63.PermissionFlagsBits.Administrator)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord66.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
+  const target = message.mentions.members?.first() ?? (args[0] ? await getMember(message.guild, args[0]) : null);
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   const gd = getGuildData(guildId2);
-  const ts = { ...gd.ticketSettings ?? {}, claimPoints: {} };
+  const ts = { ...gd.ticketSettings ?? {} };
+  const claimPoints = { ...ts.claimPoints ?? {} };
+  claimPoints[target.id] = 0;
+  ts.claimPoints = claimPoints;
   updateGuildData(guildId2, { ticketSettings: ts });
-  await message.channel.send({ embeds: [successEmbed(guildId2, "\u062A\u0645 \u062D\u0630\u0641 \u062C\u0645\u064A\u0639 \u0646\u0642\u0627\u0637 \u0627\u0644\u062A\u0630\u0627\u0643\u0631.")] });
+  await sendSuccess(message, `\u062A\u0645 \u062D\u0630\u0641 \u0646\u0642\u0627\u0637 **${target.user.username}**.`);
 });
 
 // src/bot/commands/tickets/apoints.ts
-var import_discord64 = __toESM(require_src2(), 1);
+var import_discord67 = __toESM(require_src2(), 1);
 commands.set("apoints", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord64.PermissionFlagsBits.Administrator)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord67.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
-  const target = message.mentions.users.first() ?? (args[0] ? await message.client.users.fetch(args[0]).catch(() => null) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.")] });
-  const amountStr = message.mentions.users.first() ? args[1] : args[1] ?? args[0];
-  const amount = parseInt(amountStr ?? "");
-  if (isNaN(amount)) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0643\u062A\u0628 \u0639\u062F\u062F\u0627\u064B.")] });
+  const target = message.mentions.members?.first() ?? (args[0] ? await getMember(message.guild, args[0]) : null);
+  const pointsArg = message.mentions.members?.first() ? args[1] : args[1] ?? args[0];
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
+  const points = parseInt(pointsArg ?? "1");
+  if (isNaN(points)) return replyError(message, "\u062D\u062F\u062F \u0639\u062F\u062F \u0627\u0644\u0646\u0642\u0627\u0637.");
   const gd = getGuildData(guildId2);
   const ts = { ...gd.ticketSettings ?? {} };
-  const points = { ...ts.claimPoints ?? {}, [target.id]: (ts.claimPoints?.[target.id] ?? 0) + amount };
-  updateGuildData(guildId2, { ticketSettings: { ...ts, claimPoints: points } });
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 **${amount}** \u0646\u0642\u0637\u0629 \u0644\u0640 **${target.username}**.`)] });
+  const claimPoints = { ...ts.claimPoints ?? {} };
+  claimPoints[target.id] = (claimPoints[target.id] ?? 0) + points;
+  ts.claimPoints = claimPoints;
+  updateGuildData(guildId2, { ticketSettings: ts });
+  await sendSuccess(message, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 **${points}** \u0646\u0642\u0637\u0629 \u0644\u0640 **${target.user.username}**. \u0627\u0644\u0645\u062C\u0645\u0648\u0639: **${claimPoints[target.id]}**.`);
 });
 
 // src/bot/commands/settings/setprefix.ts
-var import_discord65 = __toESM(require_src2(), 1);
+var import_discord68 = __toESM(require_src2(), 1);
 commands.set("setprefix", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (message.guild.ownerId !== message.author.id && !message.member.permissions.has(import_discord65.PermissionFlagsBits.Administrator)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637.")] });
+  if (message.guild.ownerId !== message.author.id && !message.member.permissions.has(import_discord68.PermissionFlagsBits.Administrator)) {
+    return replyError(message, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637.");
   }
   const prefix = args[0];
-  if (!prefix) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0643\u062A\u0628 \u0627\u0644\u0628\u0631\u064A\u0641\u064A\u0643\u0633 \u0627\u0644\u062C\u062F\u064A\u062F.")] });
+  if (!prefix) return replyError(message, "\u0627\u0643\u062A\u0628 \u0627\u0644\u0628\u0631\u064A\u0641\u064A\u0643\u0633 \u0627\u0644\u062C\u062F\u064A\u062F.");
   updateGuildData(guildId2, { prefix });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0628\u0631\u064A\u0641\u064A\u0643\u0633 \u0625\u0644\u0649: \`${prefix}\``)] });
+  await replySuccess(message, `\u062A\u0645 \u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0628\u0631\u064A\u0641\u064A\u0643\u0633 \u0625\u0644\u0649: \`${prefix}\``);
 });
 
 // src/bot/commands/settings/antispam.ts
-var import_discord66 = __toESM(require_src2(), 1);
+var import_discord69 = __toESM(require_src2(), 1);
 commands.set("antispam", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord66.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord69.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const gd = getGuildData(guildId2);
-  const current = gd.antispam ?? false;
-  const on = args[0]?.toLowerCase() === "on" ? true : args[0]?.toLowerCase() === "off" ? false : !current;
+  const on = args[0]?.toLowerCase() === "on" ? true : args[0]?.toLowerCase() === "off" ? false : !(gd.antispam ?? false);
   updateGuildData(guildId2, { antispam: on });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0627\u0644\u0623\u0646\u062A\u064A \u0633\u0628\u0627\u0645.`)] });
+  await replySuccess(message, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0627\u0644\u0623\u0646\u062A\u064A \u0633\u0628\u0627\u0645.`);
 });
 
 // src/bot/commands/settings/antilink.ts
-var import_discord67 = __toESM(require_src2(), 1);
+var import_discord70 = __toESM(require_src2(), 1);
 commands.set("antilink", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord67.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord70.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const gd = getGuildData(guildId2);
   const on = args[0]?.toLowerCase() === "on" ? true : args[0]?.toLowerCase() === "off" ? false : !(gd.antilink ?? false);
   updateGuildData(guildId2, { antilink: on });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0627\u0644\u0623\u0646\u062A\u064A \u0644\u064A\u0646\u0643.`)] });
+  await replySuccess(message, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0627\u0644\u0623\u0646\u062A\u064A \u0644\u064A\u0646\u0643.`);
 });
 
 // src/bot/commands/settings/antibot.ts
-var import_discord68 = __toESM(require_src2(), 1);
+var import_discord71 = __toESM(require_src2(), 1);
 commands.set("antibot", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord68.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord71.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const gd = getGuildData(guildId2);
   const on = args[0]?.toLowerCase() === "on" ? true : args[0]?.toLowerCase() === "off" ? false : !(gd.antibot ?? false);
   updateGuildData(guildId2, { antibot: on });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0627\u0644\u0623\u0646\u062A\u064A \u0628\u0648\u062A.`)] });
+  await replySuccess(message, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0627\u0644\u0623\u0646\u062A\u064A \u0628\u0648\u062A.`);
 });
 
 // src/bot/commands/settings/antigif.ts
-var import_discord69 = __toESM(require_src2(), 1);
+var import_discord72 = __toESM(require_src2(), 1);
 commands.set("antigif", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord69.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord72.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const gd = getGuildData(guildId2);
   const on = args[0]?.toLowerCase() === "on" ? true : args[0]?.toLowerCase() === "off" ? false : !(gd.antigif ?? false);
   updateGuildData(guildId2, { antigif: on });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0627\u0644\u0623\u0646\u062A\u064A \u062C\u064A\u0641.`)] });
+  await replySuccess(message, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0627\u0644\u0623\u0646\u062A\u064A \u062C\u064A\u0641.`);
 });
 
 // src/bot/commands/settings/antiservera.ts
-var import_discord70 = __toESM(require_src2(), 1);
+var import_discord73 = __toESM(require_src2(), 1);
 commands.set("antiservera", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord70.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord73.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const gd = getGuildData(guildId2);
   const on = args[0]?.toLowerCase() === "on" ? true : args[0]?.toLowerCase() === "off" ? false : !(gd.antiservera ?? false);
   updateGuildData(guildId2, { antiservera: on });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u062D\u0645\u0627\u064A\u0629 \u0635\u0648\u0631\u0629 \u0627\u0644\u0633\u064A\u0631\u0641\u0631.`)] });
+  await replySuccess(message, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u062D\u0645\u0627\u064A\u0629 \u0635\u0648\u0631\u0629 \u0627\u0644\u0633\u064A\u0631\u0641\u0631.`);
 });
 
 // src/bot/commands/settings/antiservern.ts
-var import_discord71 = __toESM(require_src2(), 1);
+var import_discord74 = __toESM(require_src2(), 1);
 commands.set("antiservern", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord71.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord74.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const gd = getGuildData(guildId2);
   const on = args[0]?.toLowerCase() === "on" ? true : args[0]?.toLowerCase() === "off" ? false : !(gd.antiservern ?? false);
   updateGuildData(guildId2, { antiservern: on });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u062D\u0645\u0627\u064A\u0629 \u0627\u0633\u0645 \u0627\u0644\u0633\u064A\u0631\u0641\u0631.`)] });
+  await replySuccess(message, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u062D\u0645\u0627\u064A\u0629 \u0627\u0633\u0645 \u0627\u0644\u0633\u064A\u0631\u0641\u0631.`);
 });
 
 // src/bot/commands/settings/togpro.ts
-var import_discord72 = __toESM(require_src2(), 1);
+var import_discord75 = __toESM(require_src2(), 1);
 commands.set("togpro", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (message.guild.ownerId !== message.author.id && !message.member.permissions.has(import_discord72.PermissionFlagsBits.Administrator)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637.")] });
+  if (message.guild.ownerId !== message.author.id && !message.member.permissions.has(import_discord75.PermissionFlagsBits.Administrator)) {
+    return replyError(message, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637.");
   }
   const gd = getGuildData(guildId2);
   const on = args[0]?.toLowerCase() === "on" ? true : args[0]?.toLowerCase() === "off" ? false : !(gd.toggleProtection ?? false);
   updateGuildData(guildId2, { toggleProtection: on });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0646\u0638\u0627\u0645 \u0627\u0644\u062D\u0645\u0627\u064A\u0629 \u0627\u0644\u0643\u0627\u0645\u0644.`)] });
+  await replySuccess(message, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0646\u0638\u0627\u0645 \u0627\u0644\u062D\u0645\u0627\u064A\u0629 \u0627\u0644\u0643\u0627\u0645\u0644.`);
 });
 
 // src/bot/commands/settings/aprot.ts
-var import_discord73 = __toESM(require_src2(), 1);
+var import_discord76 = __toESM(require_src2(), 1);
 commands.set("aprot", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (message.guild.ownerId !== message.author.id && !message.member.permissions.has(import_discord73.PermissionFlagsBits.Administrator)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637.")] });
+  if (message.guild.ownerId !== message.author.id && !message.member.permissions.has(import_discord76.PermissionFlagsBits.Administrator)) {
+    return replyError(message, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637.");
   }
   const target = message.mentions.users.first() ?? (args[0] ? await message.client.users.fetch(args[0].replace(/[<@!>]/g, "")).catch(() => null) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.");
   const gd = getGuildData(guildId2);
   const exempt = [...gd.protectionExempt ?? []];
   if (!exempt.includes(target.id)) {
     exempt.push(target.id);
     updateGuildData(guildId2, { protectionExempt: exempt });
-    await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 **${target.username}** \u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u062D\u0645\u0627\u064A\u0629.`)] });
+    await replySuccess(message, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 **${target.username}** \u0644\u0642\u0627\u0626\u0645\u0629 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u062D\u0645\u0627\u064A\u0629.`);
   } else {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645 \u0645\u0648\u062C\u0648\u062F \u0628\u0627\u0644\u0641\u0639\u0644 \u0641\u064A \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0627\u0633\u062A\u062B\u0646\u0627\u0621.")] });
+    await replyError(message, "\u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645 \u0645\u0648\u062C\u0648\u062F \u0628\u0627\u0644\u0641\u0639\u0644 \u0641\u064A \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0627\u0633\u062A\u062B\u0646\u0627\u0621.");
   }
 });
 
 // src/bot/commands/settings/dprot.ts
-var import_discord74 = __toESM(require_src2(), 1);
+var import_discord77 = __toESM(require_src2(), 1);
 commands.set("dprot", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (message.guild.ownerId !== message.author.id && !message.member.permissions.has(import_discord74.PermissionFlagsBits.Administrator)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637.")] });
+  if (message.guild.ownerId !== message.author.id && !message.member.permissions.has(import_discord77.PermissionFlagsBits.Administrator)) {
+    return replyError(message, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637.");
   }
   const target = message.mentions.users.first() ?? (args[0] ? await message.client.users.fetch(args[0].replace(/[<@!>]/g, "")).catch(() => null) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.");
   const gd = getGuildData(guildId2);
-  const exempt = (gd.protectionExempt ?? []).filter((id) => id !== target.id);
-  updateGuildData(guildId2, { protectionExempt: exempt });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 **${target.username}** \u0645\u0646 \u0642\u0627\u0626\u0645\u0629 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u062D\u0645\u0627\u064A\u0629.`)] });
+  updateGuildData(guildId2, { protectionExempt: (gd.protectionExempt ?? []).filter((id) => id !== target.id) });
+  await replySuccess(message, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 **${target.username}** \u0645\u0646 \u0642\u0627\u0626\u0645\u0629 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u062D\u0645\u0627\u064A\u0629.`);
 });
 
 // src/bot/commands/settings/liprot.ts
@@ -120785,45 +120822,44 @@ commands.set("liprot", async (message) => {
   const guildId2 = message.guild.id;
   const gd = getGuildData(guildId2);
   const exempt = gd.protectionExempt ?? [];
-  const list = exempt.length ? exempt.map((id) => `<@${id}>`).join(", ") : "\u0644\u0627 \u064A\u0648\u062C\u062F";
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: "\u0642\u0627\u0626\u0645\u0629 \u0627\u0633\u062A\u062B\u0646\u0627\u0621 \u0627\u0644\u062D\u0645\u0627\u064A\u0629",
-    description: list
-  })] });
+    description: exempt.length ? exempt.map((id) => `<@${id}>`).join(", ") : "\u0644\u0627 \u064A\u0648\u062C\u062F"
+  });
 });
 
 // src/bot/commands/settings/sloprot.ts
-var import_discord75 = __toESM(require_src2(), 1);
+var import_discord78 = __toESM(require_src2(), 1);
 commands.set("sloprot", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord75.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord78.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const channel = message.mentions.channels.first() ?? (args[0] ? await getChannel(message.guild, args[0]) : message.channel);
-  if (!channel) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!channel) return replyError(message, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   updateGuildData(guildId2, { protectionLogChannelId: channel.id });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F <#${channel.id}> \u0643\u0642\u0646\u0627\u0629 \u0644\u0648\u0642 \u0627\u0644\u062D\u0645\u0627\u064A\u0629.`)] });
+  await replySuccess(message, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F <#${channel.id}> \u0643\u0642\u0646\u0627\u0629 \u0644\u0648\u0642 \u0627\u0644\u062D\u0645\u0627\u064A\u0629.`);
 });
 
 // src/bot/commands/settings/word.ts
-var import_discord76 = __toESM(require_src2(), 1);
+var import_discord79 = __toESM(require_src2(), 1);
 commands.set("word", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord76.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord79.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const w = args.join(" ").toLowerCase();
-  if (!w) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0643\u062A\u0628 \u0627\u0644\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u062D\u0638\u0648\u0631\u0629.")] });
+  if (!w) return replyError(message, "\u0627\u0643\u062A\u0628 \u0627\u0644\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u062D\u0638\u0648\u0631\u0629.");
   const gd = getGuildData(guildId2);
   const words = [...gd.bannedWords ?? []];
   if (words.includes(w)) {
     words.splice(words.indexOf(w), 1);
     updateGuildData(guildId2, { bannedWords: words });
-    return message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u062D\u0638\u0648\u0631\u0629: **${w}**.`)] });
+    return replySuccess(message, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u062D\u0638\u0648\u0631\u0629: **${w}**.`);
   }
   words.push(w);
   updateGuildData(guildId2, { bannedWords: words });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u062D\u0638\u0648\u0631\u0629: **${w}**.`)] });
+  await replySuccess(message, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u062D\u0638\u0648\u0631\u0629: **${w}**.`);
 });
 
 // src/bot/commands/settings/listword.ts
@@ -120831,14 +120867,14 @@ commands.set("listword", async (message) => {
   const guildId2 = message.guild.id;
   const gd = getGuildData(guildId2);
   const words = gd.bannedWords ?? [];
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: `\u0627\u0644\u0643\u0644\u0645\u0627\u062A \u0627\u0644\u0645\u062D\u0638\u0648\u0631\u0629 (${words.length})`,
     description: words.length ? words.map((w, i) => `**${i + 1}.** ${w}`).join("\n") : "\u0644\u0627 \u062A\u0648\u062C\u062F \u0643\u0644\u0645\u0627\u062A \u0645\u062D\u0638\u0648\u0631\u0629."
-  })] });
+  });
 });
 
 // src/bot/commands/settings/setlimit.ts
-var import_discord77 = __toESM(require_src2(), 1);
+var import_discord80 = __toESM(require_src2(), 1);
 var VALID_TYPES = [
   "roleDelete",
   "roleCreate",
@@ -120856,8 +120892,8 @@ var VALID_TYPES = [
 ];
 commands.set("setlimit", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (message.guild.ownerId !== message.author.id && !message.member.permissions.has(import_discord77.PermissionFlagsBits.Administrator)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637.")] });
+  if (message.guild.ownerId !== message.author.id && !message.member.permissions.has(import_discord80.PermissionFlagsBits.Administrator)) {
+    return replyError(message, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0641\u0642\u0637.");
   }
   if (!args[0]) {
     const gd2 = getGuildData(guildId2);
@@ -120866,155 +120902,118 @@ commands.set("setlimit", async (message, args) => {
       const l = limits[t];
       return `**${t}**: ${l ? `\u062D\u062F ${l.limit} \u0641\u064A 10 \u062F\u0642\u0627\u0626\u0642` : "\u063A\u064A\u0631 \u0645\u062D\u062F\u062F"}`;
     });
-    return message.reply({ embeds: [createEmbed(guildId2, {
-      title: "\u2699\uFE0F \u062D\u062F\u0648\u062F \u0627\u0644\u0625\u062C\u0631\u0627\u0621\u0627\u062A",
-      description: lines.join("\n")
-    })] });
+    return replyCustom(message, { title: "\u2699\uFE0F \u062D\u062F\u0648\u062F \u0627\u0644\u0625\u062C\u0631\u0627\u0621\u0627\u062A", description: lines.join("\n") });
   }
   const type = args[0];
   const limit = parseInt(args[1] ?? "");
-  if (!VALID_TYPES.includes(type)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, `\u0646\u0648\u0639 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D.
+  if (!VALID_TYPES.includes(type)) return replyError(message, `\u0646\u0648\u0639 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D.
 \u0627\u0644\u0623\u0646\u0648\u0627\u0639 \u0627\u0644\u0645\u062A\u0627\u062D\u0629:
-${VALID_TYPES.join(", ")}`)] });
-  }
-  if (isNaN(limit) || limit < 1) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: setlimit \u0646\u0648\u0639_\u0627\u0644\u062D\u062F\u062B \u0627\u0644\u062D\u062F\n\u0645\u062B\u0627\u0644: setlimit roleDelete 3")] });
-  }
+${VALID_TYPES.join(", ")}`);
+  if (isNaN(limit) || limit < 1) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: setlimit \u0646\u0648\u0639_\u0627\u0644\u062D\u062F\u062B \u0627\u0644\u062D\u062F\n\u0645\u062B\u0627\u0644: setlimit roleDelete 3");
   const gd = getGuildData(guildId2);
   const actionLimits = { ...gd.actionLimits ?? {}, [type]: { limit, current: 0, resetAt: null } };
   updateGuildData(guildId2, { actionLimits });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0627\u0644\u062D\u062F: **${type}** \u2192 \u0623\u0642\u0635\u0649 ${limit} \u0641\u064A 10 \u062F\u0642\u0627\u0626\u0642.`)] });
+  await replySuccess(message, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0627\u0644\u062D\u062F: **${type}** \u2192 \u0623\u0642\u0635\u0649 ${limit} \u0641\u064A 10 \u062F\u0642\u0627\u0626\u0642.`);
 });
 
 // src/bot/commands/settings/channel-wlc.ts
-var import_discord78 = __toESM(require_src2(), 1);
+var import_discord81 = __toESM(require_src2(), 1);
 commands.set("channel-wlc", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord78.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord81.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const channel = message.mentions.channels.first() ?? (args[0] ? await getChannel(message.guild, args[0]) : message.channel);
-  if (!channel) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!channel) return replyError(message, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   updateGuildData(guildId2, { welcomeChannelId: channel.id });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F <#${channel.id}> \u0643\u0642\u0646\u0627\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628.`)] });
+  await replySuccess(message, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F <#${channel.id}> \u0643\u0642\u0646\u0627\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628.`);
 });
 
 // src/bot/commands/settings/toggle-wlc.ts
-var import_discord79 = __toESM(require_src2(), 1);
+var import_discord82 = __toESM(require_src2(), 1);
 commands.set("toggle-wlc", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord79.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord82.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const gd = getGuildData(guildId2);
   const on = args[0]?.toLowerCase() === "on" ? true : args[0]?.toLowerCase() === "off" ? false : !(gd.welcomeEnabled ?? false);
   updateGuildData(guildId2, { welcomeEnabled: on });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628.`)] });
+  await replySuccess(message, `\u062A\u0645 ${on ? "\u062A\u0641\u0639\u064A\u0644" : "\u0625\u064A\u0642\u0627\u0641"} \u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628.`);
 });
 
 // src/bot/commands/settings/message-c.ts
-var import_discord80 = __toESM(require_src2(), 1);
+var import_discord83 = __toESM(require_src2(), 1);
 commands.set("message-c", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord80.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord83.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const msg = args.join(" ");
-  if (!msg) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0643\u062A\u0628 \u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628.\n\u0627\u0644\u0645\u062A\u063A\u064A\u0631\u0627\u062A: {user} {username} {server} {count}")] });
+  if (!msg) return replyError(message, "\u0627\u0643\u062A\u0628 \u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628.\n\u0627\u0644\u0645\u062A\u063A\u064A\u0631\u0627\u062A: {user} {username} {server} {count}");
   updateGuildData(guildId2, { welcomeMessage: msg });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628:
-${msg}`)] });
+  await replySuccess(message, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628:
+${msg}`);
 });
 
 // src/bot/commands/settings/img-wlc.ts
-var import_discord81 = __toESM(require_src2(), 1);
+var import_discord84 = __toESM(require_src2(), 1);
 commands.set("img-wlc", async (message) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord81.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord84.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const attachment = message.attachments.first();
-  if (!attachment) return message.reply({ embeds: [errorEmbed(guildId2, "\u0623\u0631\u0641\u0642 \u0635\u0648\u0631\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628.")] });
+  if (!attachment) return replyError(message, "\u0623\u0631\u0641\u0642 \u0635\u0648\u0631\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628.");
   updateGuildData(guildId2, { welcomeImageUrl: attachment.url, welcomeImageEnabled: true });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0635\u0648\u0631\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628.`)] });
+  await replySuccess(message, "\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0635\u0648\u0631\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628.");
 });
 
 // src/bot/commands/settings/dl-wlc.ts
-var import_discord82 = __toESM(require_src2(), 1);
+var import_discord85 = __toESM(require_src2(), 1);
 commands.set("dl-wlc", async (message) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord82.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord85.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   updateGuildData(guildId2, { welcomeImageUrl: void 0, welcomeImageEnabled: false, welcomeImageCoords: void 0 });
-  await message.reply({ embeds: [successEmbed(guildId2, "\u062A\u0645 \u062D\u0630\u0641 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0635\u0648\u0631\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628.")] });
+  await replySuccess(message, "\u062A\u0645 \u062D\u0630\u0641 \u0625\u0639\u062F\u0627\u062F\u0627\u062A \u0635\u0648\u0631\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628.");
 });
 
 // src/bot/commands/settings/edit-wlc.ts
-var import_discord83 = __toESM(require_src2(), 1);
+var import_discord86 = __toESM(require_src2(), 1);
 var VALID_KEYS = ["nameX", "nameY", "avatarX", "avatarY", "avatarSize", "nameSize", "nameColor"];
 commands.set("edit-wlc", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord83.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord86.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const gd = getGuildData(guildId2);
-  const coords = {
-    avatarX: 150,
-    avatarY: 150,
-    avatarSize: 120,
-    nameX: 300,
-    nameY: 130,
-    nameSize: 36,
-    nameColor: "#ffffff",
-    ...gd.welcomeImageCoords ?? {}
-  };
+  const coords = { avatarX: 150, avatarY: 150, avatarSize: 120, nameX: 300, nameY: 130, nameSize: 36, nameColor: "#ffffff", ...gd.welcomeImageCoords ?? {} };
   if (!args[0]) {
-    return message.reply({ embeds: [infoEmbed(
-      guildId2,
+    return replyInfo(
+      message,
       `**\u{1F4D0} \u0625\u062D\u062F\u0627\u062B\u064A\u0627\u062A \u0635\u0648\u0631\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628 \u0627\u0644\u062D\u0627\u0644\u064A\u0629:**
 
-\u{1F535} **\u0627\u0644\u0623\u0641\u062A\u0627\u0631:**
-\u2022 X = \`${coords.avatarX}\`  |  Y = \`${coords.avatarY}\`  |  \u0627\u0644\u062D\u062C\u0645 = \`${coords.avatarSize}px\`
+\u{1F535} **\u0627\u0644\u0623\u0641\u062A\u0627\u0631:** X=\`${coords.avatarX}\` Y=\`${coords.avatarY}\` \u062D\u062C\u0645=\`${coords.avatarSize}px\`
+\u{1F524} **\u0627\u0644\u0627\u0633\u0645:** X=\`${coords.nameX}\` Y=\`${coords.nameY}\` \u062D\u062C\u0645=\`${coords.nameSize}px\` \u0644\u0648\u0646=\`${coords.nameColor}\`
 
-\u{1F524} **\u0627\u0644\u0627\u0633\u0645:**
-\u2022 X = \`${coords.nameX}\`  |  Y = \`${coords.nameY}\`
-\u2022 \u062D\u062C\u0645 \u0627\u0644\u062E\u0637 = \`${coords.nameSize}px\`  |  \u0627\u0644\u0644\u0648\u0646 = \`${coords.nameColor}\`
-
-**\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645:**
-\`edit-wlc <\u0627\u0644\u062D\u0642\u0644> <\u0627\u0644\u0642\u064A\u0645\u0629>\`
-
-**\u0627\u0644\u062D\u0642\u0648\u0644 \u0627\u0644\u0645\u062A\u0627\u062D\u0629:**
-\`avatarX\` \`avatarY\` \`avatarSize\`
-\`nameX\` \`nameY\` \`nameSize\` \`nameColor\`
-
-**\u0645\u062B\u0627\u0644:** \`edit-wlc nameX 400\` \u2014 \`edit-wlc nameColor #ffdd00\``
-    )] });
+**\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645:** \`edit-wlc <\u0627\u0644\u062D\u0642\u0644> <\u0627\u0644\u0642\u064A\u0645\u0629>\`
+**\u0627\u0644\u062D\u0642\u0648\u0644:** \`avatarX\` \`avatarY\` \`avatarSize\` \`nameX\` \`nameY\` \`nameSize\` \`nameColor\``
+    );
   }
   const key = args[0];
-  if (!VALID_KEYS.includes(key)) {
-    return message.reply({ embeds: [errorEmbed(
-      guildId2,
-      `\u0627\u0644\u062D\u0642\u0644 **${key}** \u063A\u064A\u0631 \u0635\u062D\u064A\u062D.
-\u0627\u0644\u062D\u0642\u0648\u0644 \u0627\u0644\u0645\u062A\u0627\u062D\u0629: ${VALID_KEYS.map((k) => `\`${k}\``).join(", ")}`
-    )] });
-  }
+  if (!VALID_KEYS.includes(key)) return replyError(message, `\u0627\u0644\u062D\u0642\u0644 **${key}** \u063A\u064A\u0631 \u0635\u062D\u064A\u062D.
+\u0627\u0644\u062D\u0642\u0648\u0644 \u0627\u0644\u0645\u062A\u0627\u062D\u0629: ${VALID_KEYS.map((k) => `\`${k}\``).join(", ")}`);
   const rawValue = args[1];
-  if (!rawValue) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0623\u062F\u062E\u0644 \u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629.\n\u0645\u062B\u0627\u0644: `edit-wlc nameX 350`")] });
-  }
+  if (!rawValue) return replyError(message, "\u0623\u062F\u062E\u0644 \u0627\u0644\u0642\u064A\u0645\u0629 \u0627\u0644\u062C\u062F\u064A\u062F\u0629.");
   if (key === "nameColor") {
-    if (!/^#[0-9a-fA-F]{3,6}$/.test(rawValue)) {
-      return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0644\u0648\u0646 \u064A\u062C\u0628 \u0623\u0646 \u064A\u0643\u0648\u0646 \u0628\u0635\u064A\u063A\u0629 HEX \u0645\u062B\u0644 `#ffffff` \u0623\u0648 `#ff0000`")] });
-    }
+    if (!/^#[0-9a-fA-F]{3,6}$/.test(rawValue)) return replyError(message, "\u0627\u0644\u0644\u0648\u0646 \u064A\u062C\u0628 \u0623\u0646 \u064A\u0643\u0648\u0646 \u0628\u0635\u064A\u063A\u0629 HEX \u0645\u062B\u0644 `#ffffff`");
     updateGuildData(guildId2, { welcomeImageCoords: { ...coords, nameColor: rawValue } });
-    return message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062B **${key}** \u0625\u0644\u0649 \`${rawValue}\` \u2705`)] });
+    return replySuccess(message, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062B **${key}** \u0625\u0644\u0649 \`${rawValue}\` \u2705`);
   }
   const num = parseInt(rawValue, 10);
-  if (isNaN(num)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u064A\u0645\u0629 \u064A\u062C\u0628 \u0623\u0646 \u062A\u0643\u0648\u0646 \u0631\u0642\u0645\u0627\u064B \u0635\u062D\u064A\u062D\u0627\u064B.")] });
-  }
+  if (isNaN(num)) return replyError(message, "\u0627\u0644\u0642\u064A\u0645\u0629 \u064A\u062C\u0628 \u0623\u0646 \u062A\u0643\u0648\u0646 \u0631\u0642\u0645\u0627\u064B \u0635\u062D\u064A\u062D\u0627\u064B.");
   const limits = {
     avatarX: [0, 800],
     avatarY: [0, 300],
@@ -121025,31 +121024,22 @@ commands.set("edit-wlc", async (message, args) => {
     nameColor: [0, 0]
   };
   const [min, max] = limits[key];
-  if (num < min || num > max) {
-    return message.reply({ embeds: [errorEmbed(guildId2, `\u0627\u0644\u0642\u064A\u0645\u0629 \u064A\u062C\u0628 \u0623\u0646 \u062A\u0643\u0648\u0646 \u0628\u064A\u0646 **${min}** \u0648 **${max}**.`)] });
-  }
+  if (num < min || num > max) return replyError(message, `\u0627\u0644\u0642\u064A\u0645\u0629 \u064A\u062C\u0628 \u0623\u0646 \u062A\u0643\u0648\u0646 \u0628\u064A\u0646 **${min}** \u0648 **${max}**.`);
   const updated = { ...coords, [key]: num };
   updateGuildData(guildId2, { welcomeImageCoords: updated });
-  await message.reply({ embeds: [successEmbed(
-    guildId2,
-    `\u062A\u0645 \u062A\u062D\u062F\u064A\u062B **${key}** \u0625\u0644\u0649 \`${num}\` \u2705
-
-\u0627\u0644\u0625\u062D\u062F\u0627\u062B\u064A\u0627\u062A \u0627\u0644\u062C\u062F\u064A\u062F\u0629:
-\u0623\u0641\u062A\u0627\u0631: X=${updated.avatarX}, Y=${updated.avatarY}, \u062D\u062C\u0645=${updated.avatarSize}px
-\u0627\u0633\u0645: X=${updated.nameX}, Y=${updated.nameY}, \u062D\u062C\u0645=${updated.nameSize}px`
-  )] });
+  await replySuccess(message, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062B **${key}** \u0625\u0644\u0649 \`${num}\` \u2705`);
 });
 
 // src/bot/commands/settings/t.ts
-var import_discord84 = __toESM(require_src2(), 1);
+var import_discord87 = __toESM(require_src2(), 1);
 commands.set("t", async (message) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord84.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord87.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const gd = getGuildData(guildId2);
   if (!gd.welcomeEnabled) {
-    return message.reply({ embeds: [infoEmbed(guildId2, "\u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628 \u063A\u064A\u0631 \u0645\u0641\u0639\u0644\u0629.\n\u0641\u0639\u0651\u0644\u0647\u0627 \u0623\u0648\u0644\u0627\u064B: `toggle-wlc on`")] });
+    return replyInfo(message, "\u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628 \u063A\u064A\u0631 \u0645\u0641\u0639\u0644\u0629.\n\u0641\u0639\u0651\u0644\u0647\u0627 \u0623\u0648\u0644\u0627\u064B: `toggle-wlc on`");
   }
   const testMsg = (gd.welcomeMessage ?? `\u0645\u0631\u062D\u0628\u0627\u064B \u0628\u0643 **${message.author.username}** \u0641\u064A **${message.guild.name}**!`).replace("{user}", `<@${message.author.id}>`).replace("{username}", message.author.username).replace("{server}", message.guild.name).replace("{count}", String(message.guild.memberCount));
   const embed = createEmbed(guildId2, {
@@ -121061,247 +121051,228 @@ commands.set("t", async (message) => {
       { name: "\u0635\u0648\u0631\u0629 \u0627\u0644\u062A\u0631\u062D\u064A\u0628", value: gd.welcomeImageEnabled ? "\u2705 \u0645\u0641\u0639\u0644\u0629" : "\u274C \u0645\u0639\u0637\u0644\u0629", inline: true }
     ]
   });
-  if (gd.welcomeImageUrl) {
-    embed.setImage(gd.welcomeImageUrl);
-  }
+  if (gd.welcomeImageUrl) embed.setImage(gd.welcomeImageUrl);
   await message.channel.send({ embeds: [embed] });
 });
 
 // src/bot/commands/settings/stchannel.ts
-var import_discord85 = __toESM(require_src2(), 1);
+var import_discord88 = __toESM(require_src2(), 1);
 commands.set("stchannel", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord85.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord88.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const channel = message.mentions.channels.first() ?? (args[0] ? await getChannel(message.guild, args[0]) : message.channel);
-  if (!channel) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!channel) return replyError(message, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   updateGuildData(guildId2, { colorChannelId: channel.id });
   setupColorChannel(guildId2, channel.id);
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F <#${channel.id}> \u0643\u0642\u0646\u0627\u0629 \u0627\u0644\u0623\u0644\u0648\u0627\u0646 (\u064A\u064F\u0646\u0638\u0651\u0641 \u062A\u0644\u0642\u0627\u0626\u064A\u0627\u064B).`)] });
+  await replySuccess(message, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F <#${channel.id}> \u0643\u0642\u0646\u0627\u0629 \u0627\u0644\u0623\u0644\u0648\u0627\u0646 (\u064A\u064F\u0646\u0638\u0651\u0641 \u062A\u0644\u0642\u0627\u0626\u064A\u0627\u064B).`);
 });
 
 // src/bot/commands/settings/srect.ts
-var import_discord86 = __toESM(require_src2(), 1);
+var import_discord89 = __toESM(require_src2(), 1);
 commands.set("srect", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord86.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord89.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const channel = message.mentions.channels.first() ?? (args[0] ? await getChannel(message.guild, args[0]) : message.channel);
-  if (!channel) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!channel) return replyError(message, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   const gd = getGuildData(guildId2);
   const reactChannels = [...gd.autoReactChannels ?? []];
   if (!reactChannels.includes(channel.id)) {
     reactChannels.push(channel.id);
     updateGuildData(guildId2, { autoReactChannels: reactChannels });
-    await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 <#${channel.id}> \u0644\u0642\u0646\u0648\u0627\u062A \u0627\u0644\u0631\u062F\u0648\u062F \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629.`)] });
+    await replySuccess(message, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 <#${channel.id}> \u0644\u0642\u0646\u0648\u0627\u062A \u0627\u0644\u0631\u062F\u0648\u062F \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629.`);
   } else {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u0645\u0648\u062C\u0648\u062F\u0629 \u0628\u0627\u0644\u0641\u0639\u0644.")] });
+    await replyError(message, "\u0627\u0644\u0642\u0646\u0627\u0629 \u0645\u0648\u062C\u0648\u062F\u0629 \u0628\u0627\u0644\u0641\u0639\u0644.");
   }
 });
 
 // src/bot/commands/settings/drect.ts
-var import_discord87 = __toESM(require_src2(), 1);
+var import_discord90 = __toESM(require_src2(), 1);
 commands.set("drect", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord87.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord90.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const channel = message.mentions.channels.first() ?? (args[0] ? await getChannel(message.guild, args[0]) : message.channel);
-  if (!channel) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!channel) return replyError(message, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   const gd = getGuildData(guildId2);
-  const reactChannels = (gd.autoReactChannels ?? []).filter((id) => id !== channel.id);
-  updateGuildData(guildId2, { autoReactChannels: reactChannels });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 <#${channel.id}> \u0645\u0646 \u0642\u0646\u0648\u0627\u062A \u0627\u0644\u0631\u062F\u0648\u062F \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629.`)] });
+  updateGuildData(guildId2, { autoReactChannels: (gd.autoReactChannels ?? []).filter((id) => id !== channel.id) });
+  await replySuccess(message, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 <#${channel.id}> \u0645\u0646 \u0642\u0646\u0648\u0627\u062A \u0627\u0644\u0631\u062F\u0648\u062F \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629.`);
 });
 
 // src/bot/commands/settings/sline.ts
-var import_discord88 = __toESM(require_src2(), 1);
+var import_discord91 = __toESM(require_src2(), 1);
 commands.set("sline", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord88.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord91.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const emoji = args[0];
-  if (!emoji) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: sline \u0627\u064A\u0645\u0648\u062C\u064A")] });
+  if (!emoji) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: sline \u0627\u064A\u0645\u0648\u062C\u064A");
   const gd = getGuildData(guildId2);
   const autoReactEmojis = [...gd.autoReactEmojis ?? []];
   if (!autoReactEmojis.includes(emoji)) {
     autoReactEmojis.push(emoji);
     updateGuildData(guildId2, { autoReactEmojis });
-    await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0627\u064A\u0645\u0648\u062C\u064A \u0627\u0644\u0631\u062F \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A: ${emoji}`)] });
+    await replySuccess(message, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0627\u064A\u0645\u0648\u062C\u064A \u0627\u0644\u0631\u062F \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A: ${emoji}`);
   } else {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u064A\u0645\u0648\u062C\u064A \u0645\u0648\u062C\u0648\u062F \u0628\u0627\u0644\u0641\u0639\u0644.")] });
+    await replyError(message, "\u0627\u0644\u0627\u064A\u0645\u0648\u062C\u064A \u0645\u0648\u062C\u0648\u062F \u0628\u0627\u0644\u0641\u0639\u0644.");
   }
 });
 
 // src/bot/commands/settings/dline.ts
-var import_discord89 = __toESM(require_src2(), 1);
+var import_discord92 = __toESM(require_src2(), 1);
 commands.set("dline", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord89.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord92.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const emoji = args[0];
-  if (!emoji) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: dline \u0627\u064A\u0645\u0648\u062C\u064A")] });
+  if (!emoji) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: dline \u0627\u064A\u0645\u0648\u062C\u064A");
   const gd = getGuildData(guildId2);
   const autoReactEmojis = (gd.autoReactEmojis ?? []).filter((e) => e !== emoji);
   updateGuildData(guildId2, { autoReactEmojis });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0627\u064A\u0645\u0648\u062C\u064A: ${emoji}`)] });
+  await replySuccess(message, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0627\u064A\u0645\u0648\u062C\u064A: ${emoji}`);
 });
 
 // src/bot/commands/settings/imgsys.ts
-var import_discord90 = __toESM(require_src2(), 1);
+var import_discord93 = __toESM(require_src2(), 1);
 commands.set("imgsys", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord90.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord93.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const channel = message.mentions.channels.first() ?? (args[0] ? await getChannel(message.guild, args[0]) : message.channel);
-  if (!channel) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!channel) return replyError(message, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   const gd = getGuildData(guildId2);
   const imgOnlyChannels = [...gd.imageOnlyChannels ?? []];
   if (imgOnlyChannels.includes(channel.id)) {
-    const filtered = imgOnlyChannels.filter((id) => id !== channel.id);
-    updateGuildData(guildId2, { imageOnlyChannels: filtered });
-    return message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0644\u063A\u0627\u0621 \u0642\u0646\u0627\u0629 \u0627\u0644\u0635\u0648\u0631 \u0641\u0642\u0637: <#${channel.id}>.`)] });
+    updateGuildData(guildId2, { imageOnlyChannels: imgOnlyChannels.filter((id) => id !== channel.id) });
+    return replySuccess(message, `\u062A\u0645 \u0625\u0644\u063A\u0627\u0621 \u0642\u0646\u0627\u0629 \u0627\u0644\u0635\u0648\u0631 \u0641\u0642\u0637: <#${channel.id}>.`);
   }
   imgOnlyChannels.push(channel.id);
   updateGuildData(guildId2, { imageOnlyChannels: imgOnlyChannels });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F <#${channel.id}> \u0643\u0642\u0646\u0627\u0629 \u0635\u0648\u0631 \u0641\u0642\u0637.`)] });
+  await replySuccess(message, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F <#${channel.id}> \u0643\u0642\u0646\u0627\u0629 \u0635\u0648\u0631 \u0641\u0642\u0637.`);
 });
 
 // src/bot/commands/settings/simg.ts
-var import_discord91 = __toESM(require_src2(), 1);
+var import_discord94 = __toESM(require_src2(), 1);
 commands.set("simg", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord91.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord94.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const channelArg = args[0];
   const imageUrl = args[1];
-  if (!channelArg || !imageUrl) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: simg #\u0642\u0646\u0627\u0629 \u0631\u0627\u0628\u0637_\u0627\u0644\u0635\u0648\u0631\u0629")] });
-  }
+  if (!channelArg || !imageUrl) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: simg #\u0642\u0646\u0627\u0629 \u0631\u0627\u0628\u0637_\u0627\u0644\u0635\u0648\u0631\u0629");
   const isValidUrl = /^https?:\/\/.+\.(png|jpg|jpeg|gif|webp)(\?.*)?$/i.test(imageUrl);
-  if (!isValidUrl) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0631\u0627\u0628\u0637 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D. \u064A\u062C\u0628 \u0623\u0646 \u064A\u0643\u0648\u0646 \u0631\u0627\u0628\u0637 \u0635\u0648\u0631\u0629 \u0645\u0628\u0627\u0634\u0631 (png/jpg/gif/webp).")] });
-  }
+  if (!isValidUrl) return replyError(message, "\u0627\u0644\u0631\u0627\u0628\u0637 \u063A\u064A\u0631 \u0635\u0627\u0644\u062D. \u064A\u062C\u0628 \u0623\u0646 \u064A\u0643\u0648\u0646 \u0631\u0627\u0628\u0637 \u0635\u0648\u0631\u0629 \u0645\u0628\u0627\u0634\u0631 (png/jpg/gif/webp).");
   const channel = message.mentions.channels.first() ?? await getChannel(message.guild, channelArg);
-  if (!channel) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!channel) return replyError(message, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   const gd = getGuildData(guildId2);
   const autoLines = { ...gd.autoLines ?? {}, [channel.id]: imageUrl };
   updateGuildData(guildId2, { autoLines });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u0639\u064A\u064A\u0646 \u0635\u0648\u0631\u0629 \u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0641\u064A <#${channel.id}> \u2705`)] });
+  await replySuccess(message, `\u062A\u0645 \u062A\u0639\u064A\u064A\u0646 \u0635\u0648\u0631\u0629 \u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0641\u064A <#${channel.id}> \u2705`);
 });
 
 // src/bot/commands/settings/dimg.ts
-var import_discord92 = __toESM(require_src2(), 1);
+var import_discord95 = __toESM(require_src2(), 1);
 commands.set("dimg", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord92.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord95.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
-  const channelArg = args[0];
-  if (!channelArg) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: dimg #\u0642\u0646\u0627\u0629")] });
-  }
-  const channel = message.mentions.channels.first() ?? await getChannel(message.guild, channelArg);
-  if (!channel) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!args[0]) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: dimg #\u0642\u0646\u0627\u0629");
+  const channel = message.mentions.channels.first() ?? await getChannel(message.guild, args[0]);
+  if (!channel) return replyError(message, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   const gd = getGuildData(guildId2);
   const autoLines = { ...gd.autoLines ?? {} };
-  if (!autoLines[channel.id]) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0627 \u062A\u0648\u062C\u062F \u0635\u0648\u0631\u0629 \u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0642\u0646\u0627\u0629.")] });
-  }
+  if (!autoLines[channel.id]) return replyError(message, "\u0644\u0627 \u062A\u0648\u062C\u062F \u0635\u0648\u0631\u0629 \u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0641\u064A \u0647\u0630\u0647 \u0627\u0644\u0642\u0646\u0627\u0629.");
   delete autoLines[channel.id];
   updateGuildData(guildId2, { autoLines });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0645\u0646 <#${channel.id}> \u2705`)] });
+  await replySuccess(message, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0635\u0648\u0631\u0629 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0645\u0646 <#${channel.id}> \u2705`);
 });
 
 // src/bot/commands/settings/dsimg.ts
-var import_discord93 = __toESM(require_src2(), 1);
+var import_discord96 = __toESM(require_src2(), 1);
 commands.set("dsimg", async (message) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord93.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord96.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   updateGuildData(guildId2, { autoLines: {} });
-  await message.reply({ embeds: [successEmbed(guildId2, "\u062A\u0645 \u062D\u0630\u0641 \u062C\u0645\u064A\u0639 \u0627\u0644\u0635\u0648\u0631 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0645\u0646 \u0643\u0644 \u0627\u0644\u0642\u0646\u0648\u0627\u062A \u2705")] });
+  await replySuccess(message, "\u062A\u0645 \u062D\u0630\u0641 \u062C\u0645\u064A\u0639 \u0627\u0644\u0635\u0648\u0631 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0645\u0646 \u0643\u0644 \u0627\u0644\u0642\u0646\u0648\u0627\u062A \u2705");
 });
 
 // src/bot/commands/settings/listimg.ts
-var import_discord94 = __toESM(require_src2(), 1);
+var import_discord97 = __toESM(require_src2(), 1);
 commands.set("listimg", async (message) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord94.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [createEmbed(guildId2, { title: "\u062E\u0637\u0623", description: "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629." })] });
+  if (!message.member.permissions.has(import_discord97.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const gd = getGuildData(guildId2);
   const autoLines = gd.autoLines ?? {};
   const entries = Object.entries(autoLines);
-  if (!entries.length) {
-    return message.reply({ embeds: [infoEmbed(guildId2, "\u0644\u0627 \u062A\u0648\u062C\u062F \u0635\u0648\u0631 \u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0645\u0636\u0627\u0641\u0629.")] });
-  }
+  if (!entries.length) return replyInfo(message, "\u0644\u0627 \u062A\u0648\u062C\u062F \u0635\u0648\u0631 \u062A\u0644\u0642\u0627\u0626\u064A\u0629 \u0645\u0636\u0627\u0641\u0629.");
   const lines = entries.map(([id, url]) => `<#${id}> \u2014 [\u0631\u0627\u0628\u0637](${url})`).join("\n");
-  await message.reply({ embeds: [createEmbed(guildId2, { title: "\u{1F4F7} \u0627\u0644\u0635\u0648\u0631 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629", description: lines })] });
+  await replyCustom(message, { title: "\u{1F4F7} \u0627\u0644\u0635\u0648\u0631 \u0627\u0644\u062A\u0644\u0642\u0627\u0626\u064A\u0629", description: lines });
 });
 
 // src/bot/commands/settings/reactrole.ts
-var import_discord95 = __toESM(require_src2(), 1);
+var import_discord98 = __toESM(require_src2(), 1);
 commands.set("reactrole", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord95.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord98.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const messageId = args[0];
   const emoji = args[1];
   const roleArg = args.slice(2).join(" ");
-  if (!messageId || !emoji || !roleArg) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: reactrole \u0645\u0639\u0631\u0641_\u0631\u0633\u0627\u0644\u0629 \u0627\u064A\u0645\u0648\u062C\u064A @\u0631\u062A\u0628\u0629")] });
-  }
+  if (!messageId || !emoji || !roleArg) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: reactrole \u0645\u0639\u0631\u0641_\u0631\u0633\u0627\u0644\u0629 \u0627\u064A\u0645\u0648\u062C\u064A @\u0631\u062A\u0628\u0629");
   const role = message.mentions.roles.first() ?? await getRole(message.guild, roleArg);
-  if (!role) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!role) return replyError(message, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   const gd = getGuildData(guildId2);
   const reactRoles = { ...gd.reactRoles ?? {} };
   if (!reactRoles[messageId]) reactRoles[messageId] = {};
   const customMatch = emoji.match(/^<a?:([^:]+):(\d+)>$/);
   const emojiKey = customMatch ? customMatch[2] : emoji;
   if (!reactRoles[messageId][emojiKey]) reactRoles[messageId][emojiKey] = [];
-  if (!reactRoles[messageId][emojiKey].includes(role.id)) {
-    reactRoles[messageId][emojiKey].push(role.id);
-  }
+  if (!reactRoles[messageId][emojiKey].includes(role.id)) reactRoles[messageId][emojiKey].push(role.id);
   updateGuildData(guildId2, { reactRoles });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0631\u0628\u0637 ${emoji} \u0628\u0631\u062A\u0628\u0629 **${role.name}** \u0639\u0644\u0649 \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \`${messageId}\`.`)] });
+  await replySuccess(message, `\u062A\u0645 \u0631\u0628\u0637 ${emoji} \u0628\u0631\u062A\u0628\u0629 **${role.name}** \u0639\u0644\u0649 \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \`${messageId}\`.`);
 });
 
 // src/bot/commands/settings/rereactr.ts
-var import_discord96 = __toESM(require_src2(), 1);
+var import_discord99 = __toESM(require_src2(), 1);
 commands.set("rereactr", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord96.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord99.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const messageId = args[0];
-  if (!messageId) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: rereactr \u0645\u0639\u0631\u0641_\u0631\u0633\u0627\u0644\u0629")] });
+  if (!messageId) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: rereactr \u0645\u0639\u0631\u0641_\u0631\u0633\u0627\u0644\u0629");
   const gd = getGuildData(guildId2);
   const reactRoles = { ...gd.reactRoles ?? {} };
   delete reactRoles[messageId];
   updateGuildData(guildId2, { reactRoles });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0631\u0628\u0637 \u0627\u0644\u0631\u062A\u0628 \u0645\u0646 \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \`${messageId}\`.`)] });
+  await replySuccess(message, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0631\u0628\u0637 \u0627\u0644\u0631\u062A\u0628 \u0645\u0646 \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \`${messageId}\`.`);
 });
 
 // src/bot/commands/settings/cut.ts
-var import_discord97 = __toESM(require_src2(), 1);
+var import_discord100 = __toESM(require_src2(), 1);
 commands.set("cut", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord97.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord100.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const shortcut = args[0];
   const aliases = args.slice(1);
   if (!shortcut || !aliases.length) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: cut \u0627\u0633\u0645_\u0627\u0644\u0623\u0645\u0631 \u0627\u0633\u0645_\u0645\u062E\u062A\u0635\u06311 \u0627\u0633\u0645_\u0645\u062E\u062A\u0635\u06312...")] });
+    return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: cut \u0627\u0633\u0645_\u0627\u0644\u0623\u0645\u0631 \u0627\u0633\u0645_\u0645\u062E\u062A\u0635\u06311 \u0627\u0633\u0645_\u0645\u062E\u062A\u0635\u06312...");
   }
   const gd = getGuildData(guildId2);
   const shortcuts = { ...gd.shortcuts ?? {} };
@@ -121311,7 +121282,7 @@ commands.set("cut", async (message, args) => {
   }
   shortcuts[shortcut] = existing;
   updateGuildData(guildId2, { shortcuts });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0627\u062E\u062A\u0635\u0627\u0631\u0627\u062A \u0644\u0640 \`${shortcut}\`: ${existing.map((a) => `\`${a}\``).join(", ")}.`)] });
+  await replySuccess(message, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0627\u062E\u062A\u0635\u0627\u0631\u0627\u062A \u0644\u0640 \`${shortcut}\`: ${existing.map((a) => `\`${a}\``).join(", ")}.`);
 });
 
 // src/bot/commands/settings/listcut.ts
@@ -121321,46 +121292,46 @@ commands.set("listcut", async (message) => {
   const shortcuts = gd.shortcuts ?? {};
   const realShortcuts = Object.entries(shortcuts).filter(([k]) => !k.startsWith("_"));
   if (!realShortcuts.length) {
-    return message.reply({ embeds: [createEmbed(guildId2, { title: "\u0627\u0644\u0627\u062E\u062A\u0635\u0627\u0631\u0627\u062A", description: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0627\u062E\u062A\u0635\u0627\u0631\u0627\u062A." })] });
+    return replyCustom(message, { title: "\u0627\u0644\u0627\u062E\u062A\u0635\u0627\u0631\u0627\u062A", description: "\u0644\u0627 \u062A\u0648\u062C\u062F \u0627\u062E\u062A\u0635\u0627\u0631\u0627\u062A." });
   }
   const lines = realShortcuts.map(([k, v]) => `\`${k}\` \u2192 ${v}`).join("\n");
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: `\u0627\u0644\u0627\u062E\u062A\u0635\u0627\u0631\u0627\u062A (${realShortcuts.length})`,
     description: lines.slice(0, 4e3)
-  })] });
+  });
 });
 
 // src/bot/commands/settings/recut.ts
-var import_discord98 = __toESM(require_src2(), 1);
+var import_discord101 = __toESM(require_src2(), 1);
 commands.set("recut", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord98.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord101.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const shortcut = args[0];
-  if (!shortcut) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: recut \u0627\u0633\u0645_\u0627\u0644\u0627\u062E\u062A\u0635\u0627\u0631")] });
+  if (!shortcut) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: recut \u0627\u0633\u0645_\u0627\u0644\u0627\u062E\u062A\u0635\u0627\u0631");
   const gd = getGuildData(guildId2);
   const shortcuts = { ...gd.shortcuts ?? {} };
-  if (!shortcuts[shortcut]) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u062E\u062A\u0635\u0627\u0631 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.")] });
+  if (!shortcuts[shortcut]) return replyError(message, "\u0627\u0644\u0627\u062E\u062A\u0635\u0627\u0631 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F.");
   delete shortcuts[shortcut];
   updateGuildData(guildId2, { shortcuts });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062D\u0630\u0641 \u0627\u0644\u0627\u062E\u062A\u0635\u0627\u0631 \`${shortcut}\`.`)] });
+  await replySuccess(message, `\u062A\u0645 \u062D\u0630\u0641 \u0627\u0644\u0627\u062E\u062A\u0635\u0627\u0631 \`${shortcut}\`.`);
 });
 
 // src/bot/commands/settings/removeAllShortcuts.ts
-var import_discord99 = __toESM(require_src2(), 1);
+var import_discord102 = __toESM(require_src2(), 1);
 commands.set("removeAllShortcuts", async (message) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord99.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord102.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
-  const row = new import_discord99.ActionRowBuilder().addComponents(
-    new import_discord99.ButtonBuilder().setCustomId("ras_confirm").setLabel("\u2705 \u062A\u0623\u0643\u064A\u062F").setStyle(import_discord99.ButtonStyle.Danger),
-    new import_discord99.ButtonBuilder().setCustomId("ras_cancel").setLabel("\u274C \u0625\u0644\u063A\u0627\u0621").setStyle(import_discord99.ButtonStyle.Secondary)
+  const row = new import_discord102.ActionRowBuilder().addComponents(
+    new import_discord102.ButtonBuilder().setCustomId("ras_confirm").setLabel("\u2705 \u062A\u0623\u0643\u064A\u062F").setStyle(import_discord102.ButtonStyle.Danger),
+    new import_discord102.ButtonBuilder().setCustomId("ras_cancel").setLabel("\u274C \u0625\u0644\u063A\u0627\u0621").setStyle(import_discord102.ButtonStyle.Secondary)
   );
   const msg = await message.reply({ embeds: [warnEmbed(guildId2, "\u0647\u0644 \u062A\u0631\u064A\u062F \u062D\u0630\u0641 \u062C\u0645\u064A\u0639 \u0627\u0644\u0627\u062E\u062A\u0635\u0627\u0631\u0627\u062A\u061F")], components: [row] });
   try {
-    const interaction = await msg.awaitMessageComponent({ componentType: import_discord99.ComponentType.Button, time: 3e4, filter: (i) => i.user.id === message.author.id });
+    const interaction = await msg.awaitMessageComponent({ componentType: import_discord102.ComponentType.Button, time: 3e4, filter: (i) => i.user.id === message.author.id });
     if (interaction.customId === "ras_cancel") {
       await interaction.update({ embeds: [errorEmbed(guildId2, "\u062A\u0645 \u0627\u0644\u0625\u0644\u063A\u0627\u0621.")], components: [] });
       return;
@@ -121373,154 +121344,154 @@ commands.set("removeAllShortcuts", async (message) => {
 });
 
 // src/bot/commands/settings/prisonrole.ts
-var import_discord100 = __toESM(require_src2(), 1);
+var import_discord103 = __toESM(require_src2(), 1);
 commands.set("prisonrole", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord100.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord103.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const role = message.mentions.roles.first() ?? (args[0] ? await getRole(message.guild, args.join(" ")) : null);
-  if (!role) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: prisonrole @\u0631\u062A\u0628\u0629")] });
+  if (!role) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: prisonrole @\u0631\u062A\u0628\u0629");
   updateGuildData(guildId2, { prisonRoleId: role.id });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F **${role.name}** \u0643\u0631\u062A\u0628\u0629 \u0627\u0644\u0633\u062C\u0646.`)] });
+  await replySuccess(message, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F **${role.name}** \u0643\u0631\u062A\u0628\u0629 \u0627\u0644\u0633\u062C\u0646.`);
 });
 
 // src/bot/commands/settings/pcrole.ts
-var import_discord101 = __toESM(require_src2(), 1);
+var import_discord104 = __toESM(require_src2(), 1);
 commands.set("pcrole", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord101.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord104.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let role = message.mentions.roles.first() ?? (args[0] ? await getRole(message.guild, args.join(" ")) : null);
   if (!role) {
-    role = await message.guild.roles.create({ name: "PC", permissions: [import_discord101.PermissionFlagsBits.AttachFiles] });
+    role = await message.guild.roles.create({ name: "PC", permissions: [import_discord104.PermissionFlagsBits.AttachFiles] });
   } else {
     await role.setPermissions([...role.permissions.toArray(), "AttachFiles"]);
   }
   updateGuildData(guildId2, { imageRoleId: role.id });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u0635\u0648\u0631 (PC): **${role.name}**.`)] });
+  await replySuccess(message, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u0635\u0648\u0631 (PC): **${role.name}**.`);
 });
 
 // src/bot/commands/settings/prisonlog.ts
-var import_discord102 = __toESM(require_src2(), 1);
+var import_discord105 = __toESM(require_src2(), 1);
 commands.set("prisonlog", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord102.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord105.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const channel = message.mentions.channels.first() ?? (args[0] ? await getChannel(message.guild, args[0]) : message.channel);
-  if (!channel) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!channel) return replyError(message, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   updateGuildData(guildId2, { prisonLogChannelId: channel.id });
-  await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F <#${channel.id}> \u0643\u0642\u0646\u0627\u0629 \u0644\u0648\u0642 \u0627\u0644\u0633\u062C\u0646.`)] });
+  await replySuccess(message, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F <#${channel.id}> \u0643\u0642\u0646\u0627\u0629 \u0644\u0648\u0642 \u0627\u0644\u0633\u062C\u0646.`);
 });
 
 // src/bot/commands/settings/sethere.ts
-var import_discord103 = __toESM(require_src2(), 1);
+var import_discord106 = __toESM(require_src2(), 1);
 commands.set("sethere", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord103.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord106.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let role = message.mentions.roles.first() ?? (args[0] ? await getRole(message.guild, args[0]) : null);
-  if (!role) role = await message.guild.roles.create({ name: "Here", permissions: [import_discord103.PermissionFlagsBits.MentionEveryone] });
+  if (!role) role = await message.guild.roles.create({ name: "Here", permissions: [import_discord106.PermissionFlagsBits.MentionEveryone] });
   else await role.setPermissions([...role.permissions.toArray(), "MentionEveryone"]);
   updateGuildData(guildId2, { hereRoleId: role.id });
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u0647\u064A\u0631: **${role.name}**.`)] });
+  await sendSuccess(message, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u0647\u064A\u0631: **${role.name}**.`);
 });
 
 // src/bot/commands/settings/here.ts
-var import_discord104 = __toESM(require_src2(), 1);
+var import_discord107 = __toESM(require_src2(), 1);
 commands.set("here", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord104.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord107.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const gd = getGuildData(guildId2);
-  if (!gd.hereRoleId) return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0645 \u064A\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u0647\u064A\u0631. \u0627\u0633\u062A\u062E\u062F\u0645 sethere.")] });
+  if (!gd.hereRoleId) return replyError(message, "\u0644\u0645 \u064A\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u0647\u064A\u0631. \u0627\u0633\u062A\u062E\u062F\u0645 sethere.");
   const target = message.mentions.members?.first() ?? (args[0] ? await getMember(message.guild, args[0]) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   const role = message.guild.roles.cache.get(gd.hereRoleId);
-  if (!role) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!role) return replyError(message, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   if (target.roles.cache.has(role.id)) {
     await target.roles.remove(role);
-    return message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0631\u062A\u0628\u0629 \u0627\u0644\u0647\u064A\u0631 \u0645\u0646 **${target.user.username}**.`)] });
+    return sendSuccess(message, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0631\u062A\u0628\u0629 \u0627\u0644\u0647\u064A\u0631 \u0645\u0646 **${target.user.username}**.`);
   }
   await target.roles.add(role);
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0639\u0637\u0627\u0621 \u0631\u062A\u0628\u0629 \u0627\u0644\u0647\u064A\u0631 \u0644\u0640 **${target.user.username}**.`)] });
+  await sendSuccess(message, `\u062A\u0645 \u0625\u0639\u0637\u0627\u0621 \u0631\u062A\u0628\u0629 \u0627\u0644\u0647\u064A\u0631 \u0644\u0640 **${target.user.username}**.`);
 });
 
 // src/bot/commands/settings/setimage.ts
-var import_discord105 = __toESM(require_src2(), 1);
+var import_discord108 = __toESM(require_src2(), 1);
 commands.set("setimage", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord105.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord108.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let role = message.mentions.roles.first() ?? (args[0] ? await getRole(message.guild, args[0]) : null);
-  if (!role) role = await message.guild.roles.create({ name: "Images", permissions: [import_discord105.PermissionFlagsBits.AttachFiles] });
+  if (!role) role = await message.guild.roles.create({ name: "Images", permissions: [import_discord108.PermissionFlagsBits.AttachFiles] });
   else await role.setPermissions([...role.permissions.toArray(), "AttachFiles"]);
   updateGuildData(guildId2, { imageRoleId: role.id });
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u0635\u0648\u0631: **${role.name}**.`)] });
+  await sendSuccess(message, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u0635\u0648\u0631: **${role.name}**.`);
 });
 
 // src/bot/commands/settings/image.ts
-var import_discord106 = __toESM(require_src2(), 1);
+var import_discord109 = __toESM(require_src2(), 1);
 commands.set("image", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord106.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord109.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const gd = getGuildData(guildId2);
-  if (!gd.imageRoleId) return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0645 \u064A\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u0635\u0648\u0631. \u0627\u0633\u062A\u062E\u062F\u0645 setimage.")] });
+  if (!gd.imageRoleId) return replyError(message, "\u0644\u0645 \u064A\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0627\u0644\u0635\u0648\u0631. \u0627\u0633\u062A\u062E\u062F\u0645 setimage.");
   const target = message.mentions.members?.first() ?? (args[0] ? await getMember(message.guild, args[0]) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   const role = message.guild.roles.cache.get(gd.imageRoleId);
-  if (!role) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!role) return replyError(message, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   if (target.roles.cache.has(role.id)) {
     await target.roles.remove(role);
-    return message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0631\u062A\u0628\u0629 \u0627\u0644\u0635\u0648\u0631 \u0645\u0646 **${target.user.username}**.`)] });
+    return sendSuccess(message, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0631\u062A\u0628\u0629 \u0627\u0644\u0635\u0648\u0631 \u0645\u0646 **${target.user.username}**.`);
   }
   await target.roles.add(role);
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0639\u0637\u0627\u0621 \u0631\u062A\u0628\u0629 \u0627\u0644\u0635\u0648\u0631 \u0644\u0640 **${target.user.username}**.`)] });
+  await sendSuccess(message, `\u062A\u0645 \u0625\u0639\u0637\u0627\u0621 \u0631\u062A\u0628\u0629 \u0627\u0644\u0635\u0648\u0631 \u0644\u0640 **${target.user.username}**.`);
 });
 
 // src/bot/commands/settings/setscreen.ts
-var import_discord107 = __toESM(require_src2(), 1);
+var import_discord110 = __toESM(require_src2(), 1);
 commands.set("setscreen", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord107.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord110.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   let role = message.mentions.roles.first() ?? (args[0] ? await getRole(message.guild, args[0]) : null);
-  if (!role) role = await message.guild.roles.create({ name: "Screen Share", permissions: [import_discord107.PermissionFlagsBits.Stream] });
+  if (!role) role = await message.guild.roles.create({ name: "Screen Share", permissions: [import_discord110.PermissionFlagsBits.Stream] });
   updateGuildData(guildId2, { screenRoleId: role.id });
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u0634\u0627\u0634\u0629: **${role.name}**.`)] });
+  await sendSuccess(message, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u0634\u0627\u0634\u0629: **${role.name}**.`);
 });
 
 // src/bot/commands/settings/screen.ts
-var import_discord108 = __toESM(require_src2(), 1);
+var import_discord111 = __toESM(require_src2(), 1);
 commands.set("screen", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord108.PermissionFlagsBits.ManageRoles)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord111.PermissionFlagsBits.ManageRoles)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const gd = getGuildData(guildId2);
-  if (!gd.screenRoleId) return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0645 \u064A\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u0634\u0627\u0634\u0629. \u0627\u0633\u062A\u062E\u062F\u0645 setscreen.")] });
+  if (!gd.screenRoleId) return replyError(message, "\u0644\u0645 \u064A\u062A\u0645 \u062A\u062D\u062F\u064A\u062F \u0631\u062A\u0628\u0629 \u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u0634\u0627\u0634\u0629. \u0627\u0633\u062A\u062E\u062F\u0645 setscreen.");
   const target = message.mentions.members?.first() ?? (args[0] ? await getMember(message.guild, args[0]) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0639\u0636\u0648.");
   const role = message.guild.roles.cache.get(gd.screenRoleId);
-  if (!role) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!role) return replyError(message, "\u0627\u0644\u0631\u062A\u0628\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   if (target.roles.cache.has(role.id)) {
     await target.roles.remove(role);
-    return message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0631\u062A\u0628\u0629 \u0627\u0644\u0634\u0627\u0634\u0629 \u0645\u0646 **${target.user.username}**.`)] });
+    return sendSuccess(message, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 \u0631\u062A\u0628\u0629 \u0627\u0644\u0634\u0627\u0634\u0629 \u0645\u0646 **${target.user.username}**.`);
   }
   await target.roles.add(role);
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0639\u0637\u0627\u0621 \u0631\u062A\u0628\u0629 \u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u0634\u0627\u0634\u0629 \u0644\u0640 **${target.user.username}**.`)] });
+  await sendSuccess(message, `\u062A\u0645 \u0625\u0639\u0637\u0627\u0621 \u0631\u062A\u0628\u0629 \u0645\u0634\u0627\u0631\u0643\u0629 \u0627\u0644\u0634\u0627\u0634\u0629 \u0644\u0640 **${target.user.username}**.`);
 });
 
 // src/bot/commands/settings/log.ts
-var import_discord109 = __toESM(require_src2(), 1);
+var import_discord112 = __toESM(require_src2(), 1);
 var LOG_CHANNELS = [
   { key: "channel", name: "channel" },
   { key: "emoji", name: "emoji" },
@@ -121549,51 +121520,32 @@ var LOG_CHANNELS = [
 ];
 commands.set("log", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord109.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord112.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const subCmd = args[0]?.toLowerCase();
   if (subCmd === "create") {
-    const loadingMsg = await message.reply({ embeds: [createEmbed(guildId2, {
-      title: "\u23F3 \u062C\u0627\u0631\u064A \u0627\u0644\u0625\u0646\u0634\u0627\u0621...",
-      description: "\u064A\u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u062C\u0645\u064A\u0639 \u0642\u0646\u0648\u0627\u062A \u0627\u0644\u0633\u062C\u0644\u0627\u062A\u060C \u064A\u0631\u062C\u0649 \u0627\u0644\u0627\u0646\u062A\u0638\u0627\u0631.",
-      color: 16776960
-    })] });
+    const loadingMsg = await replyCustom(message, { title: "\u23F3 \u062C\u0627\u0631\u064A \u0627\u0644\u0625\u0646\u0634\u0627\u0621...", description: "\u064A\u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u062C\u0645\u064A\u0639 \u0642\u0646\u0648\u0627\u062A \u0627\u0644\u0633\u062C\u0644\u0627\u062A\u060C \u064A\u0631\u062C\u0649 \u0627\u0644\u0627\u0646\u062A\u0638\u0627\u0631.", color: 16776960 });
     try {
       const category = await message.guild.channels.create({
         name: "\u{1F4CB} | \u0633\u062C\u0644\u0627\u062A",
-        type: import_discord109.ChannelType.GuildCategory,
-        permissionOverwrites: [
-          {
-            id: message.guild.roles.everyone.id,
-            deny: [import_discord109.PermissionFlagsBits.ViewChannel]
-          }
-        ]
+        type: import_discord112.ChannelType.GuildCategory,
+        permissionOverwrites: [{ id: message.guild.roles.everyone.id, deny: [import_discord112.PermissionFlagsBits.ViewChannel] }]
       });
       const logChannelIds = {};
       for (const lc of LOG_CHANNELS) {
         const ch = await message.guild.channels.create({
-          name: `${lc.name}`,
-          type: import_discord109.ChannelType.GuildText,
+          name: lc.name,
+          type: import_discord112.ChannelType.GuildText,
           parent: category.id,
-          permissionOverwrites: [
-            {
-              id: message.guild.roles.everyone.id,
-              deny: [import_discord109.PermissionFlagsBits.ViewChannel]
-            }
-          ]
+          permissionOverwrites: [{ id: message.guild.roles.everyone.id, deny: [import_discord112.PermissionFlagsBits.ViewChannel] }]
         });
         logChannelIds[lc.key] = ch.id;
       }
       updateGuildData(guildId2, { logChannels: logChannelIds });
-      await loadingMsg.edit({ embeds: [successEmbed(
-        guildId2,
-        `\u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0643\u0627\u062A\u064A\u062C\u0648\u0631\u064A **\u{1F4CB} | \u0633\u062C\u0644\u0627\u062A** \u0648\u062C\u0645\u064A\u0639 \u0627\u0644\u0642\u0646\u0648\u0627\u062A (${LOG_CHANNELS.length} \u0642\u0646\u0627\u0629) \u0628\u0646\u062C\u0627\u062D.
-> \u062A\u0645 \u062D\u0641\u0638 \u0645\u0639\u0631\u0641\u0627\u062A \u0627\u0644\u0642\u0646\u0648\u0627\u062A \u062A\u0644\u0642\u0627\u0626\u064A\u0627\u064B.`,
-        "\u2705 \u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0642\u0646\u0648\u0627\u062A \u0627\u0644\u0633\u062C\u0644\u0627\u062A"
-      )] });
-    } catch (err) {
-      await loadingMsg.edit({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062B \u062E\u0637\u0623 \u0623\u062B\u0646\u0627\u0621 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0642\u0646\u0648\u0627\u062A. \u062A\u0623\u0643\u062F \u0623\u0646 \u0644\u0644\u0628\u0648\u062A \u0635\u0644\u0627\u062D\u064A\u0629 \u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0642\u0646\u0648\u0627\u062A.")] });
+      await editSuccess(loadingMsg, guildId2, `\u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0643\u0627\u062A\u064A\u062C\u0648\u0631\u064A **\u{1F4CB} | \u0633\u062C\u0644\u0627\u062A** \u0648\u062C\u0645\u064A\u0639 \u0627\u0644\u0642\u0646\u0648\u0627\u062A (${LOG_CHANNELS.length} \u0642\u0646\u0627\u0629) \u0628\u0646\u062C\u0627\u062D.`);
+    } catch {
+      await editError(loadingMsg, guildId2, "\u062D\u062F\u062B \u062E\u0637\u0623 \u0623\u062B\u0646\u0627\u0621 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0642\u0646\u0648\u0627\u062A. \u062A\u0623\u0643\u062F \u0623\u0646 \u0644\u0644\u0628\u0648\u062A \u0635\u0644\u0627\u062D\u064A\u0629 \u0625\u062F\u0627\u0631\u0629 \u0627\u0644\u0642\u0646\u0648\u0627\u062A.");
     }
     return;
   }
@@ -121601,16 +121553,13 @@ commands.set("log", async (message, args) => {
     const gd2 = getGuildData(guildId2);
     const lc = gd2.logChannels ?? {};
     const lines = LOG_CHANNELS.map((c) => `**${c.name}**: ${lc[c.key] ? `<#${lc[c.key]}>` : "\u063A\u064A\u0631 \u0645\u062D\u062F\u062F"}`).join("\n");
-    return message.reply({ embeds: [createEmbed(guildId2, {
-      title: "\u{1F4CB} \u0642\u0646\u0648\u0627\u062A \u0627\u0644\u0633\u062C\u0644\u0627\u062A",
-      description: lines || "\u0644\u0627 \u062A\u0648\u062C\u062F \u0642\u0646\u0648\u0627\u062A \u0645\u062D\u062F\u062F\u0629."
-    })] });
+    return replyCustom(message, { title: "\u{1F4CB} \u0642\u0646\u0648\u0627\u062A \u0627\u0644\u0633\u062C\u0644\u0627\u062A", description: lines || "\u0644\u0627 \u062A\u0648\u062C\u062F \u0642\u0646\u0648\u0627\u062A \u0645\u062D\u062F\u062F\u0629." });
   }
   const keyArg = args[0]?.toLowerCase();
   const validKey = LOG_CHANNELS.find((c) => c.key === keyArg);
   if (!validKey) {
     const keys = LOG_CHANNELS.map((c) => `\`${c.key}\``).join(", ");
-    return message.reply({ embeds: [createEmbed(guildId2, {
+    return replyCustom(message, {
       title: "\u{1F4CB} \u0623\u0645\u0631 log",
       description: `**\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645:**
 \`log create\` \u2014 \u0625\u0646\u0634\u0627\u0621 \u062C\u0645\u064A\u0639 \u0642\u0646\u0648\u0627\u062A \u0627\u0644\u0633\u062C\u0644\u0627\u062A
@@ -121619,31 +121568,31 @@ commands.set("log", async (message, args) => {
 
 **\u0627\u0644\u0645\u0641\u0627\u062A\u064A\u062D \u0627\u0644\u0645\u062A\u0627\u062D\u0629:**
 ${keys}`
-    })] });
+    });
   }
   const channel = message.mentions.channels.first() ?? (args[1] ? await getChannel(message.guild, args[1]) : null);
-  if (!channel) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0642\u0646\u0627\u0629 \u0628\u0639\u062F \u0627\u0644\u0645\u0641\u062A\u0627\u062D.")] });
+  if (!channel) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0642\u0646\u0627\u0629 \u0628\u0639\u062F \u0627\u0644\u0645\u0641\u062A\u0627\u062D.");
   const gd = getGuildData(guildId2);
   const logChannels = { ...gd.logChannels ?? {}, [validKey.key]: channel.id };
   updateGuildData(guildId2, { logChannels });
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u0639\u064A\u064A\u0646 <#${channel.id}> \u0643\u0642\u0646\u0627\u0629 \u0633\u062C\u0644 **${validKey.name}**.`)] });
+  await sendSuccess(message, `\u062A\u0645 \u062A\u0639\u064A\u064A\u0646 <#${channel.id}> \u0643\u0642\u0646\u0627\u0629 \u0633\u062C\u0644 **${validKey.name}**.`);
 });
 
 // src/bot/commands/settings/mutelog.ts
-var import_discord110 = __toESM(require_src2(), 1);
+var import_discord113 = __toESM(require_src2(), 1);
 commands.set("mutelog", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord110.PermissionFlagsBits.ManageGuild)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord113.PermissionFlagsBits.ManageGuild)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const channel = message.mentions.channels.first() ?? (args[0] ? await getChannel(message.guild, args[0]) : message.channel);
-  if (!channel) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.")] });
+  if (!channel) return replyError(message, "\u0627\u0644\u0642\u0646\u0627\u0629 \u063A\u064A\u0631 \u0645\u0648\u062C\u0648\u062F\u0629.");
   updateGuildData(guildId2, { muteLogChannelId: channel.id });
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F <#${channel.id}> \u0643\u0642\u0646\u0627\u0629 \u0644\u0648\u0642 \u0627\u0644\u0645\u064A\u0648\u062A.`)] });
+  await sendSuccess(message, `\u062A\u0645 \u062A\u062D\u062F\u064A\u062F <#${channel.id}> \u0643\u0642\u0646\u0627\u0629 \u0644\u0648\u0642 \u0627\u0644\u0645\u064A\u0648\u062A.`);
 });
 
 // src/bot/commands/settings/vip.ts
-var import_discord111 = __toESM(require_src2(), 1);
+var import_discord114 = __toESM(require_src2(), 1);
 function buildVipEmbed(guildId2) {
   const gd = getGuildData(guildId2);
   const sub = getSubscriptionByGuild(guildId2);
@@ -121655,7 +121604,7 @@ function buildVipEmbed(guildId2) {
     daysLeft2 = Math.max(0, Math.ceil((end.getTime() - now.getTime()) / 864e5));
     color = daysLeft2 > 7 ? 5763719 : daysLeft2 > 0 ? 16705372 : 15548997;
   }
-  const embed = new import_discord111.EmbedBuilder().setTitle("\u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 VIP").setColor(color).setThumbnail(client.user?.displayAvatarURL() ?? null).addFields(
+  const embed = new import_discord114.EmbedBuilder().setTitle("\u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 VIP").setColor(color).setThumbnail(client.user?.displayAvatarURL() ?? null).addFields(
     { name: "\u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 :", value: sub ? `#${sub.id}` : "\u0644\u0627 \u064A\u0648\u062C\u062F \u0627\u0634\u062A\u0631\u0627\u0643", inline: true },
     { name: "\u0627\u0644\u0645\u062F\u0629 \u0627\u0644\u0645\u062A\u0628\u0642\u064A\u0629 :", value: sub ? `${daysLeft2} days` : "\u2014", inline: true },
     { name: "\u0646\u0648\u0639 \u0627\u0644\u0628\u0648\u062A :", value: sub ? sub.type === "system" ? "System" : sub.type : "\u2014", inline: true },
@@ -121666,30 +121615,30 @@ function buildVipEmbed(guildId2) {
   return { embed, gd };
 }
 function buildVipRows() {
-  const row1 = new import_discord111.ActionRowBuilder().addComponents(
-    new import_discord111.ButtonBuilder().setCustomId("vip_restart").setLabel("Restart Bot").setStyle(import_discord111.ButtonStyle.Danger),
-    new import_discord111.ButtonBuilder().setCustomId("vip_set_avatar").setLabel("Set Avatar").setStyle(import_discord111.ButtonStyle.Secondary),
-    new import_discord111.ButtonBuilder().setCustomId("vip_set_name").setLabel("Set Name").setStyle(import_discord111.ButtonStyle.Secondary)
+  const row1 = new import_discord114.ActionRowBuilder().addComponents(
+    new import_discord114.ButtonBuilder().setCustomId("vip_restart").setLabel("Restart Bot").setStyle(import_discord114.ButtonStyle.Danger),
+    new import_discord114.ButtonBuilder().setCustomId("vip_set_avatar").setLabel("Set Avatar").setStyle(import_discord114.ButtonStyle.Secondary),
+    new import_discord114.ButtonBuilder().setCustomId("vip_set_name").setLabel("Set Name").setStyle(import_discord114.ButtonStyle.Secondary)
   );
-  const row2 = new import_discord111.ActionRowBuilder().addComponents(
-    new import_discord111.ButtonBuilder().setCustomId("vip_set_stats").setLabel("Set Stats").setStyle(import_discord111.ButtonStyle.Secondary),
-    new import_discord111.ButtonBuilder().setCustomId("vip_set_banner").setLabel("Set Banner").setStyle(import_discord111.ButtonStyle.Secondary)
+  const row2 = new import_discord114.ActionRowBuilder().addComponents(
+    new import_discord114.ButtonBuilder().setCustomId("vip_set_stats").setLabel("Set Stats").setStyle(import_discord114.ButtonStyle.Secondary),
+    new import_discord114.ButtonBuilder().setCustomId("vip_set_banner").setLabel("Set Banner").setStyle(import_discord114.ButtonStyle.Secondary)
   );
-  const row3 = new import_discord111.ActionRowBuilder().addComponents(
-    new import_discord111.ButtonBuilder().setCustomId("vip_set_prefix").setLabel("Set Prefix").setStyle(import_discord111.ButtonStyle.Primary)
+  const row3 = new import_discord114.ActionRowBuilder().addComponents(
+    new import_discord114.ButtonBuilder().setCustomId("vip_set_prefix").setLabel("Set Prefix").setStyle(import_discord114.ButtonStyle.Primary)
   );
   return [row1, row2, row3];
 }
 commands.set("vip", async (message) => {
   const guildId2 = message.guild.id;
-  if (message.guild.ownerId !== message.author.id && !message.member.permissions.has(import_discord111.PermissionFlagsBits.Administrator)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0648\u0627\u0644\u0645\u0634\u0631\u0641\u064A\u0646 \u0641\u0642\u0637.")] });
+  if (message.guild.ownerId !== message.author.id && !message.member.permissions.has(import_discord114.PermissionFlagsBits.Administrator)) {
+    return replyError(message, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0648\u0627\u0644\u0645\u0634\u0631\u0641\u064A\u0646 \u0641\u0642\u0637.");
   }
   const { embed } = buildVipEmbed(guildId2);
   const rows = buildVipRows();
   const msg = await message.reply({ embeds: [embed], components: rows });
   const collector = msg.createMessageComponentCollector({
-    componentType: import_discord111.ComponentType.Button,
+    componentType: import_discord114.ComponentType.Button,
     time: 3e5,
     filter: (i) => i.user.id === message.author.id
   });
@@ -121701,9 +121650,9 @@ commands.set("vip", async (message) => {
       return;
     }
     if (id === "vip_set_avatar") {
-      const modal = new import_discord111.ModalBuilder().setCustomId("vip_modal_avatar").setTitle("Set Avatar");
-      modal.addComponents(new import_discord111.ActionRowBuilder().addComponents(
-        new import_discord111.TextInputBuilder().setCustomId("avatar_url").setLabel("\u0631\u0627\u0628\u0637 \u0627\u0644\u0635\u0648\u0631\u0629 (URL)").setStyle(import_discord111.TextInputStyle.Short).setRequired(true).setPlaceholder("https://example.com/avatar.png")
+      const modal = new import_discord114.ModalBuilder().setCustomId("vip_modal_avatar").setTitle("Set Avatar");
+      modal.addComponents(new import_discord114.ActionRowBuilder().addComponents(
+        new import_discord114.TextInputBuilder().setCustomId("avatar_url").setLabel("\u0631\u0627\u0628\u0637 \u0627\u0644\u0635\u0648\u0631\u0629 (URL)").setStyle(import_discord114.TextInputStyle.Short).setRequired(true).setPlaceholder("https://example.com/avatar.png")
       ));
       await interaction.showModal(modal);
       const submit = await interaction.awaitModalSubmit({ time: 12e4 }).catch(() => null);
@@ -121718,9 +121667,9 @@ commands.set("vip", async (message) => {
       return;
     }
     if (id === "vip_set_name") {
-      const modal = new import_discord111.ModalBuilder().setCustomId("vip_modal_name").setTitle("Set Name");
-      modal.addComponents(new import_discord111.ActionRowBuilder().addComponents(
-        new import_discord111.TextInputBuilder().setCustomId("bot_name").setLabel("\u0627\u0633\u0645 \u0627\u0644\u0628\u0648\u062A \u0627\u0644\u062C\u062F\u064A\u062F").setStyle(import_discord111.TextInputStyle.Short).setRequired(true).setPlaceholder("\u0627\u0633\u0645 \u0627\u0644\u0628\u0648\u062A...")
+      const modal = new import_discord114.ModalBuilder().setCustomId("vip_modal_name").setTitle("Set Name");
+      modal.addComponents(new import_discord114.ActionRowBuilder().addComponents(
+        new import_discord114.TextInputBuilder().setCustomId("bot_name").setLabel("\u0627\u0633\u0645 \u0627\u0644\u0628\u0648\u062A \u0627\u0644\u062C\u062F\u064A\u062F").setStyle(import_discord114.TextInputStyle.Short).setRequired(true).setPlaceholder("\u0627\u0633\u0645 \u0627\u0644\u0628\u0648\u062A...")
       ));
       await interaction.showModal(modal);
       const submit = await interaction.awaitModalSubmit({ time: 12e4 }).catch(() => null);
@@ -121735,10 +121684,10 @@ commands.set("vip", async (message) => {
       return;
     }
     if (id === "vip_set_stats") {
-      const modal = new import_discord111.ModalBuilder().setCustomId("vip_modal_stats").setTitle("Set Stats");
+      const modal = new import_discord114.ModalBuilder().setCustomId("vip_modal_stats").setTitle("Set Stats");
       modal.addComponents(
-        new import_discord111.ActionRowBuilder().addComponents(
-          new import_discord111.TextInputBuilder().setCustomId("stats_text").setLabel("\u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0627\u0644\u0625\u062D\u0635\u0627\u0626\u064A\u0627\u062A (\u0627\u0643\u062A\u0628 \u0645\u0627 \u062A\u0631\u064A\u062F \u0639\u0631\u0636\u0647)").setStyle(import_discord111.TextInputStyle.Paragraph).setRequired(true).setPlaceholder("\u0627\u0644\u0623\u0639\u0636\u0627\u0621: {members}\n\u0627\u0644\u0642\u0646\u0648\u0627\u062A: {channels}")
+        new import_discord114.ActionRowBuilder().addComponents(
+          new import_discord114.TextInputBuilder().setCustomId("stats_text").setLabel("\u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0627\u0644\u0625\u062D\u0635\u0627\u0626\u064A\u0627\u062A").setStyle(import_discord114.TextInputStyle.Paragraph).setRequired(true).setPlaceholder("\u0627\u0644\u0623\u0639\u0636\u0627\u0621: {members}\n\u0627\u0644\u0642\u0646\u0648\u0627\u062A: {channels}")
         )
       );
       await interaction.showModal(modal);
@@ -121750,9 +121699,9 @@ commands.set("vip", async (message) => {
       return;
     }
     if (id === "vip_set_banner") {
-      const modal = new import_discord111.ModalBuilder().setCustomId("vip_modal_banner").setTitle("Set Banner");
-      modal.addComponents(new import_discord111.ActionRowBuilder().addComponents(
-        new import_discord111.TextInputBuilder().setCustomId("banner_url").setLabel("\u0631\u0627\u0628\u0637 \u0627\u0644\u0628\u0627\u0646\u0631 (URL)").setStyle(import_discord111.TextInputStyle.Short).setRequired(true).setPlaceholder("https://example.com/banner.gif")
+      const modal = new import_discord114.ModalBuilder().setCustomId("vip_modal_banner").setTitle("Set Banner");
+      modal.addComponents(new import_discord114.ActionRowBuilder().addComponents(
+        new import_discord114.TextInputBuilder().setCustomId("banner_url").setLabel("\u0631\u0627\u0628\u0637 \u0627\u0644\u0628\u0627\u0646\u0631 (URL)").setStyle(import_discord114.TextInputStyle.Short).setRequired(true).setPlaceholder("https://example.com/banner.gif")
       ));
       await interaction.showModal(modal);
       const submit = await interaction.awaitModalSubmit({ time: 12e4 }).catch(() => null);
@@ -121767,9 +121716,9 @@ commands.set("vip", async (message) => {
       return;
     }
     if (id === "vip_set_prefix") {
-      const modal = new import_discord111.ModalBuilder().setCustomId("vip_modal_prefix").setTitle("Set Prefix");
-      modal.addComponents(new import_discord111.ActionRowBuilder().addComponents(
-        new import_discord111.TextInputBuilder().setCustomId("prefix_val").setLabel("\u0627\u0644\u0628\u0631\u064A\u0641\u064A\u0643\u0633 \u0627\u0644\u062C\u062F\u064A\u062F").setStyle(import_discord111.TextInputStyle.Short).setRequired(true).setMaxLength(10).setPlaceholder("! \u0623\u0648 # \u0623\u0648 .")
+      const modal = new import_discord114.ModalBuilder().setCustomId("vip_modal_prefix").setTitle("Set Prefix");
+      modal.addComponents(new import_discord114.ActionRowBuilder().addComponents(
+        new import_discord114.TextInputBuilder().setCustomId("prefix_val").setLabel("\u0627\u0644\u0628\u0631\u064A\u0641\u064A\u0643\u0633 \u0627\u0644\u062C\u062F\u064A\u062F").setStyle(import_discord114.TextInputStyle.Short).setRequired(true).setMaxLength(10).setPlaceholder("! \u0623\u0648 # \u0623\u0648 .")
       ));
       await interaction.showModal(modal);
       const submit = await interaction.awaitModalSubmit({ time: 12e4 }).catch(() => null);
@@ -121791,29 +121740,28 @@ commands.set("vip", async (message) => {
 commands.set("owneradd", async (message, args) => {
   const guildId2 = message.guild.id;
   if (message.guild.ownerId !== message.author.id) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0627\u0644\u0623\u0635\u0644\u064A \u0641\u0642\u0637.")] });
+    return replyError(message, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0627\u0644\u0623\u0635\u0644\u064A \u0641\u0642\u0637.");
   }
   const target = message.mentions.users.first() ?? (args[0] ? await message.client.users.fetch(args[0]).catch(() => null) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.");
   const gd = getGuildData(guildId2);
   const owners = [...gd.owners ?? []];
   if (!owners.includes(target.id)) owners.push(target.id);
   updateGuildData(guildId2, { owners });
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 **${target.username}** \u0643\u0645\u0627\u0644\u0643 \u0645\u0633\u0627\u0639\u062F.`)] });
+  await sendSuccess(message, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 **${target.username}** \u0643\u0645\u0627\u0644\u0643 \u0645\u0633\u0627\u0639\u062F.`);
 });
 
 // src/bot/commands/settings/ownerremove.ts
 commands.set("ownerremove", async (message, args) => {
   const guildId2 = message.guild.id;
   if (message.guild.ownerId !== message.author.id) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0627\u0644\u0623\u0635\u0644\u064A \u0641\u0642\u0637.")] });
+    return replyError(message, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0644\u0645\u0627\u0644\u0643 \u0627\u0644\u0623\u0635\u0644\u064A \u0641\u0642\u0637.");
   }
   const target = message.mentions.users.first() ?? (args[0] ? await message.client.users.fetch(args[0]).catch(() => null) : null);
-  if (!target) return message.reply({ embeds: [errorEmbed(guildId2, "\u062D\u062F\u062F \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.")] });
+  if (!target) return replyError(message, "\u062D\u062F\u062F \u0627\u0644\u0645\u0633\u062A\u062E\u062F\u0645.");
   const gd = getGuildData(guildId2);
-  const owners = (gd.owners ?? []).filter((id) => id !== target.id);
-  updateGuildData(guildId2, { owners });
-  await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 **${target.username}** \u0645\u0646 \u0627\u0644\u0645\u0627\u0644\u0643\u064A\u0646 \u0627\u0644\u0645\u0633\u0627\u0639\u062F\u064A\u0646.`)] });
+  updateGuildData(guildId2, { owners: (gd.owners ?? []).filter((id) => id !== target.id) });
+  await sendSuccess(message, `\u062A\u0645 \u0625\u0632\u0627\u0644\u0629 **${target.username}** \u0645\u0646 \u0627\u0644\u0645\u0627\u0644\u0643\u064A\u0646 \u0627\u0644\u0645\u0633\u0627\u0639\u062F\u064A\u0646.`);
 });
 
 // src/bot/commands/settings/ownerlist.ts
@@ -121822,12 +121770,12 @@ commands.set("ownerlist", async (message) => {
   const gd = getGuildData(guildId2);
   const owners = gd.owners ?? [];
   const list = [message.guild.ownerId, ...owners].map((id) => `<@${id}>`).join("\n") || "\u0644\u0627 \u064A\u0648\u062C\u062F";
-  await message.channel.send({ embeds: [infoEmbed(guildId2, `\u0627\u0644\u0645\u0627\u0644\u0643\u0648\u0646:
-${list}`)] });
+  await sendInfo(message, `\u0627\u0644\u0645\u0627\u0644\u0643\u0648\u0646:
+${list}`);
 });
 
 // src/bot/commands/settings/allow.ts
-var import_discord112 = __toESM(require_src2(), 1);
+var import_discord115 = __toESM(require_src2(), 1);
 var ALL_COMMANDS = [
   "ban",
   "unban",
@@ -121890,31 +121838,30 @@ for (let i = 0; i < ALL_COMMANDS.length; i += 25) {
 }
 commands.set("allow", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord112.PermissionFlagsBits.Administrator)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord115.PermissionFlagsBits.Administrator)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const target = message.mentions.members?.first() ?? message.mentions.roles.first();
   if (!target) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: `allow @\u0639\u0636\u0648` \u0623\u0648 `allow @\u0631\u062A\u0628\u0629`")] });
+    return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: `allow @\u0639\u0636\u0648` \u0623\u0648 `allow @\u0631\u062A\u0628\u0629`");
   }
   const isRole = "color" in target;
   const targetId = target.id;
   const targetName = isRole ? target.name : target.user?.username ?? targetId;
-  const chunkIndex = 0;
-  const chunk = COMMAND_CHUNKS[chunkIndex] ?? [];
-  const selectMenu = new import_discord112.StringSelectMenuBuilder().setCustomId("allow_select_cmds").setPlaceholder("Select commands to allow").setMinValues(1).setMaxValues(chunk.length).addOptions(
+  const chunk = COMMAND_CHUNKS[0] ?? [];
+  const selectMenu = new import_discord115.StringSelectMenuBuilder().setCustomId("allow_select_cmds").setPlaceholder("Select commands to allow").setMinValues(1).setMaxValues(chunk.length).addOptions(
     chunk.map(
-      (cmd) => new import_discord112.StringSelectMenuOptionBuilder().setLabel(cmd).setValue(cmd).setDescription(`\u0623\u0645\u0631 ${cmd}`)
+      (cmd) => new import_discord115.StringSelectMenuOptionBuilder().setLabel(cmd).setValue(cmd).setDescription(`\u0623\u0645\u0631 ${cmd}`)
     )
   );
-  const row = new import_discord112.ActionRowBuilder().addComponents(selectMenu);
+  const row = new import_discord115.ActionRowBuilder().addComponents(selectMenu);
   const embed = createEmbed(guildId2, {
     title: isRole ? `\u{1F6E1}\uFE0F \u0635\u0644\u0627\u062D\u064A\u0627\u062A \u0627\u0644\u0631\u062A\u0628\u0629: @${targetName}` : `\u{1F464} \u0635\u0644\u0627\u062D\u064A\u0627\u062A \u0627\u0644\u0639\u0636\u0648: ${targetName}`,
     description: "\u0627\u062E\u062A\u0631 \u0627\u0644\u0635\u0644\u0627\u062D\u064A\u0627\u062A \u0627\u0644\u062A\u064A \u062A\u0631\u064A\u062F\u0647\u0627\n\u064A\u0645\u0643\u0646\u0643 \u0627\u062E\u062A\u064A\u0627\u0631 \u0627\u0643\u062B\u0631 \u0645\u0646 \u0635\u0644\u0627\u062D\u064A\u0647 \u0641\u064A \u0646\u0641\u0633 \u0627\u0644\u0648\u0642\u062A"
   });
   const msg = await message.reply({ embeds: [embed], components: [row] });
   const collector = msg.createMessageComponentCollector({
-    componentType: import_discord112.ComponentType.StringSelect,
+    componentType: import_discord115.ComponentType.StringSelect,
     time: 12e4,
     filter: (i) => i.user.id === message.author.id
   });
@@ -121925,20 +121872,14 @@ commands.set("allow", async (message, args) => {
     for (const cmdName of selected) {
       const key = isRole ? `_allow_roles_${cmdName}` : `_allow_users_${cmdName}`;
       const current = Array.isArray(shortcuts[key]) ? [...shortcuts[key]] : [];
-      if (!current.includes(targetId)) {
-        current.push(targetId);
-      }
+      if (!current.includes(targetId)) current.push(targetId);
       shortcuts[key] = current;
     }
     updateGuildData(guildId2, { shortcuts });
     const cmdList = selected.map((c) => `\`${c}\``).join(", ");
     await interaction.update({
-      embeds: [successEmbed(
-        guildId2,
-        `\u062A\u0645 \u0645\u0646\u062D **${targetName}** \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u062A\u0627\u0644\u064A\u0629:
-${cmdList}`,
-        `\u2705 \u062A\u0645 \u0645\u0646\u062D \u0627\u0644\u0635\u0644\u0627\u062D\u064A\u0627\u062A`
-      )],
+      embeds: [successEmbed(guildId2, `\u062A\u0645 \u0645\u0646\u062D **${targetName}** \u0635\u0644\u0627\u062D\u064A\u0629 \u0627\u0644\u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u062A\u0627\u0644\u064A\u0629:
+${cmdList}`, `\u2705 \u062A\u0645 \u0645\u0646\u062D \u0627\u0644\u0635\u0644\u0627\u062D\u064A\u0627\u062A`)],
       components: []
     });
   });
@@ -121951,17 +121892,14 @@ ${cmdList}`,
 commands.set("allowlist", async (message, args) => {
   const guildId2 = message.guild.id;
   const cmdName = args[0];
-  if (!cmdName) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645 \u0627\u0644\u0623\u0645\u0631.")] });
+  if (!cmdName) return replyError(message, "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645 \u0627\u0644\u0623\u0645\u0631.");
   const gd = getGuildData(guildId2);
   const shortcuts = gd.shortcuts ?? {};
   const users = shortcuts[`_allow_users_${cmdName}`] ?? [];
   const roles = shortcuts[`_allow_roles_${cmdName}`] ?? [];
-  await message.channel.send({ embeds: [infoEmbed(
-    guildId2,
-    `\u0627\u0644\u0645\u0633\u0645\u0648\u062D \u0644\u0647\u0645 \u0628\u0627\u0633\u062A\u062E\u062F\u0627\u0645 \`${cmdName}\`:
+  await sendInfo(message, `\u0627\u0644\u0645\u0633\u0645\u0648\u062D \u0644\u0647\u0645 \u0628\u0627\u0633\u062A\u062E\u062F\u0627\u0645 \`${cmdName}\`:
 **\u0623\u0639\u0636\u0627\u0621:** ${users.map((id) => `<@${id}>`).join(", ") || "\u0644\u0627 \u064A\u0648\u062C\u062F"}
-**\u0631\u062A\u0628:** ${roles.map((id) => `<@&${id}>`).join(", ") || "\u0644\u0627 \u064A\u0648\u062C\u062F"}`
-  )] });
+**\u0631\u062A\u0628:** ${roles.map((id) => `<@&${id}>`).join(", ") || "\u0644\u0627 \u064A\u0648\u062C\u062F"}`);
 });
 
 // src/bot/commands/misc/top.ts
@@ -121970,60 +121908,60 @@ commands.set("top", async (message) => {
   const gd = getGuildData(guildId2);
   const msgCounts = gd.messageCounts ?? {};
   if (!Object.keys(msgCounts).length) {
-    return message.reply({ embeds: [infoEmbed(guildId2, "\u0644\u0627 \u062A\u0648\u062C\u062F \u0628\u064A\u0627\u0646\u0627\u062A \u0646\u0634\u0627\u0637 \u0628\u0639\u062F.\n\u0633\u064A\u0628\u062F\u0623 \u0627\u0644\u062A\u062A\u0628\u0639 \u062A\u0644\u0642\u0627\u0626\u064A\u0627\u064B \u0645\u0646 \u0627\u0644\u0622\u0646.")] });
+    return replyInfo(message, "\u0644\u0627 \u062A\u0648\u062C\u062F \u0628\u064A\u0627\u0646\u0627\u062A \u0646\u0634\u0627\u0637 \u0628\u0639\u062F.\n\u0633\u064A\u0628\u062F\u0623 \u0627\u0644\u062A\u062A\u0628\u0639 \u062A\u0644\u0642\u0627\u0626\u064A\u0627\u064B \u0645\u0646 \u0627\u0644\u0622\u0646.");
   }
   const sorted = Object.entries(msgCounts).sort((a, b) => b[1] - a[1]).slice(0, 10);
   const lines = sorted.map(([id, count], i) => `**${i + 1}.** <@${id}> \u2014 ${count.toLocaleString("ar-SA")} \u0631\u0633\u0627\u0644\u0629`).join("\n");
-  await message.reply({ embeds: [createEmbed(guildId2, {
+  await replyCustom(message, {
     title: "\u{1F4CA} \u0644\u064A\u062F\u0631\u0628\u0648\u0631\u062F \u0627\u0644\u0623\u0643\u062B\u0631 \u0646\u0634\u0627\u0637\u0627\u064B",
     description: lines
-  })] });
+  });
 });
 
 // src/bot/commands/misc/addj.ts
-var import_discord113 = __toESM(require_src2(), 1);
+var import_discord116 = __toESM(require_src2(), 1);
 commands.set("addj", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord113.PermissionFlagsBits.ManageEmojisAndStickers)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord116.PermissionFlagsBits.ManageEmojisAndStickers)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const emojiId = args[0];
   const emojiName = args[1] ?? `emoji_${emojiId}`;
-  if (!emojiId) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: addj \u0645\u0639\u0631\u0641_\u0627\u0644\u0625\u064A\u0645\u0648\u062C\u064A [\u0627\u0633\u0645]")] });
+  if (!emojiId) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: addj \u0645\u0639\u0631\u0641_\u0627\u0644\u0625\u064A\u0645\u0648\u062C\u064A [\u0627\u0633\u0645]");
   const animated = emojiId.startsWith("a_") || args[2] === "animated";
   const ext = animated ? "gif" : "png";
   const url = `https://cdn.discordapp.com/emojis/${emojiId}.${ext}`;
   try {
     const emoji = await message.guild.emojis.create({ attachment: url, name: emojiName });
-    await message.reply({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0625\u064A\u0645\u0648\u062C\u064A **${emoji.name}** <:${emoji.name}:${emoji.id}>`)] });
+    await replySuccess(message, `\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0625\u064A\u0645\u0648\u062C\u064A **${emoji.name}** <:${emoji.name}:${emoji.id}>`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0625\u064A\u0645\u0648\u062C\u064A \u2014 \u062A\u0623\u0643\u062F \u0645\u0646 \u0627\u0644\u0645\u0639\u0631\u0641.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0625\u064A\u0645\u0648\u062C\u064A \u2014 \u062A\u0623\u0643\u062F \u0645\u0646 \u0627\u0644\u0645\u0639\u0631\u0641.");
   }
 });
 
 // src/bot/commands/misc/sticker.ts
-var import_discord114 = __toESM(require_src2(), 1);
+var import_discord117 = __toESM(require_src2(), 1);
 commands.set("sticker", async (message, args) => {
   const guildId2 = message.guild.id;
-  if (!message.member.permissions.has(import_discord114.PermissionFlagsBits.ManageEmojisAndStickers)) {
-    return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.")] });
+  if (!message.member.permissions.has(import_discord117.PermissionFlagsBits.ManageEmojisAndStickers)) {
+    return replyError(message, "\u0644\u064A\u0633 \u0644\u062F\u064A\u0643 \u0635\u0644\u0627\u062D\u064A\u0629.");
   }
   const attachment = message.attachments.first();
-  if (!attachment) return message.reply({ embeds: [errorEmbed(guildId2, "\u0623\u0631\u0641\u0642 \u0635\u0648\u0631\u0629 \u0644\u0625\u0646\u0634\u0627\u0621 \u0633\u062A\u064A\u0643\u0631.")] });
+  if (!attachment) return replyError(message, "\u0623\u0631\u0641\u0642 \u0635\u0648\u0631\u0629 \u0644\u0625\u0646\u0634\u0627\u0621 \u0633\u062A\u064A\u0643\u0631.");
   const name = args.join(" ") || "sticker";
   try {
     const sticker = await message.guild.stickers.create({ file: attachment.url, name, tags: "\u{1F44D}" });
-    await message.channel.send({ embeds: [successEmbed(guildId2, `\u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0633\u062A\u064A\u0643\u0631 **${sticker.name}**.`)] });
+    await sendSuccess(message, `\u062A\u0645 \u0625\u0646\u0634\u0627\u0621 \u0633\u062A\u064A\u0643\u0631 **${sticker.name}**.`);
   } catch {
-    await message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0633\u062A\u064A\u0643\u0631.")] });
+    await replyError(message, "\u0641\u0634\u0644 \u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0633\u062A\u064A\u0643\u0631.");
   }
 });
 
 // src/bot/commands/settings/subscription.ts
-var import_discord115 = __toESM(require_src2(), 1);
+var import_discord118 = __toESM(require_src2(), 1);
 var BOT_OWNER_IDS = (process.env["BOT_OWNER_IDS"] ?? "").split(",").filter(Boolean);
-function isBotOwnerOrAdmin(userId, hasAdmin) {
-  return BOT_OWNER_IDS.includes(userId) || hasAdmin;
+function isBotOwnerOrAdmin(userId) {
+  return BOT_OWNER_IDS.includes(userId);
 }
 function formatDate2(iso) {
   return new Date(iso).toLocaleDateString("ar-SA", { year: "numeric", month: "long", day: "numeric" });
@@ -122040,12 +121978,11 @@ var SUB_TYPE_LABELS = {
 };
 commands.set("subscription", async (message, args) => {
   const guildId2 = message.guild.id;
-  const isAdmin = message.member.permissions.has(import_discord115.PermissionFlagsBits.Administrator);
-  const isOwner = isBotOwnerOrAdmin(message.author.id, false);
+  const isOwner = isBotOwnerOrAdmin(message.author.id);
   const hasPermission = isOwner || BOT_OWNER_IDS.length === 0;
   const subCommand = args[0]?.toLowerCase();
   if (!subCommand || subCommand === "help") {
-    const helpEmbed = new import_discord115.EmbedBuilder().setTitle("\u{1F4CB} \u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643\u0627\u062A").setColor(5793266).addFields(
+    const helpEmbed = new import_discord118.EmbedBuilder().setTitle("\u{1F4CB} \u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643\u0627\u062A").setColor(5793266).addFields(
       { name: "\u{1F50D} subscription info [guildId]", value: "\u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \u0644\u0644\u0633\u064A\u0631\u0641\u0631 \u0627\u0644\u062D\u0627\u0644\u064A \u0623\u0648 \u0633\u064A\u0631\u0641\u0631 \u0645\u0639\u064A\u0646", inline: false },
       { name: "\u{1F4CB} subscription list [ownerId]", value: "\u0642\u0627\u0626\u0645\u0629 \u0627\u0634\u062A\u0631\u0627\u0643\u0627\u062A \u0645\u0627\u0644\u0643 \u0645\u0639\u064A\u0646 \u0623\u0648 \u062C\u0645\u064A\u0639 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643\u0627\u062A", inline: false },
       { name: "\u2795 subscription add <guildId> <type> <days> [ownerId] [ownerName]", value: "\u0625\u0636\u0627\u0641\u0629 \u0627\u0634\u062A\u0631\u0627\u0643 \u062C\u062F\u064A\u062F (\u0645\u0627\u0644\u0643\u0648 \u0627\u0644\u0628\u0648\u062A \u0641\u0642\u0637)", inline: false },
@@ -122060,12 +121997,12 @@ commands.set("subscription", async (message, args) => {
     const targetGuildId = args[1] ?? guildId2;
     const sub = getSubscriptionByGuild(targetGuildId);
     if (!sub) {
-      const embed2 = new import_discord115.EmbedBuilder().setTitle("\u274C \u0644\u0627 \u064A\u0648\u062C\u062F \u0627\u0634\u062A\u0631\u0627\u0643").setColor(16729156).setDescription(`\u0644\u0627 \u064A\u0648\u062C\u062F \u0627\u0634\u062A\u0631\u0627\u0643 \u0646\u0634\u0637 \u0644\u0644\u0633\u064A\u0631\u0641\u0631 \`${targetGuildId}\``).setTimestamp();
+      const embed2 = new import_discord118.EmbedBuilder().setTitle("\u274C \u0644\u0627 \u064A\u0648\u062C\u062F \u0627\u0634\u062A\u0631\u0627\u0643").setColor(16729156).setDescription(`\u0644\u0627 \u064A\u0648\u062C\u062F \u0627\u0634\u062A\u0631\u0627\u0643 \u0646\u0634\u0637 \u0644\u0644\u0633\u064A\u0631\u0641\u0631 \`${targetGuildId}\``).setTimestamp();
       return message.reply({ embeds: [embed2] });
     }
     const days = daysLeft(sub.endDate);
     const color = days > 7 ? 65280 : days > 0 ? 16776960 : 16729156;
-    const embed = new import_discord115.EmbedBuilder().setTitle("\u{1F4CB} \u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643").setColor(color).addFields(
+    const embed = new import_discord118.EmbedBuilder().setTitle("\u{1F4CB} \u0645\u0639\u0644\u0648\u0645\u0627\u062A \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643").setColor(color).addFields(
       { name: "\u{1F194} \u0645\u0639\u0631\u0641 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643", value: `\`${sub.id}\``, inline: true },
       { name: "\u{1F4CB} \u0646\u0648\u0639 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643", value: SUB_TYPE_LABELS[sub.type] ?? sub.type, inline: true },
       { name: "\u2705 \u0627\u0644\u062D\u0627\u0644\u0629", value: days > 0 ? "\u{1F7E2} \u0646\u0634\u0637" : "\u{1F534} \u0645\u0646\u062A\u0647\u064A", inline: true },
@@ -122084,65 +122021,42 @@ commands.set("subscription", async (message, args) => {
     const ownerId = args[1];
     const allSubs = ownerId ? getSubscriptionsByOwner(ownerId) : getSubscriptionsData().subscriptions;
     if (allSubs.length === 0) {
-      return message.reply({ embeds: [new import_discord115.EmbedBuilder().setTitle("\u{1F4CB} \u0644\u0627 \u062A\u0648\u062C\u062F \u0627\u0634\u062A\u0631\u0627\u0643\u0627\u062A").setColor(16729156).setDescription("\u0644\u0627 \u062A\u0648\u062C\u062F \u0627\u0634\u062A\u0631\u0627\u0643\u0627\u062A \u0645\u0633\u062C\u0644\u0629").setTimestamp()] });
+      return message.reply({ embeds: [new import_discord118.EmbedBuilder().setTitle("\u{1F4CB} \u0644\u0627 \u062A\u0648\u062C\u062F \u0627\u0634\u062A\u0631\u0627\u0643\u0627\u062A").setColor(16729156).setDescription("\u0644\u0627 \u062A\u0648\u062C\u062F \u0627\u0634\u062A\u0631\u0627\u0643\u0627\u062A \u0645\u0633\u062C\u0644\u0629").setTimestamp()] });
     }
     const chunkSize = 10;
     const chunks = [];
-    for (let i = 0; i < allSubs.length; i += chunkSize) {
-      chunks.push(allSubs.slice(i, i + chunkSize));
-    }
+    for (let i = 0; i < allSubs.length; i += chunkSize) chunks.push(allSubs.slice(i, i + chunkSize));
     const embeds = chunks.map((chunk, idx) => {
-      const embed = new import_discord115.EmbedBuilder().setTitle(`\u{1F4CB} \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643\u0627\u062A ${chunks.length > 1 ? `(${idx + 1}/${chunks.length})` : ""}`).setColor(5793266).setTimestamp();
+      const embed = new import_discord118.EmbedBuilder().setTitle(`\u{1F4CB} \u0642\u0627\u0626\u0645\u0629 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643\u0627\u062A ${chunks.length > 1 ? `(${idx + 1}/${chunks.length})` : ""}`).setColor(5793266).setTimestamp();
       chunk.forEach((sub) => {
         const days = daysLeft(sub.endDate);
         const status = !sub.active ? "\u26D4" : days === 0 ? "\u{1F534}" : days <= 7 ? "\u{1F7E1}" : "\u{1F7E2}";
-        embed.addFields({
-          name: `${status} ${sub.guildName ?? sub.guildId}`,
-          value: `**ID:** \`${sub.id}\` | **\u0627\u0644\u0646\u0648\u0639:** ${SUB_TYPE_LABELS[sub.type] ?? sub.type} | **\u0627\u0644\u0645\u0627\u0644\u0643:** ${sub.ownerName ?? sub.ownerId} | **\u0627\u0644\u0623\u064A\u0627\u0645:** ${days}`,
-          inline: false
-        });
+        embed.addFields({ name: `${status} ${sub.guildName ?? sub.guildId}`, value: `**ID:** \`${sub.id}\` | **\u0627\u0644\u0646\u0648\u0639:** ${SUB_TYPE_LABELS[sub.type] ?? sub.type} | **\u0627\u0644\u0645\u0627\u0644\u0643:** ${sub.ownerName ?? sub.ownerId} | **\u0627\u0644\u0623\u064A\u0627\u0645:** ${days}`, inline: false });
       });
       return embed;
     });
     return message.reply({ embeds: embeds.slice(0, 10) });
   }
   if (subCommand === "add") {
-    if (!hasPermission) {
-      return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0645\u0627\u0644\u0643\u064A \u0627\u0644\u0628\u0648\u062A \u0641\u0642\u0637.")] });
-    }
+    if (!hasPermission) return replyError(message, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0645\u0627\u0644\u0643\u064A \u0627\u0644\u0628\u0648\u062A \u0641\u0642\u0637.");
     const targetGuildId = args[1];
     const type = args[2];
     const days = parseInt(args[3] ?? "30");
     const ownerId = args[4] ?? message.author.id;
     const ownerName = args.slice(5).join(" ") || message.author.username;
-    if (!targetGuildId || !type) {
-      return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: `subscription add <guildId> <type> <days> [ownerId] [ownerName]`\n\u0645\u062B\u0627\u0644: `subscription add 123456789 system 30 userId \u0627\u0633\u0645 \u0627\u0644\u0645\u0627\u0644\u0643`")] });
-    }
-    if (!/^[a-z0-9_-]{1,32}$/i.test(type)) {
-      return message.reply({ embeds: [errorEmbed(guildId2, "\u0646\u0648\u0639 \u0627\u0644\u0628\u0648\u062A \u064A\u062C\u0628 \u0623\u0646 \u064A\u062D\u062A\u0648\u064A \u0641\u0642\u0637 \u0639\u0644\u0649 \u0623\u062D\u0631\u0641 \u0625\u0646\u062C\u0644\u064A\u0632\u064A\u0629 \u0648\u0623\u0631\u0642\u0627\u0645 \u0648\u0634\u0631\u0637\u0629 (\u0645\u062B\u0627\u0644: system, levels, games)")] });
-    }
-    if (isNaN(days) || days <= 0) {
-      return message.reply({ embeds: [errorEmbed(guildId2, "\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0639\u062F\u062F \u0623\u064A\u0627\u0645 \u0635\u062D\u064A\u062D (\u0623\u0643\u0628\u0631 \u0645\u0646 0)")] });
-    }
+    if (!targetGuildId || !type) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: `subscription add <guildId> <type> <days> [ownerId] [ownerName]`");
+    if (!/^[a-z0-9_-]{1,32}$/i.test(type)) return replyError(message, "\u0646\u0648\u0639 \u0627\u0644\u0628\u0648\u062A \u064A\u062C\u0628 \u0623\u0646 \u064A\u062D\u062A\u0648\u064A \u0641\u0642\u0637 \u0639\u0644\u0649 \u0623\u062D\u0631\u0641 \u0625\u0646\u062C\u0644\u064A\u0632\u064A\u0629 \u0648\u0623\u0631\u0642\u0627\u0645 \u0648\u0634\u0631\u0637\u0629");
+    if (isNaN(days) || days <= 0) return replyError(message, "\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0639\u062F\u062F \u0623\u064A\u0627\u0645 \u0635\u062D\u064A\u062D (\u0623\u0643\u0628\u0631 \u0645\u0646 0)");
     const endDate = /* @__PURE__ */ new Date();
     endDate.setDate(endDate.getDate() + days);
     let guildName;
     try {
-      const guild = message.client.guilds.cache.get(targetGuildId);
-      if (guild) guildName = guild.name;
+      const g = message.client.guilds.cache.get(targetGuildId);
+      if (g) guildName = g.name;
     } catch {
     }
-    const sub = addSubscription({
-      guildId: targetGuildId,
-      guildName,
-      ownerId,
-      ownerName,
-      type,
-      startDate: (/* @__PURE__ */ new Date()).toISOString(),
-      endDate: endDate.toISOString(),
-      active: true
-    });
-    const embed = new import_discord115.EmbedBuilder().setTitle("\u2705 \u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643").setColor(65280).addFields(
+    const sub = addSubscription({ guildId: targetGuildId, guildName, ownerId, ownerName, type, startDate: (/* @__PURE__ */ new Date()).toISOString(), endDate: endDate.toISOString(), active: true });
+    const embed = new import_discord118.EmbedBuilder().setTitle("\u2705 \u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643").setColor(65280).addFields(
       { name: "\u{1F194} \u0645\u0639\u0631\u0641 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643", value: `\`${sub.id}\``, inline: true },
       { name: "\u{1F4CB} \u0627\u0644\u0646\u0648\u0639", value: SUB_TYPE_LABELS[sub.type] ?? sub.type, inline: true },
       { name: "\u23F3 \u0627\u0644\u0645\u062F\u0629", value: `${days} \u064A\u0648\u0645`, inline: true },
@@ -122153,28 +122067,20 @@ commands.set("subscription", async (message, args) => {
     return message.reply({ embeds: [embed] });
   }
   if (subCommand === "renew") {
-    if (!hasPermission) {
-      return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0645\u0627\u0644\u0643\u064A \u0627\u0644\u0628\u0648\u062A \u0641\u0642\u0637.")] });
-    }
+    if (!hasPermission) return replyError(message, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0645\u0627\u0644\u0643\u064A \u0627\u0644\u0628\u0648\u062A \u0641\u0642\u0637.");
     const subId = args[1];
     const days = parseInt(args[2] ?? "30");
-    if (!subId) {
-      return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: `subscription renew <id> <days>`")] });
-    }
-    if (isNaN(days) || days <= 0) {
-      return message.reply({ embeds: [errorEmbed(guildId2, "\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0639\u062F\u062F \u0623\u064A\u0627\u0645 \u0635\u062D\u064A\u062D")] });
-    }
+    if (!subId) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: `subscription renew <id> <days>`");
+    if (isNaN(days) || days <= 0) return replyError(message, "\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u0639\u062F\u062F \u0623\u064A\u0627\u0645 \u0635\u062D\u064A\u062D");
     const data = getSubscriptionsData();
     const sub = data.subscriptions.find((s) => s.id === subId);
-    if (!sub) {
-      return message.reply({ embeds: [errorEmbed(guildId2, `\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0634\u062A\u0631\u0627\u0643 \u0628\u0627\u0644\u0645\u0639\u0631\u0641 \`${subId}\``)] });
-    }
+    if (!sub) return replyError(message, `\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0634\u062A\u0631\u0627\u0643 \u0628\u0627\u0644\u0645\u0639\u0631\u0641 \`${subId}\``);
     const currentEnd = new Date(sub.endDate);
     const now = /* @__PURE__ */ new Date();
     const baseDate = currentEnd > now ? currentEnd : now;
     baseDate.setDate(baseDate.getDate() + days);
     const updated = updateSubscription(subId, { endDate: baseDate.toISOString(), active: true });
-    const embed = new import_discord115.EmbedBuilder().setTitle("\u{1F504} \u062A\u0645 \u062A\u062C\u062F\u064A\u062F \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643").setColor(65280).addFields(
+    const embed = new import_discord118.EmbedBuilder().setTitle("\u{1F504} \u062A\u0645 \u062A\u062C\u062F\u064A\u062F \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643").setColor(65280).addFields(
       { name: "\u{1F194} \u0645\u0639\u0631\u0641 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643", value: `\`${subId}\``, inline: true },
       { name: "\u{1F3E0} \u0627\u0644\u0633\u064A\u0631\u0641\u0631", value: sub.guildName ?? sub.guildId ?? "\u2014", inline: true },
       { name: "\u2795 \u0623\u064A\u0627\u0645 \u0645\u0636\u0627\u0641\u0629", value: `${days} \u064A\u0648\u0645`, inline: true },
@@ -122184,49 +122090,34 @@ commands.set("subscription", async (message, args) => {
     return message.reply({ embeds: [embed] });
   }
   if (subCommand === "remove") {
-    if (!hasPermission) {
-      return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0645\u0627\u0644\u0643\u064A \u0627\u0644\u0628\u0648\u062A \u0641\u0642\u0637.")] });
-    }
+    if (!hasPermission) return replyError(message, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0645\u0627\u0644\u0643\u064A \u0627\u0644\u0628\u0648\u062A \u0641\u0642\u0637.");
     const subId = args[1];
-    if (!subId) {
-      return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: `subscription remove <id>`")] });
-    }
+    if (!subId) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: `subscription remove <id>`");
     const data = getSubscriptionsData();
     const sub = data.subscriptions.find((s) => s.id === subId);
-    if (!sub) {
-      return message.reply({ embeds: [errorEmbed(guildId2, `\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0634\u062A\u0631\u0627\u0643 \u0628\u0627\u0644\u0645\u0639\u0631\u0641 \`${subId}\``)] });
-    }
+    if (!sub) return replyError(message, `\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0634\u062A\u0631\u0627\u0643 \u0628\u0627\u0644\u0645\u0639\u0631\u0641 \`${subId}\``);
     const removed = removeSubscription(subId);
-    if (!removed) {
-      return message.reply({ embeds: [errorEmbed(guildId2, "\u0641\u0634\u0644 \u0641\u064A \u062D\u0630\u0641 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643")] });
-    }
-    const embed = new import_discord115.EmbedBuilder().setTitle("\u274C \u062A\u0645 \u062D\u0630\u0641 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643").setColor(16729156).addFields(
-      { name: "\u{1F194} \u0627\u0644\u0645\u0639\u0631\u0641", value: `\`${subId}\``, inline: true },
-      { name: "\u{1F3E0} \u0627\u0644\u0633\u064A\u0631\u0641\u0631", value: sub.guildName ?? sub.guildId ?? "\u2014", inline: true }
-    ).setTimestamp();
+    if (!removed) return replyError(message, "\u0641\u0634\u0644 \u0641\u064A \u062D\u0630\u0641 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643");
+    const embed = new import_discord118.EmbedBuilder().setTitle("\u274C \u062A\u0645 \u062D\u0630\u0641 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643").setColor(16729156).addFields({ name: "\u{1F194} \u0627\u0644\u0645\u0639\u0631\u0641", value: `\`${subId}\``, inline: true }, { name: "\u{1F3E0} \u0627\u0644\u0633\u064A\u0631\u0641\u0631", value: sub.guildName ?? sub.guildId ?? "\u2014", inline: true }).setTimestamp();
     return message.reply({ embeds: [embed] });
   }
   if (subCommand === "activate") {
-    if (!hasPermission) {
-      return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0645\u0627\u0644\u0643\u064A \u0627\u0644\u0628\u0648\u062A \u0641\u0642\u0637.")] });
-    }
+    if (!hasPermission) return replyError(message, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0645\u0627\u0644\u0643\u064A \u0627\u0644\u0628\u0648\u062A \u0641\u0642\u0637.");
     const subId = args[1];
-    if (!subId) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: `subscription activate <id>`")] });
+    if (!subId) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: `subscription activate <id>`");
     const updated = updateSubscription(subId, { active: true });
-    if (!updated) return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643")] });
-    return message.reply({ embeds: [new import_discord115.EmbedBuilder().setTitle("\u2705 \u062A\u0645 \u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643").setColor(65280).setDescription(`\u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \`${subId}\` \u062A\u0645 \u062A\u0641\u0639\u064A\u0644\u0647.`).setTimestamp()] });
+    if (!updated) return replyError(message, "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643");
+    return message.reply({ embeds: [new import_discord118.EmbedBuilder().setTitle("\u2705 \u062A\u0645 \u062A\u0641\u0639\u064A\u0644 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643").setColor(65280).setDescription(`\u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \`${subId}\` \u062A\u0645 \u062A\u0641\u0639\u064A\u0644\u0647.`).setTimestamp()] });
   }
   if (subCommand === "deactivate") {
-    if (!hasPermission) {
-      return message.reply({ embeds: [errorEmbed(guildId2, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0645\u0627\u0644\u0643\u064A \u0627\u0644\u0628\u0648\u062A \u0641\u0642\u0637.")] });
-    }
+    if (!hasPermission) return replyError(message, "\u0647\u0630\u0627 \u0627\u0644\u0623\u0645\u0631 \u0644\u0645\u0627\u0644\u0643\u064A \u0627\u0644\u0628\u0648\u062A \u0641\u0642\u0637.");
     const subId = args[1];
-    if (!subId) return message.reply({ embeds: [errorEmbed(guildId2, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: `subscription deactivate <id>`")] });
+    if (!subId) return replyError(message, "\u0627\u0644\u0627\u0633\u062A\u062E\u062F\u0627\u0645: `subscription deactivate <id>`");
     const updated = updateSubscription(subId, { active: false });
-    if (!updated) return message.reply({ embeds: [errorEmbed(guildId2, "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643")] });
-    return message.reply({ embeds: [new import_discord115.EmbedBuilder().setTitle("\u26D4 \u062A\u0645 \u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643").setColor(16729156).setDescription(`\u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \`${subId}\` \u062A\u0645 \u0625\u064A\u0642\u0627\u0641\u0647.`).setTimestamp()] });
+    if (!updated) return replyError(message, "\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0639\u062B\u0648\u0631 \u0639\u0644\u0649 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643");
+    return message.reply({ embeds: [new import_discord118.EmbedBuilder().setTitle("\u26D4 \u062A\u0645 \u0625\u064A\u0642\u0627\u0641 \u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643").setColor(16729156).setDescription(`\u0627\u0644\u0627\u0634\u062A\u0631\u0627\u0643 \`${subId}\` \u062A\u0645 \u0625\u064A\u0642\u0627\u0641\u0647.`).setTimestamp()] });
   }
-  return message.reply({ embeds: [errorEmbed(guildId2, "\u0623\u0645\u0631 \u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641. \u0627\u0633\u062A\u062E\u062F\u0645 `subscription help` \u0644\u0631\u0624\u064A\u0629 \u062C\u0645\u064A\u0639 \u0627\u0644\u0623\u0648\u0627\u0645\u0631.")] });
+  return replyError(message, "\u0623\u0645\u0631 \u063A\u064A\u0631 \u0645\u0639\u0631\u0648\u0641. \u0627\u0633\u062A\u062E\u062F\u0645 `subscription help` \u0644\u0631\u0624\u064A\u0629 \u062C\u0645\u064A\u0639 \u0627\u0644\u0623\u0648\u0627\u0645\u0631.");
 });
 
 // src/bot/events/messageCreate.ts
@@ -122237,10 +122128,10 @@ client.on("messageCreate", async (message) => {
 });
 
 // src/bot/events/ready.ts
-var import_discord116 = __toESM(require_src2(), 1);
+var import_discord119 = __toESM(require_src2(), 1);
 client.once("ready", async () => {
   logger.info({ tag: client.user?.tag }, "Bot is ready");
-  client.user?.setActivity("Discord Bot Dashboard", { type: import_discord116.ActivityType.Watching });
+  client.user?.setActivity("Discord Bot Dashboard", { type: import_discord119.ActivityType.Watching });
   const stats = getBotStats();
   if (!stats.startedAt) {
     writeJson("bot_stats.json", { ...stats, startedAt: (/* @__PURE__ */ new Date()).toISOString() });
@@ -122277,7 +122168,7 @@ client.once("ready", async () => {
 });
 
 // src/bot/events/logging.ts
-var import_discord117 = __toESM(require_src2(), 1);
+var import_discord120 = __toESM(require_src2(), 1);
 async function sendLog(guildId2, channelKey, embed) {
   const gd = getGuildData(guildId2);
   const channelId = gd.logChannels?.[channelKey];
@@ -122288,7 +122179,7 @@ async function sendLog(guildId2, channelKey, embed) {
   if (!channel?.isTextBased()) return;
   await channel.send({ embeds: [embed] }).catch(() => null);
 }
-client.on(import_discord117.Events.MessageDelete, async (message) => {
+client.on(import_discord120.Events.MessageDelete, async (message) => {
   try {
     if (!message.guild) return;
     if (message.author?.bot) return;
@@ -122297,7 +122188,7 @@ client.on(import_discord117.Events.MessageDelete, async (message) => {
     try {
       await new Promise((r) => setTimeout(r, 1e3));
       const auditLogs = await message.guild.fetchAuditLogs({
-        type: import_discord117.AuditLogEvent.MessageDelete,
+        type: import_discord120.AuditLogEvent.MessageDelete,
         limit: 5
       });
       const entry = auditLogs.entries.find(
@@ -122322,7 +122213,7 @@ client.on(import_discord117.Events.MessageDelete, async (message) => {
           inline: false
         }
       ],
-      color: import_discord117.Colors.Red,
+      color: import_discord120.Colors.Red,
       timestamp: true
     });
     await sendLog(guildId2, "messages", embed);
@@ -122342,7 +122233,7 @@ client.on(import_discord117.Events.MessageDelete, async (message) => {
             inline: false
           }
         ],
-        color: import_discord117.Colors.Orange,
+        color: import_discord120.Colors.Orange,
         timestamp: true
       });
       await sendLog(guildId2, "deleted-pic", attachEmbed);
@@ -122351,7 +122242,7 @@ client.on(import_discord117.Events.MessageDelete, async (message) => {
     logger.error({ err }, "MessageDelete log error");
   }
 });
-client.on(import_discord117.Events.MessageUpdate, async (oldMsg, newMsg) => {
+client.on(import_discord120.Events.MessageUpdate, async (oldMsg, newMsg) => {
   try {
     if (!newMsg.guild) return;
     if (newMsg.author?.bot) return;
@@ -122377,7 +122268,7 @@ client.on(import_discord117.Events.MessageUpdate, async (oldMsg, newMsg) => {
           inline: false
         }
       ],
-      color: import_discord117.Colors.Yellow,
+      color: import_discord120.Colors.Yellow,
       timestamp: true
     });
     await sendLog(guildId2, "messages", embed);
@@ -122385,7 +122276,7 @@ client.on(import_discord117.Events.MessageUpdate, async (oldMsg, newMsg) => {
     logger.error({ err }, "MessageUpdate log error");
   }
 });
-client.on(import_discord117.Events.VoiceStateUpdate, async (oldState, newState) => {
+client.on(import_discord120.Events.VoiceStateUpdate, async (oldState, newState) => {
   try {
     const guild = newState.guild ?? oldState.guild;
     const member = newState.member ?? oldState.member;
@@ -122400,7 +122291,7 @@ client.on(import_discord117.Events.VoiceStateUpdate, async (oldState, newState) 
           { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${newState.channelId}>`, inline: true }
         ],
         thumbnail: member.user.displayAvatarURL({ size: 64 }),
-        color: import_discord117.Colors.Green,
+        color: import_discord120.Colors.Green,
         timestamp: true
       });
       await sendLog(guildId2, "voice", embed);
@@ -122412,7 +122303,7 @@ client.on(import_discord117.Events.VoiceStateUpdate, async (oldState, newState) 
           { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${oldState.channelId}>`, inline: true }
         ],
         thumbnail: member.user.displayAvatarURL({ size: 64 }),
-        color: import_discord117.Colors.Red,
+        color: import_discord120.Colors.Red,
         timestamp: true
       });
       await sendLog(guildId2, "voice", embed);
@@ -122426,7 +122317,7 @@ client.on(import_discord117.Events.VoiceStateUpdate, async (oldState, newState) 
           { name: "\u0625\u0644\u0649", value: `<#${newState.channelId}>`, inline: true }
         ],
         thumbnail: member.user.displayAvatarURL({ size: 64 }),
-        color: import_discord117.Colors.Blurple,
+        color: import_discord120.Colors.Blurple,
         timestamp: true
       });
       await sendLog(guildId2, "voice", embed);
@@ -122435,7 +122326,7 @@ client.on(import_discord117.Events.VoiceStateUpdate, async (oldState, newState) 
     logger.error({ err }, "VoiceStateUpdate log error");
   }
 });
-client.on(import_discord117.Events.GuildMemberUpdate, async (oldMember, newMember) => {
+client.on(import_discord120.Events.GuildMemberUpdate, async (oldMember, newMember) => {
   try {
     if (newMember.user.bot) return;
     const guildId2 = newMember.guild.id;
@@ -122477,7 +122368,7 @@ client.on(import_discord117.Events.GuildMemberUpdate, async (oldMember, newMembe
         title: "\u{1F3F7}\uFE0F \u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u0631\u062A\u0628",
         fields,
         thumbnail: newMember.user.displayAvatarURL({ size: 64 }),
-        color: import_discord117.Colors.Orange,
+        color: import_discord120.Colors.Orange,
         timestamp: true
       });
       await sendLog(guildId2, "roles", embed);
@@ -122486,7 +122377,7 @@ client.on(import_discord117.Events.GuildMemberUpdate, async (oldMember, newMembe
     logger.error({ err }, "GuildMemberUpdate log error");
   }
 });
-client.on(import_discord117.Events.ChannelCreate, async (channel) => {
+client.on(import_discord120.Events.ChannelCreate, async (channel) => {
   try {
     if (!("guild" in channel) || !channel.guild) return;
     const guildId2 = channel.guild.id;
@@ -122496,7 +122387,7 @@ client.on(import_discord117.Events.ChannelCreate, async (channel) => {
         { name: "\u0627\u0644\u0627\u0633\u0645", value: channel.name, inline: true },
         { name: "\u0627\u0644\u0646\u0648\u0639", value: String(channel.type), inline: true }
       ],
-      color: import_discord117.Colors.Green,
+      color: import_discord120.Colors.Green,
       timestamp: true
     });
     await sendLog(guildId2, "channel", embed);
@@ -122504,7 +122395,7 @@ client.on(import_discord117.Events.ChannelCreate, async (channel) => {
     logger.error({ err }, "ChannelCreate log error");
   }
 });
-client.on(import_discord117.Events.ChannelDelete, async (channel) => {
+client.on(import_discord120.Events.ChannelDelete, async (channel) => {
   try {
     if (!("guild" in channel) || !channel.guild) return;
     const guildId2 = channel.guild.id;
@@ -122514,7 +122405,7 @@ client.on(import_discord117.Events.ChannelDelete, async (channel) => {
         { name: "\u0627\u0644\u0627\u0633\u0645", value: channel.name, inline: true },
         { name: "\u0627\u0644\u0646\u0648\u0639", value: String(channel.type), inline: true }
       ],
-      color: import_discord117.Colors.Red,
+      color: import_discord120.Colors.Red,
       timestamp: true
     });
     await sendLog(guildId2, "channel", embed);
@@ -122522,7 +122413,7 @@ client.on(import_discord117.Events.ChannelDelete, async (channel) => {
     logger.error({ err }, "ChannelDelete log error");
   }
 });
-client.on(import_discord117.Events.ChannelUpdate, async (oldChannel, newChannel) => {
+client.on(import_discord120.Events.ChannelUpdate, async (oldChannel, newChannel) => {
   try {
     if (!("guild" in newChannel) || !newChannel.guild) return;
     if (!("name" in oldChannel) || !("name" in newChannel)) return;
@@ -122534,7 +122425,7 @@ client.on(import_discord117.Events.ChannelUpdate, async (oldChannel, newChannel)
         { name: "\u0642\u0628\u0644", value: oldChannel.name, inline: true },
         { name: "\u0628\u0639\u062F", value: newChannel.name, inline: true }
       ],
-      color: import_discord117.Colors.Yellow,
+      color: import_discord120.Colors.Yellow,
       timestamp: true
     });
     await sendLog(guildId2, "channel", embed);
@@ -122542,7 +122433,7 @@ client.on(import_discord117.Events.ChannelUpdate, async (oldChannel, newChannel)
     logger.error({ err }, "ChannelUpdate log error");
   }
 });
-client.on(import_discord117.Events.GuildEmojiCreate, async (emoji) => {
+client.on(import_discord120.Events.GuildEmojiCreate, async (emoji) => {
   try {
     const guildId2 = emoji.guild.id;
     const embed = createEmbed(guildId2, {
@@ -122552,7 +122443,7 @@ client.on(import_discord117.Events.GuildEmojiCreate, async (emoji) => {
         { name: "\u0627\u0644\u0645\u0639\u0631\u0641", value: emoji.id, inline: true }
       ],
       thumbnail: emoji.imageURL({ size: 64 }) ?? void 0,
-      color: import_discord117.Colors.Green,
+      color: import_discord120.Colors.Green,
       timestamp: true
     });
     await sendLog(guildId2, "emoji", embed);
@@ -122560,7 +122451,7 @@ client.on(import_discord117.Events.GuildEmojiCreate, async (emoji) => {
     logger.error({ err }, "GuildEmojiCreate log error");
   }
 });
-client.on(import_discord117.Events.GuildEmojiDelete, async (emoji) => {
+client.on(import_discord120.Events.GuildEmojiDelete, async (emoji) => {
   try {
     const guildId2 = emoji.guild.id;
     const embed = createEmbed(guildId2, {
@@ -122569,7 +122460,7 @@ client.on(import_discord117.Events.GuildEmojiDelete, async (emoji) => {
         { name: "\u0627\u0644\u0627\u0633\u0645", value: emoji.name ?? "?", inline: true },
         { name: "\u0627\u0644\u0645\u0639\u0631\u0641", value: emoji.id, inline: true }
       ],
-      color: import_discord117.Colors.Red,
+      color: import_discord120.Colors.Red,
       timestamp: true
     });
     await sendLog(guildId2, "emoji", embed);
@@ -122577,7 +122468,7 @@ client.on(import_discord117.Events.GuildEmojiDelete, async (emoji) => {
     logger.error({ err }, "GuildEmojiDelete log error");
   }
 });
-client.on(import_discord117.Events.MessageReactionAdd, async (reaction, user) => {
+client.on(import_discord120.Events.MessageReactionAdd, async (reaction, user) => {
   try {
     if (user.bot) return;
     if (!reaction.message.guild) return;
@@ -122589,7 +122480,7 @@ client.on(import_discord117.Events.MessageReactionAdd, async (reaction, user) =>
         { name: "\u0627\u0644\u0625\u064A\u0645\u0648\u062C\u064A", value: reaction.emoji.name ?? reaction.emoji.id ?? "?", inline: true },
         { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${reaction.message.channelId}>`, inline: true }
       ],
-      color: import_discord117.Colors.Green,
+      color: import_discord120.Colors.Green,
       timestamp: true
     });
     await sendLog(guildId2, "reaction", embed);
@@ -122597,7 +122488,7 @@ client.on(import_discord117.Events.MessageReactionAdd, async (reaction, user) =>
     logger.error({ err }, "MessageReactionAdd log error");
   }
 });
-client.on(import_discord117.Events.MessageReactionRemove, async (reaction, user) => {
+client.on(import_discord120.Events.MessageReactionRemove, async (reaction, user) => {
   try {
     if (user.bot) return;
     if (!reaction.message.guild) return;
@@ -122609,7 +122500,7 @@ client.on(import_discord117.Events.MessageReactionRemove, async (reaction, user)
         { name: "\u0627\u0644\u0625\u064A\u0645\u0648\u062C\u064A", value: reaction.emoji.name ?? reaction.emoji.id ?? "?", inline: true },
         { name: "\u0627\u0644\u0642\u0646\u0627\u0629", value: `<#${reaction.message.channelId}>`, inline: true }
       ],
-      color: import_discord117.Colors.Red,
+      color: import_discord120.Colors.Red,
       timestamp: true
     });
     await sendLog(guildId2, "reaction", embed);
