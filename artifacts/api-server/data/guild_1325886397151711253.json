@@ -19,16 +19,22 @@
   "imageRoleId": null,
   "screenRoleId": "1467113503948279954",
   "autoRoles": [],
-  "colorSystemEnabled": true,
+  "colorSystemEnabled": false,
   "colors": [
-    "#00000",
-    "#ffffff"
+    {
+      "roleId": "1467113433097965611",
+      "name": "Level One",
+      "hex": "#df6119"
+    },
+    {
+      "roleId": "1467113444489691227",
+      "name": "Astronaut",
+      "hex": "#000001"
+    }
   ],
-  "colorChannelId": "1467113751345102870",
+  "colorChannelId": "1467113746777247796",
   "colorImage": null,
-  "autoLines": {
-    "1467113751345102870": "https://cdn.discordapp.com/attachments/1467113751345102870/1510792443300155443/rn_image_picker_lib_temp_445828b7-df6a-4c71-92fc-9ec8b67cc595.jpg?ex=6a1e1a9b&is=6a1cc91b&hm=c5b1cfae56066165ae32ebb71966add2639df8eb5446b8feda58717497333a22&"
-  },
+  "autoLines": {},
   "welcomeEnabled": false,
   "welcomeChannelId": null,
   "welcomeMessage": null,
@@ -63,9 +69,38 @@
     "categoryTopics": {
       "Test": "Ijd"
     },
-    "receptionChannelId": "1467113868286496864"
+    "receptionChannelId": "1467113868286496864",
+    "ticketImage": "/api/uploads/ticket-image-1325886397151711253-184151.png",
+    "staffRoleId": null,
+    "messageStyle": "embed",
+    "openStyle": "select_menu",
+    "receptionEmbedTitle": null,
+    "receptionEmbedDescription": null,
+    "openedEmbedTitle": "Ticket Opened",
+    "openedEmbedDescription": "Opened Ticket",
+    "claimButtonLabel": "استلم",
+    "claimButtonColor": "Success",
+    "closeButtonLabel": "أغلق",
+    "closeButtonColor": "Danger",
+    "openTickets": {
+      "968563794974478366": "1511693161418850354"
+    }
   },
-  "botActivityText": "MT Community",
-  "botActivityType": 5,
-  "botStatus": "dnd"
+  "botActivityText": "MT Communityt",
+  "botActivityType": 3,
+  "botStatus": "dnd",
+  "botAvatarPath": "/home/runner/workspace/artifacts/api-server/data/uploads/1325886397151711253-bot-avatar.png",
+  "reactRoles": {
+    "1511342034139615322": {
+      "❔": [
+        "1467113442459779339"
+      ],
+      "🔥": [
+        "1467113433097965611"
+      ],
+      "🎫": [
+        "1467113450567110687"
+      ]
+    }
+  }
 }
